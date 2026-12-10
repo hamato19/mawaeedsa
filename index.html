@@ -329,16 +329,24 @@
       </div>
 
       <div class="form-group">
-        <label for="qrUrlInput">رابط الباركود المباشر (واتساب / الكتالوج / الموقع / المواعيد)</label>
+        <label for="qrSourceSelect">مصدر الباركود في التصميم</label>
+        <select id="qrSourceSelect">
+          <option value="official">باركود واتساب المرفق (qr-whatsapp-official.png)</option>
+          <option value="generated">باركود مولّد ديناميكياً لأي رابط تدخله</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="qrUrlInput">رابط الباركود المباشر (عند استخدام الباركود المولّد)</label>
         <input type="text" id="qrUrlInput" value="https://wa.me/c/966508928219" />
       </div>
 
       <div class="form-group">
-        <label for="qrStyleSelect">شكل وحدات الباركود</label>
+        <label for="qrStyleSelect">شكل وحدات الباركود المولّد</label>
         <select id="qrStyleSelect">
-          <option value="rounded">مربعات ناعمة بحواف دائرية (أسلوب واتساب)</option>
-          <option value="dots">نقاط دائرية واضحة عالية التباين</option>
-          <option value="classic">مربعات كلاسيكية حادة</option>
+          <option value="classic">مربعات كلاسيكية عالية التباين (الأدق للمسح)</option>
+          <option value="rounded">مربعات ناعمة بحواف دائرية</option>
+          <option value="dots">نقاط دائرية</option>
         </select>
       </div>
 
@@ -357,7 +365,7 @@
         <button id="downloadBtn" class="btn-gold" type="button">تحميل الحالة (1080×1920)</button>
         <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
-      <p class="note">باركود محسن بـ Reed-Solomon (ECC Level M) وشارة واتساب وسطية مع صور باركود مرفقة في الحزمة.</p>
+      <p class="note">يدعم باركود واتساب الرسمي المرفق (`qr-whatsapp-official.png`) أو توليد باركود لأي رابط بدقة `1080×1920`.</p>
     </section>
   </main>
 
@@ -408,6 +416,7 @@
     const headlineInput = document.getElementById("headlineInput");
     const descInput = document.getElementById("descInput");
     const themeSelect = document.getElementById("themeSelect");
+    const qrSourceSelect = document.getElementById("qrSourceSelect");
     const qrUrlInput = document.getElementById("qrUrlInput");
     const qrStyleSelect = document.getElementById("qrStyleSelect");
     const contactInput = document.getElementById("contactInput");
@@ -417,6 +426,11 @@
     logoImg.src = "./icon-512.png";
     logoImg.onload = () => renderStatus();
     logoImg.onerror = () => renderStatus();
+
+    const officialQrImg = new Image();
+    officialQrImg.src = "./qr-whatsapp-official.png";
+    officialQrImg.onload = () => renderStatus();
+    officialQrImg.onerror = () => renderStatus();
 
     const GF_EXP = new Uint8Array(512);
     const GF_LOG = new Uint8Array(256);
@@ -658,41 +672,6 @@
       context.closePath();
     }
 
-    function drawWhatsAppCenterBadge(context, cx, cy, radius) {
-      context.save();
-      context.beginPath();
-      context.arc(cx, cy, radius + 5, 0, Math.PI * 2);
-      context.fillStyle = "#ffffff";
-      context.fill();
-
-      context.beginPath();
-      context.arc(cx, cy, radius, 0, Math.PI * 2);
-      context.fillStyle = "#16a34a";
-      context.fill();
-
-      context.strokeStyle = "#ffffff";
-      context.lineWidth = Math.max(4, radius * 0.14);
-      context.lineCap = "round";
-      context.lineJoin = "round";
-
-      context.beginPath();
-      context.arc(cx, cy, radius * 0.56, 0, Math.PI * 2);
-      context.stroke();
-
-      context.beginPath();
-      context.moveTo(cx - radius * 0.35, cy + radius * 0.42);
-      context.lineTo(cx - radius * 0.52, cy + radius * 0.62);
-      context.lineTo(cx - radius * 0.14, cy + radius * 0.52);
-      context.stroke();
-
-      context.beginPath();
-      context.moveTo(cx - radius * 0.2, cy - radius * 0.18);
-      context.quadraticCurveTo(cx - radius * 0.25, cy + radius * 0.14, cx + radius * 0.16, cy + radius * 0.22);
-      context.lineTo(cx + radius * 0.26, cy + radius * 0.1);
-      context.stroke();
-      context.restore();
-    }
-
     function renderStatus() {
       const W = 1080;
       const H = 1920;
@@ -725,18 +704,18 @@
       ctx.textAlign = "center";
       const badgeWidth = Math.min(ctx.measureText(badgeText).width + 90, 860);
       ctx.fillStyle = "rgba(109, 40, 217, 0.65)";
-      drawRoundRect(ctx, (W - badgeWidth) / 2, 110, badgeWidth, 72, 36);
+      drawRoundRect(ctx, (W - badgeWidth) / 2, 95, badgeWidth, 72, 36);
       ctx.fill();
       ctx.strokeStyle = "#facc15";
       ctx.lineWidth = 3;
       ctx.stroke();
 
       ctx.fillStyle = "#fde047";
-      ctx.fillText(badgeText, W / 2, 157);
+      ctx.fillText(badgeText, W / 2, 142);
 
       const logoCx = W / 2;
-      const logoCy = 375;
-      const logoRadius = 155;
+      const logoCy = 355;
+      const logoRadius = 150;
 
       ctx.save();
       ctx.beginPath();
@@ -757,28 +736,28 @@
 
       const headlineText = headlineInput.value.trim() || "خدمات الإنترنت الشاملة";
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 66px Tahoma, Arial, sans-serif";
+      ctx.font = "bold 64px Tahoma, Arial, sans-serif";
       const headlineLines = wrapText(ctx, headlineText, 920);
-      let curY = 635;
+      let curY = 605;
       headlineLines.slice(0, 2).forEach((line) => {
         ctx.fillText(line, W / 2, curY);
-        curY += 82;
+        curY += 78;
       });
 
       const descText = descInput.value.trim() || "";
       ctx.fillStyle = "#e2e8f0";
-      ctx.font = "normal 40px Tahoma, Arial, sans-serif";
+      ctx.font = "normal 38px Tahoma, Arial, sans-serif";
       const descLines = wrapText(ctx, descText, 880);
-      curY += 10;
+      curY += 8;
       descLines.slice(0, 4).forEach((line) => {
         ctx.fillText(line, W / 2, curY);
-        curY += 56;
+        curY += 54;
       });
 
       const qrCardW = 540;
       const qrCardH = 580;
       const qrCardX = (W - qrCardW) / 2;
-      const qrCardY = 1040;
+      const qrCardY = 1030;
 
       ctx.fillStyle = "#ffffff";
       drawRoundRect(ctx, qrCardX, qrCardY, qrCardW, qrCardH, 36);
@@ -788,54 +767,47 @@
       ctx.lineWidth = 6;
       ctx.stroke();
 
-      const qrPayload = qrUrlInput.value.trim() || "https://wa.me/c/966508928219";
-      const { matrix, size } = createQrMatrix(qrPayload);
       const qrAreaSize = 420;
-      const cellSize = qrAreaSize / size;
       const qrStartX = qrCardX + (qrCardW - qrAreaSize) / 2;
-      const qrStartY = qrCardY + 34;
+      const qrStartY = qrCardY + 32;
+      const qrPayload = qrUrlInput.value.trim() || "https://wa.me/c/966508928219";
 
-      const centerMin = Math.floor(size * 0.42);
-      const centerMax = Math.ceil(size * 0.58);
-      const qrStyle = qrStyleSelect.value;
+      if (qrSourceSelect.value === "official" && officialQrImg.complete && officialQrImg.naturalWidth > 0) {
+        ctx.drawImage(officialQrImg, qrStartX, qrStartY, qrAreaSize, qrAreaSize);
+      } else {
+        const { matrix, size } = createQrMatrix(qrPayload);
+        const cellSize = qrAreaSize / size;
+        const qrStyle = qrStyleSelect.value;
 
-      ctx.fillStyle = "#090412";
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          const inCenterZone = r >= centerMin && r < centerMax && c >= centerMin && c < centerMax;
-          if (!matrix[r][c] || inCenterZone) continue;
+        ctx.fillStyle = "#090412";
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!matrix[r][c]) continue;
+            const x = qrStartX + c * cellSize;
+            const y = qrStartY + r * cellSize;
+            const isFinderCell = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
 
-          const x = qrStartX + c * cellSize;
-          const y = qrStartY + r * cellSize;
-          const isFinderCell = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
-
-          if (qrStyle === "dots" && !isFinderCell) {
-            ctx.beginPath();
-            ctx.arc(x + cellSize / 2, y + cellSize / 2, cellSize * 0.43, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (qrStyle === "rounded" && !isFinderCell) {
-            drawRoundRect(ctx, x + cellSize * 0.06, y + cellSize * 0.06, cellSize * 0.88, cellSize * 0.88, cellSize * 0.28);
-            ctx.fill();
-          } else {
-            ctx.fillRect(x, y, Math.ceil(cellSize), Math.ceil(cellSize));
+            if (qrStyle === "dots" && !isFinderCell) {
+              ctx.beginPath();
+              ctx.arc(x + cellSize / 2, y + cellSize / 2, cellSize * 0.43, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (qrStyle === "rounded" && !isFinderCell) {
+              drawRoundRect(ctx, x + cellSize * 0.06, y + cellSize * 0.06, cellSize * 0.88, cellSize * 0.88, cellSize * 0.25);
+              ctx.fill();
+            } else {
+              ctx.fillRect(x, y, Math.ceil(cellSize), Math.ceil(cellSize));
+            }
           }
         }
       }
 
-      drawWhatsAppCenterBadge(
-        ctx,
-        qrStartX + qrAreaSize / 2,
-        qrStartY + qrAreaSize / 2,
-        cellSize * 2.5
-      );
-
       ctx.fillStyle = "#1e1b4b";
       ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-      ctx.fillText("امسح الباركود للوصول المباشر", W / 2, qrCardY + 505);
+      ctx.fillText("امسح الباركود للوصول المباشر", W / 2, qrCardY + 498);
       ctx.font = "normal 22px Tahoma, Arial, sans-serif";
       ctx.fillStyle = "#4c1d95";
-      const shortUrl = qrPayload.length > 36 ? qrPayload.slice(0, 34) + "..." : qrPayload;
-      ctx.fillText(shortUrl, W / 2, qrCardY + 542);
+      const labelLine = qrSourceSelect.value === "official" ? "باركود واتساب المباشر" : (qrPayload.length > 36 ? qrPayload.slice(0, 34) + "..." : qrPayload);
+      ctx.fillText(labelLine, W / 2, qrCardY + 536);
 
       const contactText = contactInput.value.trim() || "واتساب: 0508928219 | servernet.ct.ws";
       ctx.fillStyle = "#fde047";
@@ -864,7 +836,7 @@
       });
     }
 
-    [badgeInput, headlineInput, descInput, themeSelect, qrUrlInput, qrStyleSelect, contactInput].forEach((el) => {
+    [badgeInput, headlineInput, descInput, themeSelect, qrSourceSelect, qrUrlInput, qrStyleSelect, contactInput].forEach((el) => {
       el.addEventListener("input", renderStatus);
       el.addEventListener("change", renderStatus);
     });
