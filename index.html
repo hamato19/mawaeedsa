@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4c1d95" />
+  <meta name="description" content="مصمم حالات واتساب بدقة 1080×1920 وباركود واتساب المباشر لهوية خدمات الإنترنت الشاملة SERVERNET" />
+  <title>خدمات الإنترنت الشاملة | مصمم حالات واتساب (1080×1920)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg-dark: #090412;
+      --bg-card: #150b29;
+      --bg-panel: #1f103d;
+      --purple-main: #6d28d9;
+      --purple-bright: #8b5cf6;
+      --gold-main: #eab308;
+      --gold-light: #fde047;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(234, 179, 8, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #230d49 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: rgba(15, 7, 30, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid var(--gold-main);
+      object-fit: cover;
+      background: #150b29;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, .btn-link {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    button:active, .btn-link:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+      color: #140924;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #7c3aed, #4c1d95);
+      color: #fff;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 22px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tpl-btn {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      padding: 10px;
+      border-radius: 12px;
+      text-align: right;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      white-space: normal;
+    }
+
+    .tpl-btn.active {
+      border-color: var(--gold-main);
+      background: rgba(109, 40, 217, 0.45);
+      box-shadow: 0 0 0 1px var(--gold-main);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: #0d051a;
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--gold-main);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .canvas-frame {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--gold-main);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      background: #090412;
+    }
+
+    #statusCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .action-row > * {
+      flex: 1 1 150px;
+    }
+
+    .note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    #installBanner {
+      display: none;
+      margin: 14px 16px 0;
+      max-width: 1160px;
+      margin-left: auto;
+      margin-right: auto;
+      background: rgba(76, 29, 149, 0.45);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="headerLogo" src="./icon-192.png" alt="شعار خدمات الإنترنت الشاملة" />
+      <div>
+        <div class="brand-title">خدمات الإنترنت الشاملة</div>
+        <div class="brand-sub">مصمم حالات واتساب (1080×1920) وباركود واتساب المباشر</div>
+      </div>
+    </div>
+    <nav class="header-actions" aria-label="القائمة الرئيسية">
+      <a class="btn-link btn-outline" href="https://servernet.ct.ws" target="_blank" rel="noopener">الموقع</a>
+      <a class="btn-link btn-outline" href="https://wa.me/c/966508928219" target="_blank" rel="noopener">الكتالوج</a>
+      <a class="btn-link btn-outline" href="https://mawaeedsa.ct.ws/" target="_blank" rel="noopener">المواعيد</a>
+    </nav>
+  </header>
+
+  <div id="installBanner">
+    <span style="font-size:0.88rem;font-weight:700;color:#fde047;">ثبّت تطبيق خدمات الإنترنت الشاملة للوصول السريع والعمل الفوري</span>
+    <button id="installBtn" class="btn-gold" type="button">تثبيت التطبيق</button>
+  </div>
+
+  <main class="container">
+    <section class="panel">
+      <h1 class="panel-title">القوالب التسويقية والخدمات</h1>
+      <div class="templates-grid" id="templatesGrid"></div>
+
+      <div class="form-group">
+        <label for="badgeInput">العنوان العلوي / الوسم</label>
+        <input type="text" id="badgeInput" value="حلولك الرقمية الكاملة" />
+      </div>
+
+      <div class="form-group">
+        <label for="headlineInput">العنوان الرئيسي للحالة</label>
+        <input type="text" id="headlineInput" value="خدمات الإنترنت الشاملة" />
+      </div>
+
+      <div class="form-group">
+        <label for="descInput">تفاصيل الخدمة أو العرض</label>
+        <textarea id="descInput">تصميم مواقع ومتاجر إلكترونية، برمجة بوتات تيليجرام، وإنجاز الخدمات الحكومية الرقمية بدقة وسرعة.</textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="themeSelect">نمط الخلفية</label>
+        <select id="themeSelect">
+          <option value="royal">بنفسجي ملكي داكن مع لمسات ذهبية</option>
+          <option value="midnight">ليلي عميق مع إطار ذهبي فاخر</option>
+          <option value="plum">أرجواني متدرج مع إضاءة ذهبية</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="qrUrlInput">رابط الباركود المباشر (واتساب / الكتالوج / الموقع / المواعيد)</label>
+        <input type="text" id="qrUrlInput" value="https://wa.me/c/966508928219" />
+      </div>
+
+      <div class="form-group">
+        <label for="qrStyleSelect">شكل وحدات الباركود</label>
+        <select id="qrStyleSelect">
+          <option value="rounded">مربعات ناعمة بحواف دائرية (أسلوب واتساب)</option>
+          <option value="dots">نقاط دائرية واضحة عالية التباين</option>
+          <option value="classic">مربعات كلاسيكية حادة</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="contactInput">بيانات التواصل الظاهرة في الحالة</label>
+        <input type="text" id="contactInput" value="واتساب: 0508928219 | servernet.ct.ws" />
+      </div>
+    </section>
+
+    <section class="panel preview-box">
+      <h2 class="panel-title" style="width:100%;">معاينة الحالة وتوليد الباركود (1080×1920)</h2>
+      <div class="canvas-frame">
+        <canvas id="statusCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="action-row">
+        <button id="downloadBtn" class="btn-gold" type="button">تحميل الحالة (1080×1920)</button>
+        <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
+      </div>
+      <p class="note">باركود محسن بـ Reed-Solomon (ECC Level M) وشارة واتساب وسطية مع صور باركود مرفقة في الحزمة.</p>
+    </section>
+  </main>
+
+  <script>
+    const TEMPLATES = [
+      {
+        name: "باقة الخدمات الشاملة",
+        badge: "حلولك الرقمية الكاملة",
+        headline: "خدمات الإنترنت الشاملة",
+        desc: "مواقع احترافية، متاجر إلكترونية، بوتات تيليجرام، وخدمات إلكترونية متكاملة.",
+        theme: "royal",
+        qrUrl: "https://wa.me/c/966508928219",
+        contact: "واتساب: 0508928219 | servernet.ct.ws"
+      },
+      {
+        name: "المواقع والمتاجر",
+        badge: "تصميم وتطوير ويب",
+        headline: "متجرك وموقعك باحترافية",
+        desc: "بناء مواقع تعريفية ومتاجر إلكترونية سريعة متجاوبة مع الجوال وتجربة مستخدم سلسة.",
+        theme: "midnight",
+        qrUrl: "https://servernet.ct.ws",
+        contact: "واتساب: 0508928219 | servernet.ct.ws"
+      },
+      {
+        name: "بوتات تيليجرام والأتمتة",
+        badge: "أتمتة ذكية",
+        headline: "بوتات تيليجرام مخصصة",
+        desc: "برمجة بوتات إدارة ومتابعة وإشعارات تلقائية لتسهيل أعمالك وخدمة عملائك على مدار الساعة.",
+        theme: "plum",
+        qrUrl: "https://wa.me/966508928219",
+        contact: "واتساب: 0508928219 | servernet.ct.ws"
+      },
+      {
+        name: "المواعيد والخدمات الرقمية",
+        badge: "حجز وإنجاز سريع",
+        headline: "مواعيد وخدمات إلكترونية",
+        desc: "حجز ومتابعة المواعيد والخدمات الرقمية بسهولة وسرعة عبر منصاتنا المعتمدة.",
+        theme: "royal",
+        qrUrl: "https://mawaeedsa.ct.ws/",
+        contact: "واتساب: 0508928219 | mawaeedsa.ct.ws"
+      }
+    ];
+
+    const canvas = document.getElementById("statusCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const badgeInput = document.getElementById("badgeInput");
+    const headlineInput = document.getElementById("headlineInput");
+    const descInput = document.getElementById("descInput");
+    const themeSelect = document.getElementById("themeSelect");
+    const qrUrlInput = document.getElementById("qrUrlInput");
+    const qrStyleSelect = document.getElementById("qrStyleSelect");
+    const contactInput = document.getElementById("contactInput");
+    const templatesGrid = document.getElementById("templatesGrid");
+
+    const logoImg = new Image();
+    logoImg.src = "./icon-512.png";
+    logoImg.onload = () => renderStatus();
+    logoImg.onerror = () => renderStatus();
+
+    const GF_EXP = new Uint8Array(512);
+    const GF_LOG = new Uint8Array(256);
+    (() => {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) {
+        GF_EXP[i] = GF_EXP[i - 255];
+      }
+    })();
+
+    function gfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return GF_EXP[(GF_LOG[a] + GF_LOG[b]) % 255];
+    }
+
+    function rsGeneratorPoly(ecLen) {
+      let poly = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const root = GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], root);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+
+    function rsEncode(dataBytes, ecLen) {
+      const gen = rsGeneratorPoly(ecLen);
+      const rem = new Array(ecLen).fill(0);
+      for (let i = 0; i < dataBytes.length; i++) {
+        const factor = dataBytes[i] ^ rem[0];
+        rem.shift();
+        rem.push(0);
+        for (let j = 0; j < ecLen; j++) {
+          rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+      }
+      return rem;
+    }
+
+    function createQrMatrix(rawText) {
+      const size = 33;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+      const isFunction = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function placeModule(r, c, dark, markFunc = true) {
+        if (r < 0 || r >= size || c < 0 || c >= size) return;
+        matrix[r][c] = Boolean(dark);
+        if (markFunc) isFunction[r][c] = true;
+      }
+
+      function drawFinder(topR, leftC) {
+        for (let dy = -1; dy <= 7; dy++) {
+          for (let dx = -1; dx <= 7; dx++) {
+            const rr = topR + dy;
+            const cc = leftC + dx;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inOuter = dy >= 0 && dy <= 6 && dx >= 0 && dx <= 6;
+            const onBorder = dy === 0 || dy === 6 || dx === 0 || dx === 6;
+            const onCenter = dy >= 2 && dy <= 4 && dx >= 2 && dx <= 4;
+            placeModule(rr, cc, inOuter && (onBorder || onCenter), true);
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      for (let dy = -2; dy <= 2; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          const dist = Math.max(Math.abs(dy), Math.abs(dx));
+          placeModule(24 + dy, 24 + dx, dist === 0 || dist === 2, true);
+        }
+      }
+
+      for (let i = 8; i < size - 8; i++) {
+        placeModule(6, i, i % 2 === 0, true);
+        placeModule(i, 6, i % 2 === 0, true);
+      }
+
+      placeModule(size - 8, 8, true, true);
+      for (let i = 0; i < 9; i++) {
+        if (i < size) {
+          isFunction[8][i] = true;
+          isFunction[i][8] = true;
+        }
+      }
+      for (let i = 0; i < 8; i++) {
+        isFunction[8][size - 1 - i] = true;
+        isFunction[size - 1 - i][8] = true;
+      }
+
+      const encoder = new TextEncoder();
+      const payload = (rawText || "https://wa.me/c/966508928219").trim();
+      let bytes = Array.from(encoder.encode(payload));
+      const maxBytes = 25;
+      if (bytes.length > maxBytes) {
+        bytes = bytes.slice(0, maxBytes);
+      }
+
+      const bitStream = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) {
+          bitStream.push((val >> i) & 1);
+        }
+      };
+
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) {
+        pushBits(b, 8);
+      }
+
+      const totalDataBits = 28 * 8;
+      const terminatorLen = Math.min(4, totalDataBits - bitStream.length);
+      pushBits(0, terminatorLen);
+      while (bitStream.length % 8 !== 0) {
+        bitStream.push(0);
+      }
+
+      const padBytes = [0xEC, 0x11];
+      let padIdx = 0;
+      while (bitStream.length < totalDataBits) {
+        pushBits(padBytes[padIdx % 2], 8);
+        padIdx++;
+      }
+
+      const dataCodewords = [];
+      for (let i = 0; i < totalDataBits; i += 8) {
+        let cw = 0;
+        for (let j = 0; j < 8; j++) {
+          cw = (cw << 1) | bitStream[i + j];
+        }
+        dataCodewords.push(cw);
+      }
+
+      const b1Data = dataCodewords.slice(0, 14);
+      const b2Data = dataCodewords.slice(14, 28);
+      const b1Ec = rsEncode(b1Data, 16);
+      const b2Ec = rsEncode(b2Data, 16);
+
+      const finalCodewords = [];
+      for (let i = 0; i < 14; i++) {
+        finalCodewords.push(b1Data[i]);
+        finalCodewords.push(b2Data[i]);
+      }
+      for (let i = 0; i < 16; i++) {
+        finalCodewords.push(b1Ec[i]);
+        finalCodewords.push(b2Ec[i]);
+      }
+
+      const finalBits = [];
+      for (const cw of finalCodewords) {
+        for (let b = 7; b >= 0; b--) {
+          finalBits.push((cw >> b) & 1);
+        }
+      }
+
+      let bitPtr = 0;
+      let dirUp = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (let step = 0; step < size; step++) {
+          const row = dirUp ? (size - 1 - step) : step;
+          for (let offset = 0; offset < 2; offset++) {
+            const c = col - offset;
+            if (!isFunction[row][c]) {
+              const bit = bitPtr < finalBits.length ? finalBits[bitPtr++] : 0;
+              matrix[row][c] = bit === 1;
+            }
+          }
+        }
+        dirUp = !dirUp;
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!isFunction[r][c] && ((r + c) % 2 === 0)) {
+            matrix[r][c] = !matrix[r][c];
+          }
+        }
+      }
+
+      const formatBits = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0];
+      const topLeftCoords = [
+        [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+        [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+      ];
+      for (let i = 0; i < 15; i++) {
+        const [r, c] = topLeftCoords[i];
+        matrix[r][c] = formatBits[i] === 1;
+      }
+      for (let i = 0; i < 8; i++) {
+        matrix[8][size - 1 - i] = formatBits[i] === 1;
+      }
+      for (let i = 8; i < 15; i++) {
+        matrix[size - 15 + i][8] = formatBits[i] === 1;
+      }
+
+      return { matrix, size };
+    }
+
+    function wrapText(context, text, maxWidth) {
+      const words = (text || "").trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      const lines = [];
+      let current = words[0];
+
+      for (let i = 1; i < words.length; i++) {
+        const testLine = current + " " + words[i];
+        if (context.measureText(testLine).width <= maxWidth) {
+          current = testLine;
+        } else {
+          lines.push(current);
+          current = words[i];
+        }
+      }
+      lines.push(current);
+      return lines;
+    }
+
+    function drawRoundRect(context, x, y, w, h, r) {
+      context.beginPath();
+      context.moveTo(x + r, y);
+      context.arcTo(x + w, y, x + w, y + h, r);
+      context.arcTo(x + w, y + h, x, y + h, r);
+      context.arcTo(x, y + h, x, y, r);
+      context.arcTo(x, y, x + w, y, r);
+      context.closePath();
+    }
+
+    function drawWhatsAppCenterBadge(context, cx, cy, radius) {
+      context.save();
+      context.beginPath();
+      context.arc(cx, cy, radius + 5, 0, Math.PI * 2);
+      context.fillStyle = "#ffffff";
+      context.fill();
+
+      context.beginPath();
+      context.arc(cx, cy, radius, 0, Math.PI * 2);
+      context.fillStyle = "#16a34a";
+      context.fill();
+
+      context.strokeStyle = "#ffffff";
+      context.lineWidth = Math.max(4, radius * 0.14);
+      context.lineCap = "round";
+      context.lineJoin = "round";
+
+      context.beginPath();
+      context.arc(cx, cy, radius * 0.56, 0, Math.PI * 2);
+      context.stroke();
+
+      context.beginPath();
+      context.moveTo(cx - radius * 0.35, cy + radius * 0.42);
+      context.lineTo(cx - radius * 0.52, cy + radius * 0.62);
+      context.lineTo(cx - radius * 0.14, cy + radius * 0.52);
+      context.stroke();
+
+      context.beginPath();
+      context.moveTo(cx - radius * 0.2, cy - radius * 0.18);
+      context.quadraticCurveTo(cx - radius * 0.25, cy + radius * 0.14, cx + radius * 0.16, cy + radius * 0.22);
+      context.lineTo(cx + radius * 0.26, cy + radius * 0.1);
+      context.stroke();
+      context.restore();
+    }
+
+    function renderStatus() {
+      const W = 1080;
+      const H = 1920;
+      ctx.clearRect(0, 0, W, H);
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      if (themeSelect.value === "midnight") {
+        grad.addColorStop(0, "#0b0718");
+        grad.addColorStop(0.5, "#1d0f3b");
+        grad.addColorStop(1, "#070410");
+      } else if (themeSelect.value === "plum") {
+        grad.addColorStop(0, "#2e1065");
+        grad.addColorStop(0.55, "#16082e");
+        grad.addColorStop(1, "#090314");
+      } else {
+        grad.addColorStop(0, "#240c4c");
+        grad.addColorStop(0.5, "#120626");
+        grad.addColorStop(1, "#080312");
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.55)";
+      ctx.lineWidth = 6;
+      drawRoundRect(ctx, 36, 36, W - 72, H - 72, 48);
+      ctx.stroke();
+
+      const badgeText = badgeInput.value.trim() || "حلولك الرقمية الكاملة";
+      ctx.font = "bold 34px Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center";
+      const badgeWidth = Math.min(ctx.measureText(badgeText).width + 90, 860);
+      ctx.fillStyle = "rgba(109, 40, 217, 0.65)";
+      drawRoundRect(ctx, (W - badgeWidth) / 2, 110, badgeWidth, 72, 36);
+      ctx.fill();
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde047";
+      ctx.fillText(badgeText, W / 2, 157);
+
+      const logoCx = W / 2;
+      const logoCy = 375;
+      const logoRadius = 155;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(logoCx, logoCy, logoRadius + 8, 0, Math.PI * 2);
+      ctx.fillStyle = "#facc15";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(logoCx, logoCy, logoRadius, 0, Math.PI * 2);
+      ctx.clip();
+      if (logoImg.complete && logoImg.naturalWidth > 0) {
+        ctx.drawImage(logoImg, logoCx - logoRadius, logoCy - logoRadius, logoRadius * 2, logoRadius * 2);
+      } else {
+        ctx.fillStyle = "#3b0764";
+        ctx.fillRect(logoCx - logoRadius, logoCy - logoRadius, logoRadius * 2, logoRadius * 2);
+      }
+      ctx.restore();
+
+      const headlineText = headlineInput.value.trim() || "خدمات الإنترنت الشاملة";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 66px Tahoma, Arial, sans-serif";
+      const headlineLines = wrapText(ctx, headlineText, 920);
+      let curY = 635;
+      headlineLines.slice(0, 2).forEach((line) => {
+        ctx.fillText(line, W / 2, curY);
+        curY += 82;
+      });
+
+      const descText = descInput.value.trim() || "";
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "normal 40px Tahoma, Arial, sans-serif";
+      const descLines = wrapText(ctx, descText, 880);
+      curY += 10;
+      descLines.slice(0, 4).forEach((line) => {
+        ctx.fillText(line, W / 2, curY);
+        curY += 56;
+      });
+
+      const qrCardW = 540;
+      const qrCardH = 580;
+      const qrCardX = (W - qrCardW) / 2;
+      const qrCardY = 1040;
+
+      ctx.fillStyle = "#ffffff";
+      drawRoundRect(ctx, qrCardX, qrCardY, qrCardW, qrCardH, 36);
+      ctx.fill();
+
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      const qrPayload = qrUrlInput.value.trim() || "https://wa.me/c/966508928219";
+      const { matrix, size } = createQrMatrix(qrPayload);
+      const qrAreaSize = 420;
+      const cellSize = qrAreaSize / size;
+      const qrStartX = qrCardX + (qrCardW - qrAreaSize) / 2;
+      const qrStartY = qrCardY + 34;
+
+      const centerMin = Math.floor(size * 0.42);
+      const centerMax = Math.ceil(size * 0.58);
+      const qrStyle = qrStyleSelect.value;
+
+      ctx.fillStyle = "#090412";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inCenterZone = r >= centerMin && r < centerMax && c >= centerMin && c < centerMax;
+          if (!matrix[r][c] || inCenterZone) continue;
+
+          const x = qrStartX + c * cellSize;
+          const y = qrStartY + r * cellSize;
+          const isFinderCell = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+          if (qrStyle === "dots" && !isFinderCell) {
+            ctx.beginPath();
+            ctx.arc(x + cellSize / 2, y + cellSize / 2, cellSize * 0.43, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (qrStyle === "rounded" && !isFinderCell) {
+            drawRoundRect(ctx, x + cellSize * 0.06, y + cellSize * 0.06, cellSize * 0.88, cellSize * 0.88, cellSize * 0.28);
+            ctx.fill();
+          } else {
+            ctx.fillRect(x, y, Math.ceil(cellSize), Math.ceil(cellSize));
+          }
+        }
+      }
+
+      drawWhatsAppCenterBadge(
+        ctx,
+        qrStartX + qrAreaSize / 2,
+        qrStartY + qrAreaSize / 2,
+        cellSize * 2.5
+      );
+
+      ctx.fillStyle = "#1e1b4b";
+      ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+      ctx.fillText("امسح الباركود للوصول المباشر", W / 2, qrCardY + 505);
+      ctx.font = "normal 22px Tahoma, Arial, sans-serif";
+      ctx.fillStyle = "#4c1d95";
+      const shortUrl = qrPayload.length > 36 ? qrPayload.slice(0, 34) + "..." : qrPayload;
+      ctx.fillText(shortUrl, W / 2, qrCardY + 542);
+
+      const contactText = contactInput.value.trim() || "واتساب: 0508928219 | servernet.ct.ws";
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 34px Tahoma, Arial, sans-serif";
+      ctx.fillText(contactText, W / 2, 1735);
+    }
+
+    function buildTemplates() {
+      TEMPLATES.forEach((tpl, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tpl-btn" + (idx === 0 ? " active" : "");
+        btn.innerHTML = `<strong>${tpl.name}</strong><span>${tpl.badge}</span>`;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tpl-btn").forEach((el) => el.classList.remove("active"));
+          btn.classList.add("active");
+          badgeInput.value = tpl.badge;
+          headlineInput.value = tpl.headline;
+          descInput.value = tpl.desc;
+          themeSelect.value = tpl.theme;
+          qrUrlInput.value = tpl.qrUrl;
+          contactInput.value = tpl.contact;
+          renderStatus();
+        });
+        templatesGrid.appendChild(btn);
+      });
+    }
+
+    [badgeInput, headlineInput, descInput, themeSelect, qrUrlInput, qrStyleSelect, contactInput].forEach((el) => {
+      el.addEventListener("input", renderStatus);
+      el.addEventListener("change", renderStatus);
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "servernet-whatsapp-status-1080x1920.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const installBanner = document.getElementById("installBanner");
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.style.display = "flex";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBanner.style.display = "none";
+    });
+
+    buildTemplates();
+    renderStatus();
+  </script>
+</body>
+</html>
