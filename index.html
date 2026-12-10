@@ -161,7 +161,7 @@
 
     .templates-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -184,6 +184,18 @@
       border-color: var(--gold-main);
       background: rgba(109, 40, 217, 0.45);
       box-shadow: 0 0 0 1px var(--gold-main);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
     }
 
     .form-group {
@@ -214,7 +226,7 @@
     }
 
     textarea {
-      min-height: 76px;
+      min-height: 78px;
       resize: vertical;
     }
 
@@ -304,28 +316,41 @@
       <h1 class="panel-title">القوالب التسويقية والخدمات</h1>
       <div class="templates-grid" id="templatesGrid"></div>
 
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="layoutSelect">أسلوب التصميم (Layout)</label>
+          <select id="layoutSelect">
+            <option value="editorial">بطاقة إعلانية احترافية مع نقاط مميزة</option>
+            <option value="qr_hero">بطاقة باركود بارزة للوصول المباشر</option>
+            <option value="showcase">تصميم شبكي عصري مع إضاءة ذهبية</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="themeSelect">نمط الخلفية والألوان</label>
+          <select id="themeSelect">
+            <option value="royal">بنفسجي ملكي داكن مع لمسات ذهبية</option>
+            <option value="midnight">ليلي عميق مع إطار ذهبي فاخر</option>
+            <option value="plum">أرجواني متدرج مع إضاءة ذهبية</option>
+          </select>
+        </div>
+      </div>
+
       <div class="form-group">
         <label for="badgeInput">العنوان العلوي / الوسم</label>
-        <input type="text" id="badgeInput" value="حلولك الرقمية الكاملة" />
+        <input type="text" id="badgeInput" value="إعلان | تشغيل وإدارة المتاجر والمواقع" />
       </div>
 
       <div class="form-group">
         <label for="headlineInput">العنوان الرئيسي للحالة</label>
-        <input type="text" id="headlineInput" value="خدمات الإنترنت الشاملة" />
+        <input type="text" id="headlineInput" value="تشغيل وإدارة المواقع والمتاجر" />
       </div>
 
       <div class="form-group">
-        <label for="descInput">تفاصيل الخدمة أو العرض</label>
-        <textarea id="descInput">تصميم مواقع ومتاجر إلكترونية، برمجة بوتات تيليجرام، وإنجاز الخدمات الحكومية الرقمية بدقة وسرعة.</textarea>
-      </div>
-
-      <div class="form-group">
-        <label for="themeSelect">نمط الخلفية</label>
-        <select id="themeSelect">
-          <option value="royal">بنفسجي ملكي داكن مع لمسات ذهبية</option>
-          <option value="midnight">ليلي عميق مع إطار ذهبي فاخر</option>
-          <option value="plum">أرجواني متدرج مع إضاءة ذهبية</option>
-        </select>
+        <label for="descInput">تفاصيل الخدمة أو العرض (كل سطر أو جملة تظهر بنقطة منظمة في بطاقة المزايا)</label>
+        <textarea id="descInput">تشغيل وتجهيز المواقع والمتاجر الإلكترونية بالكامل
+إضافة وإدخال المنتجات وتنظيم الأقسام وتنسيق الصور
+صيانة دورية وإصلاح الأعطال وتحسين سرعة الأداء</textarea>
       </div>
 
       <div class="form-group">
@@ -365,20 +390,26 @@
   <script>
     const TEMPLATES = [
       {
-        name: "باقة الخدمات الشاملة",
-        badge: "حلولك الرقمية الكاملة",
-        headline: "خدمات الإنترنت الشاملة",
-        desc: "مواقع احترافية، متاجر إلكترونية، بوتات تيليجرام، وخدمات إلكترونية متكاملة.",
+        name: "تشغيل المتاجر والمواقع",
+        badge: "إعلان | تشغيل وإدارة المتاجر والمواقع",
+        headline: "تشغيل وإدارة المواقع والمتاجر",
+        desc: "تشغيل وتجهيز المواقع والمتاجر الإلكترونية بالكامل
+إضافة وإدخال المنتجات وتنظيم الأقسام وتنسيق الصور
+صيانة دورية وإصلاح الأعطال وتحسين سرعة الأداء",
+        layout: "editorial",
         theme: "royal",
         qrImg: "./qr-whatsapp-catalog.png",
         qrUrl: "https://wa.me/c/966508928219",
         contact: "واتساب: 0508928219 | servernet.ct.ws"
       },
       {
-        name: "المواقع والمتاجر",
-        badge: "تصميم وتطوير ويب",
-        headline: "متجرك وموقعك باحترافية",
-        desc: "بناء مواقع تعريفية ومتاجر إلكترونية سريعة متجاوبة مع الجوال وتجربة مستخدم سلسة.",
+        name: "باقة الخدمات الشاملة",
+        badge: "حلول رقمية متكاملة SERVERNET",
+        headline: "خدمات الإنترنت الشاملة",
+        desc: "تصميم وتطوير مواقع تعريفية ومتاجر إلكترونية سريعة
+برمجة بوتات تيليجرام وإشعارات ومتابعة تلقائية
+إنجاز الخدمات الرقمية والمواعيد بدقة وسرعة",
+        layout: "qr_hero",
         theme: "midnight",
         qrImg: "./qr-servernet-site.png",
         qrUrl: "https://servernet.ct.ws",
@@ -386,9 +417,12 @@
       },
       {
         name: "بوتات تيليجرام والأتمتة",
-        badge: "أتمتة ذكية",
+        badge: "أتمتة ذكية وخدمة فورية",
         headline: "بوتات تيليجرام مخصصة",
-        desc: "برمجة بوتات إدارة ومتابعة وإشعارات تلقائية لتسهيل أعمالك وخدمة عملائك على مدار الساعة.",
+        desc: "برمجة بوتات إدارة ومتابعة ورد آلي ذكي على مدار الساعة
+ربط الإشعارات والتنبيهات الفورية مع أنظمة العمل
+تنظيم طلبات العملاء وتسهيل الوصول للخدمات",
+        layout: "showcase",
         theme: "plum",
         qrImg: "./qr-whatsapp-catalog.png",
         qrUrl: "https://wa.me/c/966508928219",
@@ -396,9 +430,12 @@
       },
       {
         name: "المواعيد والخدمات الرقمية",
-        badge: "حجز وإنجاز سريع",
+        badge: "حجز وإنجاز سريع وموثوق",
         headline: "مواعيد وخدمات إلكترونية",
-        desc: "حجز ومتابعة المواعيد والخدمات الرقمية بسهولة وسرعة عبر منصاتنا المعتمدة.",
+        desc: "تجهيز وحجز المواعيد والخدمات الرقمية بسهولة وسرعة
+متابعة دقيقة وتحديث مستمر لحالة الطلبات
+دعم مباشر عبر الواتساب والمنصات المعتمدة",
+        layout: "editorial",
         theme: "royal",
         qrImg: "./qr-mawaeedsa.png",
         qrUrl: "https://mawaeedsa.ct.ws/",
@@ -409,6 +446,7 @@
     const canvas = document.getElementById("statusCanvas");
     const ctx = canvas.getContext("2d");
 
+    const layoutSelect = document.getElementById("layoutSelect");
     const badgeInput = document.getElementById("badgeInput");
     const headlineInput = document.getElementById("headlineInput");
     const descInput = document.getElementById("descInput");
@@ -456,6 +494,23 @@
       return lines;
     }
 
+    function parseBulletItems(rawText) {
+      const parts = (rawText || "")
+        .split(/
++/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (parts.length >= 2) return parts.slice(0, 4);
+
+      const single = parts[0] || "";
+      const byPunct = single
+        .split(/[،.؛]+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 4);
+      if (byPunct.length >= 2) return byPunct.slice(0, 4);
+      return single ? [single] : [];
+    }
+
     function drawRoundRect(context, x, y, w, h, r) {
       context.beginPath();
       context.moveTo(x + r, y);
@@ -466,9 +521,139 @@
       context.closePath();
     }
 
+    function drawTechGrid(context, W, H, layout) {
+      context.save();
+      context.strokeStyle = layout === "showcase"
+        ? "rgba(250, 204, 21, 0.08)"
+        : "rgba(167, 139, 250, 0.07)";
+      context.lineWidth = 1.5;
+      const step = 72;
+      for (let x = 36; x < W - 36; x += step) {
+        context.beginPath();
+        context.moveTo(x, 36);
+        context.lineTo(x, H - 36);
+        context.stroke();
+      }
+      for (let y = 36; y < H - 36; y += step) {
+        context.beginPath();
+        context.moveTo(36, y);
+        context.lineTo(W - 36, y);
+        context.stroke();
+      }
+
+      // Soft ambient glow orbs
+      const glow1 = context.createRadialGradient(W * 0.5, 220, 20, W * 0.5, 220, 420);
+      glow1.addColorStop(0, "rgba(250, 204, 21, 0.16)");
+      glow1.addColorStop(1, "rgba(250, 204, 21, 0)");
+      context.fillStyle = glow1;
+      context.fillRect(0, 0, W, 680);
+
+      const glow2 = context.createRadialGradient(W * 0.5, 1350, 20, W * 0.5, 1350, 460);
+      glow2.addColorStop(0, "rgba(124, 58, 237, 0.22)");
+      glow2.addColorStop(1, "rgba(124, 58, 237, 0)");
+      context.fillStyle = glow2;
+      context.fillRect(0, 880, W, 920);
+      context.restore();
+    }
+
+    function drawLogoBadge(context, cx, cy, radius) {
+      context.save();
+      context.beginPath();
+      context.arc(cx, cy, radius + 10, 0, Math.PI * 2);
+      context.fillStyle = "#facc15";
+      context.fill();
+
+      context.beginPath();
+      context.arc(cx, cy, radius + 3, 0, Math.PI * 2);
+      context.fillStyle = "#150b29";
+      context.fill();
+
+      context.beginPath();
+      context.arc(cx, cy, radius, 0, Math.PI * 2);
+      context.clip();
+      if (logoImg.complete && logoImg.naturalWidth > 0) {
+        context.drawImage(logoImg, cx - radius, cy - radius, radius * 2, radius * 2);
+      } else {
+        context.fillStyle = "#3b0764";
+        context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+      }
+      context.restore();
+    }
+
+    function drawQrModule(context, x, y, w, h, titleText, urlText) {
+      const qrPayload = (urlText || "https://wa.me/c/966508928219").trim();
+      context.save();
+      context.fillStyle = "#ffffff";
+      drawRoundRect(context, x, y, w, h, 34);
+      context.fill();
+
+      context.strokeStyle = "#facc15";
+      context.lineWidth = 6;
+      context.stroke();
+
+      const padding = 24;
+      const captionSpace = 86;
+      const qrSize = Math.min(w - padding * 2, h - padding * 2 - captionSpace);
+      const qrX = x + (w - qrSize) / 2;
+      const qrY = y + padding;
+
+      const selectedQrSrc = qrImageSelect.value;
+      const chosenImg = qrImagesCache[selectedQrSrc];
+
+      if (selectedQrSrc !== "none" && chosenImg && chosenImg.complete && chosenImg.naturalWidth > 0) {
+        context.drawImage(chosenImg, qrX, qrY, qrSize, qrSize);
+      } else {
+        context.fillStyle = "#f1f5f9";
+        drawRoundRect(context, qrX, qrY, qrSize, qrSize, 18);
+        context.fill();
+        context.fillStyle = "#334155";
+        context.font = "bold 24px Tahoma, Arial, sans-serif";
+        context.textAlign = "center";
+        context.fillText("أضف ملف الباركود في المجلد", qrX + qrSize / 2, qrY + qrSize / 2);
+      }
+
+      context.textAlign = "center";
+      context.fillStyle = "#1e1b4b";
+      context.font = "bold 26px Tahoma, Arial, sans-serif";
+      context.fillText(titleText || "امسح الباركود للتواصل المباشر", x + w / 2, qrY + qrSize + 36);
+
+      context.fillStyle = "#5b21b6";
+      context.font = "normal 21px Tahoma, Arial, sans-serif";
+      const shortUrl = qrPayload.length > 36 ? qrPayload.slice(0, 34) + "..." : qrPayload;
+      context.fillText(shortUrl, x + w / 2, qrY + qrSize + 68);
+      context.restore();
+    }
+
+    function drawFooterBar(context, W, H, contactText) {
+      const barW = W - 120;
+      const barH = 74;
+      const barX = 60;
+      const barY = H - 150;
+
+      context.save();
+      context.fillStyle = "rgba(31, 16, 61, 0.9)";
+      drawRoundRect(context, barX, barY, barW, barH, 37);
+      context.fill();
+
+      context.strokeStyle = "rgba(250, 204, 21, 0.65)";
+      context.lineWidth = 3;
+      context.stroke();
+
+      context.fillStyle = "#fde047";
+      context.font = "bold 30px Tahoma, Arial, sans-serif";
+      context.textAlign = "center";
+      context.fillText(contactText || "واتساب: 0508928219 | servernet.ct.ws", W / 2, barY + 47);
+
+      context.fillStyle = "#cbd5e1";
+      context.font = "normal 22px Tahoma, Arial, sans-serif";
+      context.fillText("خدمات الإنترنت الشاملة • WhatsApp Status (1080×1920)", W / 2, H - 54);
+      context.restore();
+    }
+
     function renderStatus() {
       const W = 1080;
       const H = 1920;
+      const layout = layoutSelect.value;
       ctx.clearRect(0, 0, W, H);
 
       const grad = ctx.createLinearGradient(0, 0, W, H);
@@ -488,102 +673,186 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      ctx.strokeStyle = "rgba(250, 204, 21, 0.55)";
+      drawTechGrid(ctx, W, H, layout);
+
+      // Outer golden frame
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.6)";
       ctx.lineWidth = 6;
-      drawRoundRect(ctx, 36, 36, W - 72, H - 72, 48);
+      drawRoundRect(ctx, 34, 34, W - 68, H - 68, 46);
       ctx.stroke();
 
-      const badgeText = badgeInput.value.trim() || "حلولك الرقمية الكاملة";
-      ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-      ctx.textAlign = "center";
-      const badgeWidth = Math.min(ctx.measureText(badgeText).width + 90, 860);
-      ctx.fillStyle = "rgba(109, 40, 217, 0.65)";
-      drawRoundRect(ctx, (W - badgeWidth) / 2, 105, badgeWidth, 72, 36);
-      ctx.fill();
-      ctx.strokeStyle = "#facc15";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      ctx.fillStyle = "#fde047";
-      ctx.fillText(badgeText, W / 2, 152);
-
-      const logoCx = W / 2;
-      const logoCy = 365;
-      const logoRadius = 150;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(logoCx, logoCy, logoRadius + 8, 0, Math.PI * 2);
-      ctx.fillStyle = "#facc15";
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(logoCx, logoCy, logoRadius, 0, Math.PI * 2);
-      ctx.clip();
-      if (logoImg.complete && logoImg.naturalWidth > 0) {
-        ctx.drawImage(logoImg, logoCx - logoRadius, logoCy - logoRadius, logoRadius * 2, logoRadius * 2);
-      } else {
-        ctx.fillStyle = "#3b0764";
-        ctx.fillRect(logoCx - logoRadius, logoCy - logoRadius, logoRadius * 2, logoRadius * 2);
-      }
-      ctx.restore();
-
-      const headlineText = headlineInput.value.trim() || "خدمات الإنترنت الشاملة";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 64px Tahoma, Arial, sans-serif";
-      const headlineLines = wrapText(ctx, headlineText, 920);
-      let curY = 615;
-      headlineLines.slice(0, 2).forEach((line) => {
-        ctx.fillText(line, W / 2, curY);
-        curY += 78;
-      });
-
-      const descText = descInput.value.trim() || "";
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "normal 38px Tahoma, Arial, sans-serif";
-      const descLines = wrapText(ctx, descText, 880);
-      curY += 8;
-      descLines.slice(0, 4).forEach((line) => {
-        ctx.fillText(line, W / 2, curY);
-        curY += 54;
-      });
-
-      const qrCardW = 540;
-      const qrCardH = 590;
-      const qrCardX = (W - qrCardW) / 2;
-      const qrCardY = 1030;
-
-      ctx.fillStyle = "#ffffff";
-      drawRoundRect(ctx, qrCardX, qrCardY, qrCardW, qrCardH, 36);
-      ctx.fill();
-
-      ctx.strokeStyle = "#facc15";
-      ctx.lineWidth = 6;
-      ctx.stroke();
-
-      const qrAreaSize = 430;
-      const qrStartX = qrCardX + (qrCardW - qrAreaSize) / 2;
-      const qrStartY = qrCardY + 28;
-      const selectedQrSrc = qrImageSelect.value;
-      const chosenImg = qrImagesCache[selectedQrSrc];
-
-      if (selectedQrSrc !== "none" && chosenImg && chosenImg.complete && chosenImg.naturalWidth > 0) {
-        ctx.drawImage(chosenImg, qrStartX, qrStartY, qrAreaSize, qrAreaSize);
-      }
-
-      const qrPayload = qrUrlInput.value.trim() || "https://wa.me/c/966508928219";
-      ctx.fillStyle = "#1e1b4b";
-      ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-      ctx.fillText("امسح الباركود للوصول المباشر", W / 2, qrCardY + 506);
-      ctx.font = "normal 22px Tahoma, Arial, sans-serif";
-      ctx.fillStyle = "#4c1d95";
-      const shortUrl = qrPayload.length > 36 ? qrPayload.slice(0, 34) + "..." : qrPayload;
-      ctx.fillText(shortUrl, W / 2, qrCardY + 546);
-
+      const badgeText = badgeInput.value.trim() || "إعلان | تشغيل وإدارة المتاجر والمواقع";
+      const headlineText = headlineInput.value.trim() || "تشغيل وإدارة المواقع والمتاجر";
       const contactText = contactInput.value.trim() || "واتساب: 0508928219 | servernet.ct.ws";
-      ctx.fillStyle = "#fde047";
-      ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-      ctx.fillText(contactText, W / 2, 1735);
+      const qrUrlText = qrUrlInput.value.trim() || "https://wa.me/c/966508928219";
+      const bullets = parseBulletItems(descInput.value);
+
+      if (layout === "qr_hero") {
+        // Layout 2: Prominent QR Hero + Concise Highlights
+        drawLogoBadge(ctx, W / 2, 185, 92);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+        ctx.fillText(badgeText, W / 2, 325);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 56px Tahoma, Arial, sans-serif";
+        const hLines = wrapText(ctx, headlineText, 920);
+        let y = 398;
+        hLines.slice(0, 2).forEach((line) => {
+          ctx.fillText(line, W / 2, y);
+          y += 68;
+        });
+
+        drawQrModule(ctx, (W - 500) / 2, y + 10, 500, 555, "امسح الباركود للوصول المباشر", qrUrlText);
+
+        const listTop = y + 592;
+        const listH = Math.max(220, 1730 - listTop);
+        ctx.fillStyle = "rgba(21, 11, 41, 0.85)";
+        drawRoundRect(ctx, 76, listTop, W - 152, listH, 28);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.textAlign = "right";
+        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+        let by = listTop + 54;
+        bullets.slice(0, 3).forEach((item) => {
+          ctx.fillStyle = "#facc15";
+          ctx.fillText("✦", W - 115, by);
+          ctx.fillStyle = "#f8fafc";
+          const wrapped = wrapText(ctx, item, W - 245);
+          wrapped.slice(0, 2).forEach((wLine) => {
+            ctx.fillText(wLine, W - 155, by);
+            by += 38;
+          });
+          by += 10;
+        });
+      } else if (layout === "showcase") {
+        // Layout 3: Modern Split Showcase Card + QR
+        ctx.textAlign = "center";
+        drawLogoBadge(ctx, W / 2, 175, 86);
+
+        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+        const bW = Math.min(ctx.measureText(badgeText).width + 80, 880);
+        ctx.fillStyle = "rgba(109, 40, 217, 0.55)";
+        drawRoundRect(ctx, (W - bW) / 2, 286, bW, 58, 29);
+        ctx.fill();
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.fillText(badgeText, W / 2, 325);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 56px Tahoma, Arial, sans-serif";
+        const hLines = wrapText(ctx, headlineText, 920);
+        let y = 408;
+        hLines.slice(0, 2).forEach((line) => {
+          ctx.fillText(line, W / 2, y);
+          y += 66;
+        });
+
+        const cardX = 72;
+        const cardY = y + 14;
+        const cardW = W - 144;
+        const cardH = 510;
+
+        ctx.fillStyle = "rgba(21, 11, 41, 0.9)";
+        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 32);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 32px Tahoma, Arial, sans-serif";
+        ctx.fillText("ماذا نقدم لك؟", W / 2, cardY + 58);
+
+        ctx.textAlign = "right";
+        ctx.font = "normal 29px Tahoma, Arial, sans-serif";
+        let itemY = cardY + 118;
+        bullets.slice(0, 4).forEach((item) => {
+          ctx.fillStyle = "#facc15";
+          ctx.fillText("✔", cardX + cardW - 36, itemY);
+          ctx.fillStyle = "#f1f5f9";
+          const wrapped = wrapText(ctx, item, cardW - 110);
+          wrapped.slice(0, 2).forEach((wLine) => {
+            ctx.fillText(wLine, cardX + cardW - 82, itemY);
+            itemY += 40;
+          });
+          itemY += 14;
+        });
+
+        drawQrModule(ctx, (W - 430) / 2, cardY + cardH + 28, 430, 470, "امسح الباركود للتواصل الفوري", qrUrlText);
+      } else {
+        // Layout 1 (Default): Editorial Ad Layout matching high-craft golden-purple card
+        ctx.textAlign = "center";
+        drawLogoBadge(ctx, W / 2, 168, 84);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "bold 26px Tahoma, Arial, sans-serif";
+        ctx.fillText("خدمات الإنترنت الشاملة • SERVERNET", W / 2, 294);
+
+        const pillW = Math.min(ctx.measureText(badgeText).width + 90, 900);
+        const pillGrad = ctx.createLinearGradient(0, 320, W, 385);
+        pillGrad.addColorStop(0, "#a16207");
+        pillGrad.addColorStop(0.5, "#facc15");
+        pillGrad.addColorStop(1, "#a16207");
+        ctx.fillStyle = pillGrad;
+        drawRoundRect(ctx, (W - pillW) / 2, 322, pillW, 62, 14);
+        ctx.fill();
+
+        ctx.fillStyle = "#140924";
+        ctx.font = "bold 29px Tahoma, Arial, sans-serif";
+        ctx.fillText(badgeText, W / 2, 363);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 58px Tahoma, Arial, sans-serif";
+        const hLines = wrapText(ctx, headlineText, 920);
+        let y = 454;
+        hLines.slice(0, 2).forEach((line) => {
+          ctx.fillText(line, W / 2, y);
+          y += 70;
+        });
+
+        const boxX = 72;
+        const boxY = y + 12;
+        const boxW = W - 144;
+        const boxH = 500;
+
+        ctx.fillStyle = "rgba(21, 11, 41, 0.88)";
+        drawRoundRect(ctx, boxX, boxY, boxW, boxH, 30);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 32px Tahoma, Arial, sans-serif";
+        ctx.fillText("✦ أبرز الخدمات والحلول ✦", W / 2, boxY + 56);
+
+        ctx.textAlign = "right";
+        ctx.font = "normal 29px Tahoma, Arial, sans-serif";
+        let iy = boxY + 114;
+        bullets.slice(0, 4).forEach((item) => {
+          ctx.fillStyle = "#fde047";
+          ctx.fillText("●", boxX + boxW - 34, iy);
+          ctx.fillStyle = "#f8fafc";
+          const wrapped = wrapText(ctx, item, boxW - 106);
+          wrapped.slice(0, 2).forEach((wLine) => {
+            ctx.fillText(wLine, boxX + boxW - 76, iy);
+            iy += 40;
+          });
+          iy += 14;
+        });
+
+        drawQrModule(ctx, (W - 420) / 2, boxY + boxH + 26, 420, 455, "امسح الباركود للوصول المباشر", qrUrlText);
+      }
+
+      drawFooterBar(ctx, W, H, contactText);
     }
 
     function buildTemplates() {
@@ -595,6 +864,7 @@
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tpl-btn").forEach((el) => el.classList.remove("active"));
           btn.classList.add("active");
+          layoutSelect.value = tpl.layout;
           badgeInput.value = tpl.badge;
           headlineInput.value = tpl.headline;
           descInput.value = tpl.desc;
@@ -608,7 +878,7 @@
       });
     }
 
-    [badgeInput, headlineInput, descInput, themeSelect, qrImageSelect, qrUrlInput, contactInput].forEach((el) => {
+    [layoutSelect, badgeInput, headlineInput, descInput, themeSelect, qrImageSelect, qrUrlInput, contactInput].forEach((el) => {
       el.addEventListener("input", renderStatus);
       el.addEventListener("change", renderStatus);
     });
