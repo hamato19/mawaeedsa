@@ -468,8 +468,8 @@
 
       <div class="form-row-3">
         <div class="form-group">
-          <label for="headlineSizeRange">حجم العنوان الرئيسي: <span id="headlineSizeVal">58</span>px</label>
-          <input type="range" id="headlineSizeRange" min="40" max="78" step="2" value="58" />
+          <label for="headlineSizeRange">حجم العنوان الرئيسي: <span id="headlineSizeVal">56</span>px</label>
+          <input type="range" id="headlineSizeRange" min="40" max="76" step="2" value="56" />
         </div>
 
         <div class="form-group">
@@ -561,7 +561,7 @@
         <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
       <div id="statusToast" class="status-toast"></div>
-      <p class="note">تحكم كامل في مسمى القالب والأرقام وعنوان الحاوية على جميع القوالب مع باركود يسار وبلوك تواصل يمين.</p>
+      <p class="note">الترويسة منفصلة أسفل الشعار/الشارة بوضوح، مع باركود يسار وبلوك تواصل يمين.</p>
     </section>
   </main>
 
@@ -575,7 +575,7 @@
         sub: "شارة إعلان + نقاط واضحة + باركود",
         layout: "ad_promo",
         theme: "royal",
-        headlineSize: 58,
+        headlineSize: 56,
         boxTitle: "أبرز المزايا والخدمات",
         headline: "إطلاق متجرك أو موقعك باحترافية",
         subHeadline: "تصميم متكامل وسريع جاهز لاستقبال العملاء",
@@ -590,7 +590,7 @@
         sub: "نشرة إخبارية ملكية + باركود",
         layout: "news_bulletin",
         theme: "midnight",
-        headlineSize: 58,
+        headlineSize: 56,
         boxTitle: "أبرز الأخبار والمستجدات",
         headline: "أبرز المستجدات والتحديثات الرقمية",
         subHeadline: "نشرة خدمات الإنترنت الشاملة • SERVERNET",
@@ -605,7 +605,7 @@
         sub: "شبكة تقنية + أشرطة ذهبية + باركود",
         layout: "ai_bot",
         theme: "royal",
-        headlineSize: 64,
+        headlineSize: 62,
         boxTitle: "قدرات الأتمتة والرد الفوري",
         headline: "موظف مبيعات آلي",
         subHeadline: "يرد على عملائك 24 ساعة ويرفع مبيعاتك بدون راتب شهري",
@@ -620,7 +620,7 @@
         sub: "3 بطاقات باقات + شارة الأكثر طلباً",
         layout: "packages",
         theme: "royal",
-        headlineSize: 56,
+        headlineSize: 54,
         boxTitle: "تفاصيل الباقات",
         headline: "باقات الرد الآلي وأتمتة واتساب",
         subHeadline: "موظف مبيعات آلي يعمل على مدار 24 ساعة",
@@ -635,7 +635,7 @@
         sub: "شارة سعر مائلة + مزايا + باركود",
         layout: "offer_promo",
         theme: "plum",
-        headlineSize: 58,
+        headlineSize: 56,
         boxTitle: "تفاصيل العرض والمزايا",
         headline: "تصميم دعوات إلكترونية فاخرة",
         subHeadline: "زواج • ملكة • تخرج • استقبال مولود",
@@ -650,7 +650,7 @@
         sub: "بطاقة باركود كبيرة + نقاط الخدمات",
         layout: "qr_hero",
         theme: "midnight",
-        headlineSize: 56,
+        headlineSize: 54,
         boxTitle: "أبرز الخدمات والحلول",
         headline: "تشغيل وإدارة المواقع والمتاجر",
         subHeadline: "حلول رقمية متكاملة • SERVERNET",
@@ -735,7 +735,7 @@
       });
       layoutSelect.value = tpl.layout;
       themeSelect.value = tpl.theme;
-      headlineSizeRange.value = String(tpl.headlineSize || 58);
+      headlineSizeRange.value = String(tpl.headlineSize || 56);
       boxTitleInput.value = tpl.boxTitle || DEFAULT_BOX_TITLE;
       headlineInput.value = tpl.headline;
       subHeadlineInput.value = tpl.subHeadline;
@@ -783,13 +783,14 @@
       c.restore();
     }
 
-    // إظهار أو إخفاء مسمى القالب وإرجاع إحداثي بداية العنوان التالي
+    // رسم الشعار ثم الشارة الاختيارية وإرجاع إحداثي آمن منفصل للترويسة أسفلها
     function drawLogoAndOptionalTag(c, W, logoCenterY, tagText, tagY, tagStyle = "gold_badge") {
       drawPosterBrandLogo(c, W / 2, logoCenterY, 46);
       const showTag = tagToggleSelect.value !== "hide" && Boolean((tagText || "").trim());
 
       if (!showTag) {
-        return logoCenterY + 86;
+        // مسافة آمنة صريحة أسفل دائرة الشعار حتى لا يلتصق العنوان بالشعار أبداً
+        return logoCenterY + 128;
       }
 
       c.save();
@@ -817,647 +818,10 @@
       c.fillText(tagText, W / 2, tagY + 36);
       c.restore();
 
-      return tagY + pillH + 56;
+      return tagY + pillH + 76;
     }
 
-    function getFontFamily(weight = "700", size = 32) {
-      const fam = fontSelect.value || "Cairo";
-      return `${weight} ${size}px "${fam}", "Cairo", Tahoma, Arial, sans-serif`;
-    }
-
-    function showToast(msg) {
-      statusToast.textContent = msg || "";
-      if (msg) {
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => { statusToast.textContent = ""; }, 3500);
-      }
-    }
-
-    function drawRoundRect(c, x, y, w, h, r) {
-      c.beginPath();
-      c.moveTo(x + r, y);
-      c.arcTo(x + w, y, x + w, y + h, r);
-      c.arcTo(x + w, y + h, x, y + h, r);
-      c.arcTo(x, y + h, x, y, r);
-      c.arcTo(x, y, x + w, y, r);
-      c.closePath();
-    }
-
-    function wrapText(c, text, maxWidth) {
-      const words = (text || "").trim().split(/\s+/).filter(Boolean);
-      if (!words.length) return [];
-      const lines = [];
-      let current = words[0];
-      for (let i = 1; i < words.length; i++) {
-        const testLine = current + " " + words[i];
-        if (c.measureText(testLine).width <= maxWidth) {
-          current = testLine;
-        } else {
-          lines.push(current);
-          current = words[i];
-        }
-      }
-      lines.push(current);
-      return lines;
-    }
-
-    function getCleanPoints(rawText) {
-      const lines = (rawText || "")
-        .split(/\r?\n+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-      if (lines.length >= 2) return lines.slice(0, 6);
-
-      const single = lines[0] || "";
-      return single ? [single] : [];
-    }
-
-    function goldGradient(c, x1, y1, x2, y2) {
-      const g = c.createLinearGradient(x1, y1, x2, y2);
-      g.addColorStop(0, "#b47b16");
-      g.addColorStop(0.28, "#f7dc79");
-      g.addColorStop(0.55, "#d89e28");
-      g.addColorStop(0.82, "#fde68a");
-      g.addColorStop(1, "#9a6510");
-      return g;
-    }
-
-    function resolveMarker(idx, defaultMarker) {
-      if (markerToggleSelect.value === "hide") return "";
-      const mode = markerStyleSelect.value || "numbers";
-      if (mode === "numbers") return String(idx + 1);
-      if (mode === "stars") return "✦";
-      if (mode === "checks") return "✔";
-      if (mode === "diamonds") return "◆";
-      if (mode === "bullets") return "•";
-      return defaultMarker || String(idx + 1);
-    }
-
-    function getResolvedBoxTitle(fallbackTitle) {
-      if (boxTitleToggleSelect.value === "hide") return "";
-      const customTitle = (boxTitleInput.value || "").trim();
-      const baseTitle = customTitle || fallbackTitle || DEFAULT_BOX_TITLE;
-      return `✦ ${baseTitle} ✦`;
-    }
-
-    function drawTemplateFrame(c, W, H) {
-      const style = frameStyleSelect.value || "glow_corners";
-      c.save();
-
-      const glow = c.createRadialGradient(W * 0.5, H * 0.42, 30, W * 0.5, H * 0.42, 520);
-      glow.addColorStop(0, "rgba(139, 92, 246, 0.24)");
-      glow.addColorStop(0.6, "rgba(88, 28, 135, 0.1)");
-      glow.addColorStop(1, "rgba(9, 4, 20, 0)");
-      c.fillStyle = glow;
-      c.fillRect(0, 0, W, H);
-
-      if (style === "none") {
-        c.restore();
-        return;
-      }
-
-      if (style === "minimal_border") {
-        c.strokeStyle = "rgba(247, 220, 121, 0.55)";
-        c.lineWidth = 3;
-        drawRoundRect(c, 34, 34, W - 68, H - 68, 36);
-        c.stroke();
-        c.restore();
-        return;
-      }
-
-      if (style === "double_border") {
-        c.strokeStyle = "rgba(247, 220, 121, 0.72)";
-        c.lineWidth = 3.5;
-        drawRoundRect(c, 30, 30, W - 60, H - 60, 38);
-        c.stroke();
-
-        c.strokeStyle = "rgba(234, 179, 8, 0.34)";
-        c.lineWidth = 2;
-        drawRoundRect(c, 46, 46, W - 92, H - 92, 30);
-        c.stroke();
-        c.restore();
-        return;
-      }
-
-      c.strokeStyle = "rgba(216, 158, 40, 0.14)";
-      c.lineWidth = 2;
-      const circuits = [
-        [[0, 260], [110, 260], [150, 300], [220, 300]],
-        [[W, 310], [W - 120, 310], [W - 170, 360], [W - 240, 360]],
-        [[0, H - 340], [130, H - 340], [180, H - 390], [250, H - 390]],
-        [[W, H - 280], [W - 110, H - 280], [W - 160, H - 330], [W - 230, H - 330]]
-      ];
-      circuits.forEach((pts) => {
-        c.beginPath();
-        pts.forEach(([px, py], i) => (i === 0 ? c.moveTo(px, py) : c.lineTo(px, py)));
-        c.stroke();
-        const last = pts[pts.length - 1];
-        c.beginPath();
-        c.arc(last[0], last[1], 5, 0, Math.PI * 2);
-        c.stroke();
-      });
-
-      function drawCorner(flipX, flipY) {
-        c.save();
-        c.translate(flipX ? W : 0, flipY ? H : 0);
-        c.scale(flipX ? -1 : 1, flipY ? -1 : 1);
-
-        c.strokeStyle = "rgba(247, 220, 121, 0.72)";
-        c.shadowColor = "rgba(253, 224, 71, 0.55)";
-        c.shadowBlur = 14;
-        c.lineWidth = 3;
-
-        c.beginPath();
-        c.moveTo(0, 185);
-        c.lineTo(155, 34);
-        c.lineTo(395, 34);
-        c.stroke();
-
-        c.beginPath();
-        c.moveTo(0, 125);
-        c.lineTo(125, 0);
-        c.stroke();
-
-        c.beginPath();
-        c.moveTo(32, 0);
-        c.lineTo(32, 235);
-        c.lineTo(175, 92);
-        c.lineTo(445, 92);
-        c.stroke();
-
-        c.fillStyle = "#fef08a";
-        c.beginPath();
-        c.arc(155, 34, 6, 0, Math.PI * 2);
-        c.fill();
-
-        c.restore();
-      }
-
-      drawCorner(false, false);
-      drawCorner(true, false);
-      drawCorner(false, true);
-      drawCorner(true, true);
-
-      c.restore();
-    }
-
-    // الباركود يسار ثابت وبلوك التواصل يمين الباركود
-    function drawQrAndContactRow(c, W, rowY, boxSize, ctaText, contactText) {
-      const hasQr = qrToggleSelect.value !== "hide";
-      const marginX = 76;
-      const qrSize = hasQr ? Math.max(190, Math.min(340, boxSize)) : 0;
-      const gap = hasQr ? 28 : 0;
-      const qrX = marginX;
-      const qrY = rowY;
-
-      if (hasQr) {
-        const src = qrImageSelect.value;
-        const uploadedQr = src === "custom" && customUploadedImg && customUploadedImg.naturalWidth > 0 ? customUploadedImg : null;
-        const activeQrImg = uploadedQr || (mawaSeedQrReady && mawaSeedQrImg.naturalWidth > 0 ? mawaSeedQrImg : null);
-
-        if (activeQrImg) {
-          c.save();
-          c.imageSmoothingEnabled = false;
-          c.drawImage(activeQrImg, qrX, qrY, qrSize, qrSize);
-          c.restore();
-        }
-      }
-
-      const rightAreaStart = hasQr ? (qrX + qrSize + gap) : marginX;
-      const rightAreaEnd = W - marginX;
-      const rightAreaW = Math.max(260, rightAreaEnd - rightAreaStart);
-      const rightCenterX = rightAreaStart + rightAreaW / 2;
-      const blockH = hasQr ? Math.max(qrSize, 150) : 140;
-      const blockCenterY = rowY + blockH / 2;
-
-      c.save();
-      c.font = getFontFamily("800", 30);
-      const ctaLines = wrapText(c, ctaText || "تواصل للاستفسار والتفاصيل", rightAreaW - 44).slice(0, 2);
-      const btnH = ctaLines.length > 1 ? 94 : 74;
-      const btnW = rightAreaW;
-      const btnY = blockCenterY - (contactText ? (btnH / 2 + 24) : (btnH / 2));
-      const btnX = rightAreaStart;
-
-      c.shadowColor = "rgba(234, 179, 8, 0.42)";
-      c.shadowBlur = 16;
-      c.fillStyle = goldGradient(c, btnX, btnY, btnX + btnW, btnY + btnH);
-      drawRoundRect(c, btnX, btnY, btnW, btnH, 34);
-      c.fill();
-
-      c.shadowBlur = 0;
-      c.fillStyle = "#160a2c";
-      c.textAlign = "center";
-      if (ctaLines.length > 1) {
-        c.fillText(ctaLines[0], rightCenterX, btnY + 40);
-        c.fillText(ctaLines[1], rightCenterX, btnY + 76);
-      } else {
-        c.fillText(ctaLines[0] || "", rightCenterX, btnY + 48);
-      }
-
-      if (contactText) {
-        const contactLines = wrapText(c, contactText, rightAreaW).slice(0, 2);
-        c.fillStyle = "#fde047";
-        c.font = getFontFamily("700", 26);
-        let cy = btnY + btnH + 38;
-        contactLines.forEach((cl) => {
-          c.fillText(cl, rightCenterX, cy);
-          cy += 34;
-        });
-      }
-      c.restore();
-    }
-
-    function renderFormattedPointsBox(c, x, availTop, w, availH, title, points, bodySize, defaultMarker) {
-      if (availH < 120 || !points.length) return;
-
-      const fitMode = boxFitSelect.value || "smart_fit";
-      const valignMode = boxValignSelect.value || "center";
-      const opacityRatio = Math.max(0.35, Math.min(1, (parseInt(boxOpacityRange.value, 10) || 92) / 100));
-      const showMarkers = markerToggleSelect.value !== "hide";
-
-      const titleH = title ? 48 : 0;
-      const topPad = title ? 54 : 38;
-      const bottomPad = 30;
-      const lineHeight = Math.round(bodySize * 1.32);
-      const textMaxW = showMarkers ? (w - 135) : (w - 86);
-
-      c.save();
-      c.font = getFontFamily("700", bodySize);
-      const prepared = points.map((pt, idx) => {
-        const lines = wrapText(c, pt, textMaxW);
-        return {
-          idx,
-          marker: resolveMarker(idx, defaultMarker),
-          lines
-        };
-      });
-
-      const totalLines = prepared.reduce((acc, p) => acc + p.lines.length, 0);
-      const totalGaps = Math.max(prepared.length - 1, 0);
-      const baseGap = prepared.length > 1 ? 16 : 0;
-      const naturalContentH = topPad + titleH + (totalLines * lineHeight) + (totalGaps * baseGap) + bottomPad;
-
-      let boxH;
-      if (fitMode === "fill_space") {
-        boxH = Math.max(150, availH);
-      } else if (fitMode === "compact_fit") {
-        boxH = Math.max(145, Math.min(availH, naturalContentH));
-      } else {
-        const minReasonableH = Math.max(150, Math.min(availH, naturalContentH + 14));
-        const maxComfortableH = Math.min(availH, Math.max(minReasonableH, naturalContentH + 72));
-        boxH = points.length <= 2 ? minReasonableH : maxComfortableH;
-      }
-
-      const slackY = Math.max(0, availH - boxH);
-      let boxY = availTop;
-      if (valignMode === "center") {
-        boxY = availTop + Math.floor(slackY * 0.42);
-      } else if (valignMode === "bottom") {
-        boxY = availTop + slackY;
-      }
-
-      c.fillStyle = `rgba(25, 12, 54, ${opacityRatio.toFixed(2)})`;
-      drawRoundRect(c, x, boxY, w, boxH, 32);
-      c.fill();
-
-      c.shadowColor = "rgba(253, 224, 71, 0.35)";
-      c.shadowBlur = 16;
-      c.strokeStyle = "#f7dc79";
-      c.lineWidth = 3;
-      c.stroke();
-      c.restore();
-
-      let curY = boxY + 52;
-      if (title) {
-        c.save();
-        c.fillStyle = "#fde047";
-        c.font = getFontFamily("800", Math.min(bodySize + 2, 36));
-        c.textAlign = "center";
-        c.fillText(title, x + w / 2, curY);
-        c.restore();
-        curY += 48;
-      }
-
-      const usableH = boxY + boxH - curY - 14;
-      const gapSize = prepared.length > 1
-        ? Math.max(10, Math.min(24, Math.floor((usableH - totalLines * lineHeight) / totalGaps)))
-        : 0;
-
-      const textRightX = showMarkers ? (x + w - 82) : (x + w - 42);
-
-      c.save();
-      for (const item of prepared) {
-        if (curY + item.lines.length * lineHeight > boxY + boxH - 12) break;
-
-        if (showMarkers && item.marker) {
-          c.fillStyle = "#fde047";
-          c.font = getFontFamily("800", bodySize);
-          c.textAlign = "right";
-          c.fillText(item.marker, x + w - 34, curY);
-        }
-
-        c.fillStyle = "#f8fafc";
-        c.font = getFontFamily("700", bodySize);
-        c.textAlign = "right";
-        let ly = curY;
-        for (const wLine of item.lines) {
-          c.fillText(wLine, textRightX, ly);
-          ly += lineHeight;
-        }
-        curY = ly + gapSize;
-      }
-      c.restore();
-    }
-
-    function renderStatus() {
-      const W = 1080;
-      const H = 1920;
-      const layout = layoutSelect.value;
-      const headlineSize = parseInt(headlineSizeRange.value, 10) || 58;
-      const bodySize = parseInt(bodyFontSizeRange.value, 10) || 36;
-      const qrBoxSize = parseInt(qrSizeRange.value, 10) || 250;
-      const boxOpacity = parseInt(boxOpacityRange.value, 10) || 92;
-
-      headlineSizeVal.textContent = String(headlineSize);
-      bodyFontSizeVal.textContent = String(bodySize);
-      boxOpacityVal.textContent = String(boxOpacity);
-      qrSizeVal.textContent = String(qrBoxSize);
-
-      ctx.clearRect(0, 0, W, H);
-
-      const bg = ctx.createLinearGradient(0, 0, W, H);
-      if (themeSelect.value === "midnight") {
-        bg.addColorStop(0, "#0b0618");
-        bg.addColorStop(0.5, "#1b0e38");
-        bg.addColorStop(1, "#070311");
-      } else if (themeSelect.value === "plum") {
-        bg.addColorStop(0, "#290e59");
-        bg.addColorStop(0.5, "#160733");
-        bg.addColorStop(1, "#0b031a");
-      } else {
-        bg.addColorStop(0, "#230b4d");
-        bg.addColorStop(0.5, "#14062e");
-        bg.addColorStop(1, "#090316");
-      }
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      drawTemplateFrame(ctx, W, H);
-
-      const headline = headlineInput.value.trim() || "خدمات الإنترنت الشاملة";
-      const subHeadline = subHeadlineInput.value.trim() || "";
-      const priceTag = priceTagInput.value.trim() || getActiveTemplateLabel();
-      const ctaText = ctaInput.value.trim() || "تواصل للاستفسار والتفاصيل";
-      const contactText = contactInput.value.trim() || "servernet.ct.ws  •  0508928219";
-      const points = getCleanPoints(descInput.value);
-      const hasQr = qrToggleSelect.value === "show";
-      const bottomRowH = hasQr ? Math.max(qrBoxSize, 170) : 140;
-      const rowY = H - 92 - bottomRowH;
-
-      ctx.textAlign = "center";
-
-      if (layout === "packages") {
-        let y = drawLogoAndOptionalTag(ctx, W, 112, priceTag, 170, "gold_badge");
-
-        ctx.fillStyle = goldGradient(ctx, 140, y - 40, 940, y + 110);
-        ctx.font = getFontFamily("900", headlineSize);
-        const hLines = wrapText(ctx, headline, 900);
-        const hStep = Math.round(headlineSize * 1.16);
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += hStep;
-        });
-
-        if (subHeadline) {
-          ctx.fillStyle = "#fde047";
-          ctx.font = getFontFamily("700", 29);
-          ctx.fillText(subHeadline, W / 2, y + 4);
-          y += 42;
-        }
-
-        const pkgs = descInput.value.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
-        const availableForCards = rowY - 28 - y;
-        const cardH = Math.max(185, Math.floor((availableForCards - 36) / 3));
-        let cardY = y + 8;
-
-        pkgs.forEach((pkgStr, idx) => {
-          const [pkgTitleRaw, pkgItemsRaw] = pkgStr.split("|");
-          const pkgTitle = (pkgTitleRaw || `الباقة ${idx + 1}`).trim();
-          const items = (pkgItemsRaw || "")
-            .split(/[•،]+/)
-            .map((s) => s.trim())
-            .filter(Boolean)
-            .slice(0, 4);
-
-          ctx.save();
-          ctx.fillStyle = idx === 1 ? "rgba(44, 21, 89, 0.94)" : "rgba(25, 12, 52, 0.9)";
-          drawRoundRect(ctx, 78, cardY, W - 156, cardH, 26);
-          ctx.fill();
-          ctx.strokeStyle = "#f7dc79";
-          ctx.lineWidth = idx === 1 ? 4 : 3;
-          ctx.stroke();
-          ctx.restore();
-
-          ctx.textAlign = "right";
-          ctx.fillStyle = "#fde047";
-          ctx.font = getFontFamily("800", Math.min(bodySize, 33));
-          ctx.fillText(pkgTitle, W - 114, cardY + 46);
-
-          const itemFont = Math.max(24, bodySize - 8);
-          ctx.font = getFontFamily("700", itemFont);
-          let iy = cardY + 86;
-          items.forEach((it) => {
-            const wLines = wrapText(ctx, it, W - 175);
-            wLines.slice(0, 2).forEach((wl) => {
-              if (iy > cardY + cardH - 14) return;
-              const mk = resolveMarker(idx, "•");
-              if (mk) {
-                ctx.fillStyle = "#fde047";
-                ctx.fillText(mk, W - 116, iy);
-              }
-              ctx.fillStyle = "#f8fafc";
-              ctx.fillText(wl, mk ? (W - 142) : (W - 116), iy);
-              iy += Math.round(itemFont * 1.22);
-            });
-          });
-
-          cardY += cardH + 18;
-        });
-
-        ctx.textAlign = "center";
-        drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
-      } else if (layout === "offer_promo") {
-        let y = drawLogoAndOptionalTag(ctx, W, 112, priceTag, 170, "gold_badge");
-
-        ctx.fillStyle = goldGradient(ctx, 130, y - 40, 950, y + 110);
-        ctx.font = getFontFamily("900", headlineSize);
-        const hLines = wrapText(ctx, headline, 900);
-        const hStep = Math.round(headlineSize * 1.16);
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += hStep;
-        });
-
-        if (subHeadline) {
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = getFontFamily("700", 31);
-          ctx.fillText(subHeadline, W / 2, y + 4);
-          y += 34;
-        }
-
-        const availTop = y + 14;
-        const availH = Math.max(150, rowY - 28 - availTop);
-        const boxTitle = getResolvedBoxTitle("تفاصيل العرض والمزايا");
-        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, boxTitle, points, bodySize, "✔");
-
-        drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
-      } else if (layout === "qr_hero") {
-        let y = drawLogoAndOptionalTag(ctx, W, 112, priceTag, 170, "gold_badge");
-
-        ctx.fillStyle = goldGradient(ctx, 130, y - 40, 950, y + 110);
-        ctx.font = getFontFamily("900", headlineSize);
-        const hLines = wrapText(ctx, headline, 900);
-        const hStep = Math.round(headlineSize * 1.16);
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += hStep;
-        });
-
-        if (subHeadline) {
-          ctx.fillStyle = "#e2e8f0";
-          ctx.font = getFontFamily("700", 30);
-          ctx.fillText(subHeadline, W / 2, y + 2);
-          y += 38;
-        }
-
-        const availTop = y + 12;
-        const availH = Math.max(150, rowY - 28 - availTop);
-        const boxTitle = getResolvedBoxTitle("أبرز الخدمات والحلول");
-        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, boxTitle, points, bodySize, "✦");
-
-        drawQrAndContactRow(ctx, W, rowY, Math.max(qrBoxSize, 270), ctaText, contactText);
-      } else {
-        const badgeStyle = layout === "news_bulletin" ? "purple_pill" : "gold_badge";
-        let y = drawLogoAndOptionalTag(ctx, W, 112, priceTag, 170, badgeStyle);
-
-        ctx.fillStyle = goldGradient(ctx, 110, y - 40, 970, y + 110);
-        ctx.font = getFontFamily("900", headlineSize);
-        const hLines = wrapText(ctx, headline, 900);
-        const hStep = Math.round(headlineSize * 1.16);
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += hStep;
-        });
-
-        if (subHeadline) {
-          ctx.fillStyle = "#e2e8f0";
-          ctx.font = getFontFamily("700", 31);
-          const subLines = wrapText(ctx, subHeadline, 900);
-          subLines.slice(0, 2).forEach((sl) => {
-            ctx.fillText(sl, W / 2, y + 4);
-            y += 40;
-          });
-        }
-
-        const availTop = y + 14;
-        const availH = Math.max(150, rowY - 28 - availTop);
-        const fallbackTitle = layout === "news_bulletin"
-          ? "أبرز الأخبار والمستجدات"
-          : (layout === "ai_bot" ? "قدرات الأتمتة والرد الفوري" : "أبرز المزايا والخدمات");
-        const boxTitle = getResolvedBoxTitle(fallbackTitle);
-        const marker = layout === "news_bulletin" ? "◆" : (layout === "ai_bot" ? "✦" : "1");
-
-        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, boxTitle, points, bodySize, marker);
-
-        drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
-      }
-    }
-
-    function buildTemplates() {
-      TEMPLATES.forEach((tpl, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.dataset.tplName = tpl.name;
-        btn.className = "tpl-btn" + (idx === 0 ? " active" : "");
-        btn.innerHTML = `<strong>${tpl.name}</strong><span>${tpl.sub}</span>`;
-        btn.addEventListener("click", () => applyTemplate(tpl));
-        templatesGrid.appendChild(btn);
-      });
-    }
-
-    resetTemplateBtn.addEventListener("click", () => {
-      const currentTpl = TEMPLATES.find((t) => t.name === activeTemplateName) || TEMPLATES[0];
-      tagToggleSelect.value = "show";
-      markerToggleSelect.value = "show";
-      markerStyleSelect.value = "numbers";
-      boxTitleToggleSelect.value = "show";
-      frameStyleSelect.value = "glow_corners";
-      boxFitSelect.value = "smart_fit";
-      boxValignSelect.value = "center";
-      bodyFontSizeRange.value = "36";
-      boxOpacityRange.value = "92";
-      qrToggleSelect.value = "show";
-      qrSizeRange.value = "250";
-      applyTemplate(currentTpl);
-      showToast("تمت إعادة ضبط القالب");
-    });
-
-    customQrFile.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          if (img.naturalWidth > 0) {
-            customUploadedImg = img;
-            qrImageSelect.value = "custom";
-            renderStatus();
-            showToast("تمت إضافة صورة الباركود بنجاح");
-          }
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    [
-      layoutSelect, fontSelect, themeSelect, tagToggleSelect, markerToggleSelect,
-      markerStyleSelect, boxTitleInput, boxTitleToggleSelect, frameStyleSelect,
-      boxFitSelect, boxValignSelect, headlineSizeRange, bodyFontSizeRange,
-      boxOpacityRange, qrSizeRange, qrToggleSelect, headlineInput,
-      subHeadlineInput, priceTagInput, ctaInput, descInput, qrImageSelect,
-      contactInput
-    ].forEach((el) => {
-      el.addEventListener("input", renderStatus);
-      el.addEventListener("change", renderStatus);
-    });
-
-    downloadBtn.addEventListener("click", async () => {
-      const filename = "servernet-poster-1080x1920.png";
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
-      renderStatus();
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast("تم تحميل البوستر بدقة 1080×1920 بنجاح");
-      }, "image/png");
-    });
-
-    buildTemplates();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => renderStatus());
-    }
-    renderStatus();
-  </script>
-</body>
-</html>
+    // رسم الترويسة (العنوان الرئيسي + العنوان الفرعي) أسفل الشعار/الشارة ككتلة متماسكة
+    function drawPosterHeaderBlock(c, W, startY, headline, subHeadline, headlineSize, subColor = "#e2e8f0") {
+      let y = startY;
+      const hStep = Math.round(headline
