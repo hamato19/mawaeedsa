@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#1e0b3b" />
   <title>خدمات الإنترنت الشاملة | مصمم البوسترات والحالات الاحترافية (1080×1920)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
@@ -24,7 +27,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: "Cairo", "Tajawal", system-ui, sans-serif;
     }
 
     body {
@@ -189,14 +192,21 @@
       box-shadow: 0 0 0 1px var(--gold-main);
     }
 
-    .form-row-2 {
+    .form-row-2, .form-row-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    @media (max-width: 600px) {
-      .form-row-2 {
+    .form-row-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .form-row-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 720px) {
+      .form-row-2, .form-row-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -213,7 +223,7 @@
       font-weight: 700;
     }
 
-    input[type="text"], input[type="file"], textarea, select {
+    input[type="text"], input[type="file"], input[type="range"], textarea, select {
       width: 100%;
       background: #0c0419;
       border: 1px solid rgba(250, 204, 21, 0.28);
@@ -224,12 +234,17 @@
       outline: none;
     }
 
+    input[type="range"] {
+      padding: 6px 4px;
+      accent-color: var(--gold-main);
+    }
+
     input[type="text"]:focus, textarea:focus, select:focus {
       border-color: var(--gold-main);
     }
 
     textarea {
-      min-height: 92px;
+      min-height: 105px;
       resize: vertical;
     }
 
@@ -306,45 +321,70 @@
       <h1 class="panel-title">اختر نمط البوستر الإعلاني (هوية SERVERNET الملكية)</h1>
       <div class="templates-grid" id="templatesGrid"></div>
 
-      <div class="form-row-2">
+      <div class="form-row-3">
         <div class="form-group">
-          <label for="layoutSelect">أسلوب التصميم الهندسي</label>
+          <label for="layoutSelect">أسلوب التصميم</label>
           <select id="layoutSelect">
-            <option value="ai_bot">موظف مبيعات آلي + شبكة إلكترونية وأشرطة ذهبية</option>
-            <option value="packages">باقات الرد الآلي / الخدمات (3 بطاقات ذهبية)</option>
-            <option value="offer_promo">عرض خاص بشارة سعر مائلة + مزايا وباركود</option>
-            <option value="ad_promo">قالب إعلاني مميز + بطاقة عرض ومزايا</option>
-            <option value="news_bulletin">قالب أخبار ومستجدات + نشرة إخبارية ملكية</option>
-            <option value="qr_hero">بطاقة باركود بارزة للوصول المباشر</option>
+            <option value="ad_promo">قالب إعلاني مميز + باركود</option>
+            <option value="news_bulletin">قالب أخبار ومستجدات + باركود</option>
+            <option value="ai_bot">موظف مبيعات آلي + باركود</option>
+            <option value="packages">باقات الرد الآلي + باركود</option>
+            <option value="offer_promo">عرض سعر مائل + باركود</option>
+            <option value="qr_hero">باركود بارز + تفاصيل</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="themeSelect">تدرج الخلفية الملكية</label>
+          <label for="fontSelect">نوع الخط العربي</label>
+          <select id="fontSelect">
+            <option value="Cairo">Cairo (حديث وواضح جداً)</option>
+            <option value="Tajawal">Tajawal (ناعم وعصري)</option>
+            <option value="Almarai">Almarai (قوي وبارز للعناوين)</option>
+            <option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic (تقني أنيق)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="themeSelect">تدرج الخلفية</label>
           <select id="themeSelect">
-            <option value="royal">بنفسجي ملكي متوهج + إطار هندسي ذهبي</option>
-            <option value="midnight">ليلي عميق فخم + إضاءة ذهبية</option>
-            <option value="plum">أرجواني مخملي + لمعة زوايا ذهبية</option>
+            <option value="royal">بنفسجي ملكي + ذهبي</option>
+            <option value="midnight">ليلي عميق + ذهبي</option>
+            <option value="plum">أرجواني مخملي + ذهبي</option>
           </select>
         </div>
       </div>
 
       <div class="form-row-2">
         <div class="form-group">
-          <label for="headlineInput">العنوان الرئيسي الكبير (الذهبي)</label>
-          <input type="text" id="headlineInput" value="موظف مبيعات آلي" />
+          <label for="bodyFontSizeRange">حجم خط النقاط والتفاصيل: <span id="bodyFontSizeVal">36</span>px</label>
+          <input type="range" id="bodyFontSizeRange" min="28" max="48" step="1" value="36" />
+        </div>
+
+        <div class="form-group">
+          <label for="qrToggleSelect">الباركود في جميع القوالب</label>
+          <select id="qrToggleSelect">
+            <option value="show">إظهار الباركود في جميع القوالب</option>
+            <option value="hide">إخفاء الباركود</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="headlineInput">العنوان الرئيسي الكبير</label>
+          <input type="text" id="headlineInput" value="إطلاق متجرك أو موقعك باحترافية" />
         </div>
 
         <div class="form-group">
           <label for="subHeadlineInput">العنوان الفرعي / الشارة العلوية</label>
-          <input type="text" id="subHeadlineInput" value="يرد على عملائك 24 ساعة ويرفع مبيعاتك بدون راتب شهري" />
+          <input type="text" id="subHeadlineInput" value="تصميم متكامل وسريع جاهز لاستقبال العملاء" />
         </div>
       </div>
 
       <div class="form-row-2">
         <div class="form-group">
           <label for="priceTagInput">شارة السعر أو الوسم (إعلان / عاجل / سعر)</label>
-          <input type="text" id="priceTagInput" value="الباقة الاقتصادية | 39 ريال فقط" />
+          <input type="text" id="priceTagInput" value="إعلان خاص" />
         </div>
 
         <div class="form-group">
@@ -354,18 +394,17 @@
       </div>
 
       <div class="form-group">
-        <label for="descInput">المزايا أو الباقات أو النقاط الإخبارية (كل سطر يظهر بنقطة أو بند)</label>
-        <textarea id="descInput">رد فوري وتلقائي على مدار الساعة
-تحويل الاستفسارات إلى مبيعات فورية
-استقبال آلاف العملاء في وقت واحد
-توفير تكلفة التوظيف والرواتب الشهرية</textarea>
+        <label for="descInput">المزايا أو الأخبار أو الباقات (كل سطر أو جملة تُرتّب وتُلف تلقائياً داخل الإطار)</label>
+        <textarea id="descInput">واجهة عصرية متجاوبة مع الجوال والكمبيوتر
+ربط مباشر بالواتساب ومنصات الدفع والطلب
+تهيئة أساسية للظهور والسرعة وسهولة التصفح
+تسليم منظم ومتابعة فنية بعد الإطلاق</textarea>
       </div>
 
       <div class="form-row-2">
         <div class="form-group">
-          <label for="qrImageSelect">عرض الباركود في التصميم</label>
+          <label for="qrImageSelect">ملف الباركود</label>
           <select id="qrImageSelect">
-            <option value="none">بدون باركود (تصميم إعلاني كامل مثل النماذج)</option>
             <option value="./qr-whatsapp-catalog.png">باركود الكتالوج (qr-whatsapp-catalog.png)</option>
             <option value="./qr-servernet-site.png">باركود الموقع (qr-servernet-site.png)</option>
             <option value="./qr-mawaeedsa.png">باركود المواعيد (qr-mawaeedsa.png)</option>
@@ -374,7 +413,7 @@
         </div>
 
         <div class="form-group">
-          <label for="customQrFile">رفع صورة / باركود من الجهاز</label>
+          <label for="customQrFile">رفع صورة باركود من الجهاز</label>
           <input type="file" id="customQrFile" accept="image/*" />
         </div>
       </div>
@@ -395,15 +434,41 @@
         <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
       <div id="statusToast" class="status-toast"></div>
-      <p class="note">مصمم بنفس الهوية الهندسية الذهبية والبنفسجية الملكية بدقة 1080×1920 جاهز للنشر مباشرة.</p>
+      <p class="note">نصوص مرتبة وملتفّة تلقائياً بدون خروج عن الإطار مع دعم خطوط عربية متعددة وباركود في جميع القوالب.</p>
     </section>
   </main>
 
   <script>
     const TEMPLATES = [
       {
+        name: "قالب إعلاني مميز",
+        sub: "شارة إعلان + نقاط واضحة + باركود",
+        layout: "ad_promo",
+        theme: "royal",
+        headline: "إطلاق متجرك أو موقعك باحترافية",
+        subHeadline: "تصميم متكامل وسريع جاهز لاستقبال العملاء",
+        priceTag: "إعلان خاص",
+        cta: "احجز عرضك الإعلاني الآن",
+        desc: "واجهة عصرية متجاوبة مع الجوال والكمبيوتر\nربط مباشر بالواتساب ومنصات الدفع والطلب\nتهيئة أساسية للظهور والسرعة وسهولة التصفح\nتسليم منظم ومتابعة فنية بعد الإطلاق",
+        qrImg: "./qr-whatsapp-catalog.png",
+        contact: "0508928219  •  servernet.ct.ws"
+      },
+      {
+        name: "قالب أخبار ومستجدات",
+        sub: "نشرة إخبارية ملكية + باركود",
+        layout: "news_bulletin",
+        theme: "midnight",
+        headline: "أبرز المستجدات والتحديثات الرقمية",
+        subHeadline: "نشرة خدمات الإنترنت الشاملة • SERVERNET",
+        priceTag: "مستجدات اليوم",
+        cta: "تواصل للاستفسار والتفاصيل",
+        desc: "تحديث الخدمات الرقمية وإتاحة الحجز المباشر عبر المنصة\nإطلاق قوالب وحلول جديدة لتشغيل المتاجر والأتمتة\nتحسينات مستمرة على سرعة الاستجابة وجودة التنفيذ\nدعم متواصل عبر الواتساب لجميع العملاء والمشاريع",
+        qrImg: "./qr-servernet-site.png",
+        contact: "0508928219  •  servernet.ct.ws"
+      },
+      {
         name: "موظف مبيعات آلي",
-        sub: "تصميم شبكة تقنية + أشرطة ذهبية",
+        sub: "شبكة تقنية + أشرطة ذهبية + باركود",
         layout: "ai_bot",
         theme: "royal",
         headline: "موظف مبيعات آلي",
@@ -411,7 +476,7 @@
         priceTag: "رد تلقائي 24/7",
         cta: "تواصل معنا للبدء فوراً",
         desc: "رد فوري وتلقائي على مدار الساعة\nتحويل الاستفسارات إلى مبيعات فورية\nاستقبال آلاف العملاء في وقت واحد\nتوفير تكلفة التوظيف والرواتب الشهرية",
-        qrImg: "none",
+        qrImg: "./qr-whatsapp-catalog.png",
         contact: "0508928219  •  servernet.ct.ws"
       },
       {
@@ -423,39 +488,13 @@
         subHeadline: "موظف مبيعات آلي يعمل على مدار 24 ساعة",
         priceTag: "الأكثر طلباً",
         cta: "اطلب تفاصيل الباقات وعرضاً للبوت",
-        desc: "الباقة الأساسية (التأسيس) | إعداد حساب واتساب الرسمي API • ردود تلقائية مجهزة لأهم الأسئلة • تحويل فوري للاستفسارات الشائعة • تجهيز وتفعيل خلال 48 ساعة\nباقة النمو (موظف المبيعات) | رد آلي ذكي ومتواصل 24/7 • ربط مباشر بالمتجر ونظام الحجوزات • إرسال إشعارات وتأكيد الطلبات تلقائياً • متابعة السلات المتروكة واسترجاع العملاء\nالباقة الاحترافية (التشغيل والمتابعة) | تحسين وتحديث سيناريوهات الرد شهرياً • ربط الأنظمة وتكامل متعدد القنوات • لوحة تحكم وتقارير مبيعات دورية • دعم فني وصيانة مستمرة للبوت",
-        qrImg: "none",
-        contact: "0508928219  •  servernet.ct.ws"
-      },
-      {
-        name: "قالب إعلاني مميز",
-        sub: "شارة إعلان + بطاقة عرض ومزايا",
-        layout: "ad_promo",
-        theme: "royal",
-        headline: "إطلاق متجرك أو موقعك باحترافية",
-        subHeadline: "تصميم متكامل وسريع جاهز لاستقبال العملاء",
-        priceTag: "إعلان خاص",
-        cta: "احجز عرضك الإعلاني الآن",
-        desc: "واجهة عصرية متجاوبة مع الجوال والكمبيوتر\nربط مباشر بالواتساب ومنصات الدفع والطلب\nتهيئة أساسية للظهور والسرعة وسهولة التصفح\nتسليم منظم ومتابعة فنية بعد الإطلاق",
-        qrImg: "none",
-        contact: "0508928219  •  servernet.ct.ws"
-      },
-      {
-        name: "قالب أخبار ومستجدات",
-        sub: "نشرة إخبارية ملكية + نقاط محدثة",
-        layout: "news_bulletin",
-        theme: "midnight",
-        headline: "أبرز المستجدات والتحديثات الرقمية",
-        subHeadline: "نشرة خدمات الإنترنت الشاملة • SERVERNET",
-        priceTag: "مستجدات اليوم",
-        cta: "تواصل للاستفسار والتفاصيل",
-        desc: "تحديث الخدمات الرقمية وإتاحة الحجز المباشر عبر المنصة\nإطلاق قوالب وحلول جديدة لتشغيل المتاجر والأتمتة\nتحسينات مستمرة على سرعة الاستجابة وجودة التنفيذ\nدعم متواصل عبر الواتساب لجميع العملاء والمشاريع",
-        qrImg: "none",
+        desc: "الباقة الأساسية | إعداد حساب واتساب API • ردود تلقائية مجهزة • تحويل فوري للاستفسارات • تفعيل خلال 48 ساعة\nباقة النمو | رد آلي ذكي 24/7 • ربط مباشر بالمتجر والحجوزات • إشعارات تلقائية للطلبات • متابعة السلات المتروكة\nالباقة الاحترافية | تحديث سيناريوهات الرد شهرياً • تكامل متعدد القنوات • لوحة تحكم وتقارير • دعم فني مستمر",
+        qrImg: "./qr-whatsapp-catalog.png",
         contact: "0508928219  •  servernet.ct.ws"
       },
       {
         name: "عرض دعوات إلكترونية 39 ريال",
-        sub: "شارة سعر مائلة + بطاقة مزايا",
+        sub: "شارة سعر مائلة + مزايا + باركود",
         layout: "offer_promo",
         theme: "plum",
         headline: "تصميم دعوات إلكترونية فاخرة",
@@ -463,12 +502,12 @@
         priceTag: "الباقة الاقتصادية | 39 ريال فقط",
         cta: "اطلب دعوتك الآن عبر الواتساب",
         desc: "قالب فيديو احترافي جاهز (مقاس 9:16)\nتعديل كامل للأسماء والتاريخ والموقع\nمدة 15 - 20 ثانية (بموسيقى أو بدون)\nتسليم سريع خلال نفس اليوم",
-        qrImg: "none",
+        qrImg: "./qr-whatsapp-catalog.png",
         contact: "0508928219  •  servernet.ct.ws"
       },
       {
-        name: "تشغيل المتاجر + باركود",
-        sub: "بطاقة خدمات + باركود مباشر",
+        name: "تشغيل المتاجر + باركود بارز",
+        sub: "بطاقة باركود كبيرة + نقاط الخدمات",
         layout: "qr_hero",
         theme: "midnight",
         headline: "تشغيل وإدارة المواقع والمتاجر",
@@ -485,7 +524,11 @@
     const ctx = canvas.getContext("2d");
 
     const layoutSelect = document.getElementById("layoutSelect");
+    const fontSelect = document.getElementById("fontSelect");
     const themeSelect = document.getElementById("themeSelect");
+    const bodyFontSizeRange = document.getElementById("bodyFontSizeRange");
+    const bodyFontSizeVal = document.getElementById("bodyFontSizeVal");
+    const qrToggleSelect = document.getElementById("qrToggleSelect");
     const headlineInput = document.getElementById("headlineInput");
     const subHeadlineInput = document.getElementById("subHeadlineInput");
     const priceTagInput = document.getElementById("priceTagInput");
@@ -502,7 +545,7 @@
 
     const logoImg = new Image();
     logoImg.crossOrigin = "anonymous";
-    logoImg.src = "./icon-512.png";
+    logoImg.src = "./icon-192.png";
     logoImg.onload = () => renderStatus();
 
     const qrImagesCache = {};
@@ -516,6 +559,11 @@
       };
       qrImagesCache[src] = img;
     });
+
+    function getFontFamily(weight = "700", size = 32) {
+      const fam = fontSelect.value || "Cairo";
+      return `${weight} ${size}px "${fam}", "Cairo", Tahoma, Arial, sans-serif`;
+    }
 
     function showToast(msg) {
       statusToast.textContent = msg || "";
@@ -551,6 +599,22 @@
       }
       lines.push(current);
       return lines;
+    }
+
+    function getCleanPoints(rawText) {
+      const lines = (rawText || "")
+        .split(/\r?\n+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (lines.length >= 2) return lines.slice(0, 4);
+
+      const single = lines[0] || "";
+      const splitByPunct = single
+        .split(/[،.؛]+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 3);
+      if (splitByPunct.length >= 2) return splitByPunct.slice(0, 4);
+      return single ? [single] : [];
     }
 
     function goldGradient(c, x1, y1, x2, y2) {
@@ -635,167 +699,21 @@
       c.restore();
     }
 
-    function drawBotIcon(c, cx, cy, r, mode) {
-      c.save();
-      c.strokeStyle = "#f7dc79";
-      c.fillStyle = "#f7dc79";
-      c.lineWidth = 5;
-
-      c.beginPath();
-      c.arc(cx, cy, r, 0.25 * Math.PI, 1.85 * Math.PI);
-      c.stroke();
-
-      drawRoundRect(c, cx - 34, cy - 22, 68, 48, 16);
-      c.fill();
-
-      c.beginPath();
-      c.moveTo(cx, cy - 22);
-      c.lineTo(cx, cy - 38);
-      c.stroke();
-      c.beginPath();
-      c.arc(cx, cy - 42, 6, 0, Math.PI * 2);
-      c.fill();
-
-      c.fillStyle = "#150b2b";
-      drawRoundRect(c, cx - 24, cy - 11, 48, 22, 9);
-      c.fill();
-
-      c.fillStyle = "#fde047";
-      c.beginPath();
-      c.arc(cx - 11, cy, 4.5, 0, Math.PI * 2);
-      c.arc(cx + 11, cy, 4.5, 0, Math.PI * 2);
-      c.fill();
-
-      if (mode === 1) {
-        c.fillStyle = "#fde047";
-        c.fillRect(cx + 22, cy + 16, 9, 18);
-        c.fillRect(cx + 35, cy + 8, 9, 26);
-        c.fillRect(cx + 48, cy - 2, 9, 36);
-      }
-      c.restore();
-    }
-
-    function drawPhoneHubIllustration(c, cx, cy) {
-      c.save();
-      const pw = 290;
-      const ph = 520;
-      const px = cx - pw / 2;
-      const py = cy - ph / 2;
-
-      c.strokeStyle = "rgba(247, 220, 121, 0.45)";
-      c.lineWidth = 2.5;
-      const traces = [
-        [px, py + 110, px - 130, py + 110, px - 170, py + 70, px - 260, py + 70],
-        [px, py + 230, px - 180, py + 230, px - 220, py + 270, px - 300, py + 270],
-        [px, py + 360, px - 140, py + 360, px - 190, py + 410, px - 270, py + 410],
-        [px + pw, py + 120, px + pw + 140, py + 120, px + pw + 185, py + 75, px + pw + 265, py + 75],
-        [px + pw, py + 250, px + pw + 170, py + 250, px + pw + 215, py + 295, px + pw + 295, py + 295],
-        [px + pw, py + 380, px + pw + 130, py + 380, px + pw + 175, py + 425, px + pw + 255, py + 425]
-      ];
-      traces.forEach((t) => {
-        c.beginPath();
-        c.moveTo(t[0], t[1]);
-        c.lineTo(t[2], t[3]);
-        c.lineTo(t[4], t[5]);
-        c.lineTo(t[6], t[7]);
-        c.stroke();
-        c.fillStyle = "#fde047";
-        c.beginPath();
-        c.arc(t[6], t[7], 6, 0, Math.PI * 2);
-        c.fill();
-      });
-
-      c.fillStyle = "#120826";
-      drawRoundRect(c, px, py, pw, ph, 38);
-      c.fill();
-      c.strokeStyle = goldGradient(c, px, py, px + pw, py + ph);
-      c.lineWidth = 6;
-      c.stroke();
-
-      c.fillStyle = "#1d103a";
-      drawRoundRect(c, px + 14, py + 14, pw - 28, ph - 28, 28);
-      c.fill();
-
-      function chatCard(bx, by, bw, bh, isGold) {
-        c.fillStyle = isGold ? "rgba(216, 158, 40, 0.88)" : "rgba(33, 18, 66, 0.94)";
-        drawRoundRect(c, bx, by, bw, bh, 18);
-        c.fill();
-        c.strokeStyle = "#f7dc79";
-        c.lineWidth = 3;
-        c.stroke();
-
-        c.fillStyle = isGold ? "#150b2b" : "#f7dc79";
-        c.beginPath();
-        c.arc(bx + bw - 34, by + bh / 2, 18, 0, Math.PI * 2);
-        c.fill();
-
-        c.fillStyle = isGold ? "rgba(21, 11, 43, 0.7)" : "rgba(248, 250, 252, 0.65)";
-        drawRoundRect(c, bx + 22, by + 22, bw - 82, 10, 5);
-        c.fill();
-        drawRoundRect(c, bx + 48, by + 42, bw - 108, 10, 5);
-        c.fill();
-      }
-
-      chatCard(cx - 215, py + 75, 255, 76, false);
-      chatCard(cx - 35, py + 195, 265, 82, true);
-      chatCard(cx - 215, py + 315, 255, 76, false);
-
-      c.fillStyle = "rgba(28, 15, 58, 0.94)";
-      drawRoundRect(c, cx + 175, py + 35, 165, 125, 20);
-      c.fill();
-      c.strokeStyle = "#f7dc79";
-      c.lineWidth = 3;
-      c.stroke();
-      c.strokeStyle = "#fde047";
-      c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(cx + 200, py + 130);
-      c.lineTo(cx + 235, py + 100);
-      c.lineTo(cx + 265, py + 112);
-      c.lineTo(cx + 310, py + 65);
-      c.stroke();
-
-      c.restore();
-    }
-
-    function drawCtaButton(c, W, y, text, contactText) {
-      const btnW = Math.min(Math.max(c.measureText(text).width + 130, 620), 860);
-      const btnH = 84;
-      const btnX = (W - btnW) / 2;
-
-      c.save();
-      c.shadowColor = "rgba(234, 179, 8, 0.42)";
-      c.shadowBlur = 20;
-      c.fillStyle = goldGradient(c, btnX, y, btnX + btnW, y + btnH);
-      drawRoundRect(c, btnX, y, btnW, btnH, 42);
-      c.fill();
-
-      c.shadowBlur = 0;
-      c.fillStyle = "#160a2c";
-      c.font = "bold 36px Tahoma, Arial, sans-serif";
-      c.textAlign = "center";
-      c.fillText(text, W / 2, y + 54);
-
-      if (contactText) {
-        c.fillStyle = "#fde047";
-        c.font = "bold 28px Tahoma, Arial, sans-serif";
-        c.fillText(contactText, W / 2, y + 132);
-      }
-      c.restore();
-    }
-
     function drawQrCard(c, x, y, w, h, contactText) {
+      if (qrToggleSelect.value === "hide") return;
       c.save();
       c.fillStyle = "#ffffff";
-      drawRoundRect(c, x, y, w, h, 30);
+      drawRoundRect(c, x, y, w, h, 28);
       c.fill();
       c.strokeStyle = "#f7dc79";
       c.lineWidth = 6;
       c.stroke();
 
-      const qrSize = Math.min(w - 44, h - 92);
+      const captionH = 68;
+      const pad = 18;
+      const qrSize = Math.min(w - pad * 2, h - pad * 2 - captionH);
       const qx = x + (w - qrSize) / 2;
-      const qy = y + 20;
+      const qy = y + pad;
       const src = qrImageSelect.value;
       const img = src === "custom" ? customUploadedImg : qrImagesCache[src];
 
@@ -805,15 +723,107 @@
         c.fillStyle = "#f1f5f9";
         c.fillRect(qx, qy, qrSize, qrSize);
         c.fillStyle = "#1e1b4b";
-        c.font = "bold 22px Tahoma, Arial, sans-serif";
+        c.font = getFontFamily("700", 22);
         c.textAlign = "center";
         c.fillText("ارفع صورة الباركود", x + w / 2, qy + qrSize / 2);
       }
 
       c.fillStyle = "#1e1b4b";
-      c.font = "bold 24px Tahoma, Arial, sans-serif";
+      c.font = getFontFamily("800", 22);
       c.textAlign = "center";
-      c.fillText(contactText || "0508928219 • servernet.ct.ws", x + w / 2, qy + qrSize + 42);
+      const label = (contactText || "0508928219 • servernet.ct.ws").trim();
+      c.fillText(label.length > 34 ? label.slice(0, 32) + "..." : label, x + w / 2, qy + qrSize + 40);
+      c.restore();
+    }
+
+    function drawCtaButton(c, W, y, text, contactText) {
+      c.save();
+      c.font = getFontFamily("800", 34);
+      const btnW = Math.min(Math.max(c.measureText(text).width + 130, 580), 860);
+      const btnH = 78;
+      const btnX = (W - btnW) / 2;
+
+      c.shadowColor = "rgba(234, 179, 8, 0.42)";
+      c.shadowBlur = 18;
+      c.fillStyle = goldGradient(c, btnX, y, btnX + btnW, y + btnH);
+      drawRoundRect(c, btnX, y, btnW, btnH, 39);
+      c.fill();
+
+      c.shadowBlur = 0;
+      c.fillStyle = "#160a2c";
+      c.textAlign = "center";
+      c.fillText(text, W / 2, y + 50);
+
+      if (contactText) {
+        c.fillStyle = "#fde047";
+        c.font = getFontFamily("700", 28);
+        c.fillText(contactText, W / 2, y + 122);
+      }
+      c.restore();
+    }
+
+    function renderFormattedPointsBox(c, x, y, w, h, title, points, bodySize, markerChar) {
+      c.save();
+      c.fillStyle = "rgba(25, 12, 54, 0.92)";
+      drawRoundRect(c, x, y, w, h, 32);
+      c.fill();
+
+      c.shadowColor = "rgba(253, 224, 71, 0.35)";
+      c.shadowBlur = 16;
+      c.strokeStyle = "#f7dc79";
+      c.lineWidth = 3;
+      c.stroke();
+      c.restore();
+
+      let curY = y + 58;
+      if (title) {
+        c.save();
+        c.fillStyle = "#fde047";
+        c.font = getFontFamily("800", Math.min(bodySize + 2, 38));
+        c.textAlign = "center";
+        c.fillText(title, x + w / 2, curY);
+        c.restore();
+        curY += 56;
+      }
+
+      const usableH = y + h - curY - 24;
+      const lineHeight = Math.round(bodySize * 1.38);
+      const textMaxW = w - 135;
+
+      c.save();
+      c.font = getFontFamily("700", bodySize);
+      const prepared = points.map((pt, idx) => {
+        const lines = wrapText(c, pt, textMaxW);
+        return {
+          idx,
+          marker: markerChar || String(idx + 1),
+          lines
+        };
+      });
+
+      const totalLines = prepared.reduce((acc, p) => acc + p.lines.length, 0);
+      const totalGaps = Math.max(prepared.length - 1, 0);
+      const gapSize = prepared.length > 1
+        ? Math.max(14, Math.min(30, Math.floor((usableH - totalLines * lineHeight) / totalGaps)))
+        : 0;
+
+      for (const item of prepared) {
+        if (curY + item.lines.length * lineHeight > y + h - 18) break;
+
+        c.fillStyle = "#fde047";
+        c.font = getFontFamily("800", bodySize);
+        c.textAlign = "right";
+        c.fillText(item.marker, x + w - 34, curY);
+
+        c.fillStyle = "#f8fafc";
+        c.font = getFontFamily("700", bodySize);
+        let ly = curY;
+        for (const wLine of item.lines) {
+          c.fillText(wLine, x + w - 82, ly);
+          ly += lineHeight;
+        }
+        curY = ly + gapSize;
+      }
       c.restore();
     }
 
@@ -821,6 +831,9 @@
       const W = 1080;
       const H = 1920;
       const layout = layoutSelect.value;
+      const bodySize = parseInt(bodyFontSizeRange.value, 10) || 36;
+      bodyFontSizeVal.textContent = String(bodySize);
+
       ctx.clearRect(0, 0, W, H);
 
       const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -842,187 +855,76 @@
 
       drawGlowingCornerFrames(ctx, W, H);
 
-      const headline = headlineInput.value.trim() || "موظف مبيعات آلي";
+      const headline = headlineInput.value.trim() || "خدمات الإنترنت الشاملة";
       const subHeadline = subHeadlineInput.value.trim() || "";
-      const priceTag = priceTagInput.value.trim() || "الأكثر طلباً";
+      const priceTag = priceTagInput.value.trim() || "إعلان خاص";
       const ctaText = ctaInput.value.trim() || "تواصل معنا للبدء فوراً";
-      const contactText = contactInput.value.trim() || "0508928219 • servernet.ct.ws";
-      const rawLines = descInput.value.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean);
+      const contactText = contactInput.value.trim() || "0508928219  •  servernet.ct.ws";
+      const points = getCleanPoints(descInput.value);
+      const hasQr = qrToggleSelect.value === "show";
 
       ctx.textAlign = "center";
 
-      if (layout === "ad_promo") {
-        // Ad Layout: Gold Ad Badge + Bold Headline + Highlight Showcase Card + Numbered/Check Points
-        ctx.fillStyle = "#fde047";
-        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-        ctx.fillText("خدمات الإنترنت الشاملة • SERVERNET", W / 2, 132);
-
-        const badgeW = Math.min(Math.max(ctx.measureText(priceTag || "إعلان ممول").width + 90, 260), 540);
-        ctx.fillStyle = goldGradient(ctx, (W - badgeW) / 2, 160, (W + badgeW) / 2, 224);
-        drawRoundRect(ctx, (W - badgeW) / 2, 160, badgeW, 64, 16);
-        ctx.fill();
-        ctx.fillStyle = "#160a2c";
-        ctx.font = "bold 32px Tahoma, Arial, sans-serif";
-        ctx.fillText(priceTag || "إعلان ممول", W / 2, 203);
-
-        ctx.fillStyle = goldGradient(ctx, 120, 250, 960, 420);
-        ctx.font = "bold 68px Tahoma, Arial, sans-serif";
-        const hLines = wrapText(ctx, headline, 900);
-        let y = 310;
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += 82;
-        });
-
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-        ctx.fillText(subHeadline, W / 2, y + 8);
-
-        const cardY = y + 66;
-        const cardH = qrImageSelect.value === "none" ? 760 : 560;
-        ctx.save();
-        ctx.fillStyle = "rgba(26, 13, 56, 0.92)";
-        drawRoundRect(ctx, 78, cardY, W - 156, cardH, 34);
-        ctx.fill();
-        ctx.shadowColor = "rgba(253, 224, 71, 0.35)";
-        ctx.shadowBlur = 18;
-        ctx.strokeStyle = "#f7dc79";
-        ctx.lineWidth = 3.5;
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.fillStyle = "#fde047";
-        ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-        ctx.fillText("✦ لماذا هذا العرض مناسب لك؟ ✦", W / 2, cardY + 66);
-
-        ctx.textAlign = "right";
-        let iy = cardY + 145;
-        const step = Math.floor((cardH - 130) / Math.max(rawLines.slice(0, 4).length, 1));
-        rawLines.slice(0, 4).forEach((line, idx) => {
-          ctx.fillStyle = goldGradient(ctx, W - 170, iy - 28, W - 115, iy + 18);
-          drawRoundRect(ctx, W - 172, iy - 32, 52, 52, 14);
-          ctx.fill();
-
-          ctx.fillStyle = "#160a2c";
-          ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(String(idx + 1), W - 146, iy + 5);
-
-          ctx.textAlign = "right";
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "bold 31px Tahoma, Arial, sans-serif";
-          const wrapped = wrapText(ctx, line, W - 265);
-          let wy = iy + 4;
-          wrapped.slice(0, 2).forEach((wLine) => {
-            ctx.fillText(wLine, W - 192, wy);
-            wy += 42;
-          });
-          iy += step;
-        });
-
-        ctx.textAlign = "center";
-        if (qrImageSelect.value !== "none") {
-          drawQrCard(ctx, (W - 320) / 2, cardY + cardH + 24, 320, 345, contactText);
-          drawCtaButton(ctx, W, 1715, ctaText, "");
-        } else {
-          drawCtaButton(ctx, W, cardY + cardH + 55, ctaText, contactText);
-        }
-      } else if (layout === "news_bulletin") {
-        // News Bulletin Layout: Breaking/Update Header + Royal Frame + Structured News Points
-        const tagW = Math.min(Math.max(ctx.measureText(priceTag || "مستجدات اليوم").width + 90, 270), 540);
+      if (layout === "news_bulletin") {
+        // News Bulletin Layout + QR in all templates
+        const tagW = Math.min(Math.max(ctx.measureText(priceTag).width + 95, 270), 560);
         ctx.fillStyle = "rgba(124, 58, 237, 0.45)";
-        drawRoundRect(ctx, (W - tagW) / 2, 118, tagW, 56, 28);
+        drawRoundRect(ctx, (W - tagW) / 2, 105, tagW, 56, 28);
         ctx.fill();
         ctx.strokeStyle = "#fde047";
         ctx.lineWidth = 2.5;
         ctx.stroke();
         ctx.fillStyle = "#fde047";
-        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-        ctx.fillText(priceTag || "مستجدات اليوم", W / 2, 155);
+        ctx.font = getFontFamily("800", 28);
+        ctx.fillText(priceTag, W / 2, 142);
 
-        ctx.fillStyle = goldGradient(ctx, 120, 200, 960, 370);
-        ctx.font = "bold 66px Tahoma, Arial, sans-serif";
+        ctx.fillStyle = goldGradient(ctx, 110, 180, 970, 350);
+        ctx.font = getFontFamily("900", 62);
         const hLines = wrapText(ctx, headline, 900);
-        let y = 258;
+        let y = 238;
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 80;
+          y += 76;
         });
 
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "bold 32px Tahoma, Arial, sans-serif";
-        ctx.fillText(subHeadline, W / 2, y + 6);
-
-        // Divider rule
-        ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(140, y + 48);
-        ctx.lineTo(W - 140, y + 48);
-        ctx.stroke();
-
-        const boxY = y + 78;
-        const boxH = qrImageSelect.value === "none" ? 780 : 570;
-        ctx.fillStyle = "rgba(21, 11, 43, 0.92)";
-        drawRoundRect(ctx, 80, boxY, W - 160, boxH, 32);
-        ctx.fill();
-        ctx.strokeStyle = "#f7dc79";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        ctx.textAlign = "right";
-        let ny = boxY + 85;
-        const nStep = Math.floor((boxH - 80) / Math.max(rawLines.slice(0, 4).length, 1));
-        rawLines.slice(0, 4).forEach((item) => {
-          ctx.fillStyle = "#fde047";
-          ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-          ctx.fillText("◆", W - 122, ny);
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-          const wrapped = wrapText(ctx, item, W - 245);
-          let wy = ny;
-          wrapped.slice(0, 2).forEach((wLine) => {
-            ctx.fillText(wLine, W - 168, wy);
-            wy += 42;
-          });
-          ny += nStep;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = getFontFamily("700", 32);
+        const subLines = wrapText(ctx, subHeadline, 900);
+        subLines.slice(0, 2).forEach((sl) => {
+          ctx.fillText(sl, W / 2, y + 6);
+          y += 44;
         });
 
-        ctx.textAlign = "center";
-        if (qrImageSelect.value !== "none") {
-          drawQrCard(ctx, (W - 320) / 2, boxY + boxH + 22, 320, 345, contactText);
-          drawCtaButton(ctx, W, 1715, ctaText, "");
+        const boxY = y + 26;
+        const boxH = hasQr ? 650 : 940;
+        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ أبرز الأخبار والمستجدات ✦", points, bodySize, "◆");
+
+        if (hasQr) {
+          drawQrCard(ctx, (W - 310) / 2, boxY + boxH + 22, 310, 338, contactText);
+          drawCtaButton(ctx, W, 1730, ctaText, "");
         } else {
-          drawCtaButton(ctx, W, boxY + boxH + 55, ctaText, contactText);
+          drawCtaButton(ctx, W, boxY + boxH + 45, ctaText, contactText);
         }
       } else if (layout === "packages") {
-        ctx.fillStyle = goldGradient(ctx, 180, 110, 900, 290);
-        ctx.font = "bold 72px Tahoma, Arial, sans-serif";
-        const hLines = wrapText(ctx, headline, 880);
-        let y = 185;
+        ctx.fillStyle = goldGradient(ctx, 140, 95, 940, 250);
+        ctx.font = getFontFamily("900", 62);
+        const hLines = wrapText(ctx, headline, 900);
+        let y = 156;
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 88;
+          y += 74;
         });
 
         if (subHeadline) {
-          const pw = Math.min(ctx.measureText(subHeadline).width + 90, 860);
-          ctx.fillStyle = "rgba(28, 14, 58, 0.85)";
-          drawRoundRect(ctx, (W - pw) / 2, y - 22, pw, 62, 31);
-          ctx.fill();
-          ctx.strokeStyle = "#f7dc79";
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
           ctx.fillStyle = "#fde047";
-          ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-          ctx.fillText(subHeadline, W / 2, y + 18);
-          y += 74;
+          ctx.font = getFontFamily("700", 30);
+          ctx.fillText(subHeadline, W / 2, y + 6);
+          y += 48;
         }
 
-        const pkgs = rawLines.slice(0, 3);
-        let cardY = y + 12;
-        const cardH = 355;
+        const pkgs = descInput.value.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
+        const cardH = hasQr ? 320 : 380;
+        let cardY = y + 10;
 
         pkgs.forEach((pkgStr, idx) => {
           const [pkgTitleRaw, pkgItemsRaw] = pkgStr.split("|");
@@ -1034,199 +936,184 @@
             .slice(0, 4);
 
           ctx.save();
-          ctx.fillStyle = idx === 1 ? "rgba(44, 21, 89, 0.92)" : "rgba(25, 12, 52, 0.88)";
-          drawRoundRect(ctx, 84, cardY, W - 168, cardH, 28);
+          ctx.fillStyle = idx === 1 ? "rgba(44, 21, 89, 0.94)" : "rgba(25, 12, 52, 0.9)";
+          drawRoundRect(ctx, 78, cardY, W - 156, cardH, 26);
           ctx.fill();
-
-          ctx.shadowColor = idx === 1 ? "rgba(253, 224, 71, 0.45)" : "rgba(234, 179, 8, 0.25)";
-          ctx.shadowBlur = idx === 1 ? 22 : 12;
           ctx.strokeStyle = "#f7dc79";
           ctx.lineWidth = idx === 1 ? 4 : 3;
           ctx.stroke();
           ctx.restore();
 
           if (idx === 1 && priceTag) {
-            const bw = 250;
-            const bh = 48;
-            ctx.fillStyle = goldGradient(ctx, (W - bw) / 2, cardY - 24, (W + bw) / 2, cardY + 24);
-            drawRoundRect(ctx, (W - bw) / 2, cardY - 24, bw, bh, 24);
+            const bw = 240;
+            ctx.fillStyle = goldGradient(ctx, (W - bw) / 2, cardY - 22, (W + bw) / 2, cardY + 22);
+            drawRoundRect(ctx, (W - bw) / 2, cardY - 22, bw, 44, 22);
             ctx.fill();
             ctx.fillStyle = "#160a2c";
-            ctx.font = "bold 26px Tahoma, Arial, sans-serif";
+            ctx.font = getFontFamily("800", 24);
             ctx.textAlign = "center";
             ctx.fillText(priceTag, W / 2, cardY + 8);
           }
 
-          drawBotIcon(ctx, 200, cardY + cardH / 2 + 6, 62, idx);
-
           ctx.textAlign = "right";
           ctx.fillStyle = "#fde047";
-          ctx.font = "bold 36px Tahoma, Arial, sans-serif";
-          ctx.fillText(pkgTitle, W - 122, cardY + 68);
+          ctx.font = getFontFamily("800", Math.min(bodySize, 36));
+          ctx.fillText(pkgTitle, W - 114, cardY + 56);
 
-          ctx.font = "normal 27px Tahoma, Arial, sans-serif";
-          let iy = cardY + 122;
+          ctx.font = getFontFamily("700", Math.max(25, bodySize - 7));
+          let iy = cardY + 104;
           items.forEach((it) => {
-            ctx.fillStyle = "#fde047";
-            ctx.fillText("•", W - 124, iy);
-            ctx.fillStyle = "#f8fafc";
-            ctx.fillText(it, W - 148, iy);
-            iy += 48;
+            const wLines = wrapText(ctx, it, W - 175);
+            wLines.slice(0, 2).forEach((wl) => {
+              if (iy > cardY + cardH - 18) return;
+              ctx.fillStyle = "#fde047";
+              ctx.fillText("•", W - 116, iy);
+              ctx.fillStyle = "#f8fafc";
+              ctx.fillText(wl, W - 142, iy);
+              iy += Math.round(Math.max(25, bodySize - 7) * 1.28);
+            });
           });
 
-          cardY += cardH + 34;
+          cardY += cardH + 22;
         });
 
-        drawCtaButton(ctx, W, 1685, ctaText, contactText);
+        ctx.textAlign = "center";
+        if (hasQr) {
+          drawQrCard(ctx, (W - 270) / 2, 1345, 270, 292, contactText);
+          drawCtaButton(ctx, W, 1730, ctaText, "");
+        } else {
+          drawCtaButton(ctx, W, 1650, ctaText, contactText);
+        }
       } else if (layout === "offer_promo") {
         ctx.fillStyle = "#fde047";
-        ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-        ctx.fillText("خدمات الإنترنت الشاملة • SERVERNET", W / 2, 145);
+        ctx.font = getFontFamily("800", 28);
+        ctx.fillText("خدمات الإنترنت الشاملة • SERVERNET", W / 2, 125);
 
-        ctx.fillStyle = goldGradient(ctx, 140, 180, 940, 360);
-        ctx.font = "bold 74px Tahoma, Arial, sans-serif";
-        const hLines = wrapText(ctx, headline, 900);
-        let y = 250;
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += 88;
-        });
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "bold 36px Tahoma, Arial, sans-serif";
-        ctx.fillText(subHeadline, W / 2, y + 10);
-
-        ctx.save();
-        ctx.translate(W / 2, y + 150);
-        ctx.rotate(-0.065);
-        ctx.shadowColor = "rgba(0,0,0,0.55)";
-        ctx.shadowBlur = 24;
-        ctx.fillStyle = goldGradient(ctx, -360, -65, 360, 65);
-        drawRoundRect(ctx, -360, -65, 720, 130, 34);
-        ctx.fill();
-        ctx.strokeStyle = "#fef9c3";
-        ctx.lineWidth = 4;
-        ctx.stroke();
-
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = "#160a2c";
-        ctx.font = "bold 46px Tahoma, Arial, sans-serif";
-        ctx.fillText(priceTag, 0, 16);
-        ctx.restore();
-
-        const boxY = y + 275;
-        const boxH = qrImageSelect.value === "none" ? 540 : 410;
-        ctx.fillStyle = "rgba(25, 12, 52, 0.9)";
-        drawRoundRect(ctx, 82, boxY, W - 164, boxH, 32);
-        ctx.fill();
-        ctx.strokeStyle = "#f7dc79";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        ctx.textAlign = "right";
-        ctx.font = "bold 32px Tahoma, Arial, sans-serif";
-        let iy = boxY + 82;
-        const step = Math.floor((boxH - 80) / Math.max(rawLines.slice(0, 4).length, 1));
-        rawLines.slice(0, 4).forEach((line) => {
-          ctx.fillStyle = "#fde047";
-          ctx.fillText("✔", W - 122, iy);
-          ctx.fillStyle = "#f8fafc";
-          ctx.fillText(line, W - 172, iy);
-          iy += step;
-        });
-
-        if (qrImageSelect.value !== "none") {
-          drawQrCard(ctx, (W - 320) / 2, boxY + boxH + 22, 320, 340, contactText);
-          drawCtaButton(ctx, W, 1715, ctaText, "");
-        } else {
-          drawCtaButton(ctx, W, boxY + boxH + 55, ctaText, contactText);
-        }
-      } else if (layout === "qr_hero") {
-        ctx.fillStyle = "#fde047";
-        ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-        ctx.fillText(subHeadline || "خدمات الإنترنت الشاملة • SERVERNET", W / 2, 165);
-
-        ctx.fillStyle = goldGradient(ctx, 140, 200, 940, 380);
-        ctx.font = "bold 68px Tahoma, Arial, sans-serif";
-        const hLines = wrapText(ctx, headline, 900);
-        let y = 265;
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += 82;
-        });
-
-        drawQrCard(ctx, (W - 490) / 2, y + 18, 490, 535, contactText);
-
-        const listY = y + 585;
-        ctx.fillStyle = "rgba(25, 12, 52, 0.9)";
-        drawRoundRect(ctx, 84, listY, W - 168, 410, 30);
-        ctx.fill();
-        ctx.strokeStyle = "#f7dc79";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        ctx.textAlign = "right";
-        ctx.font = "bold 31px Tahoma, Arial, sans-serif";
-        let iy = listY + 78;
-        rawLines.slice(0, 4).forEach((line) => {
-          ctx.fillStyle = "#fde047";
-          ctx.fillText("✦", W - 122, iy);
-          ctx.fillStyle = "#f8fafc";
-          ctx.fillText(line, W - 168, iy);
-          iy += 82;
-        });
-
-        drawCtaButton(ctx, W, 1690, ctaText, "");
-      } else {
-        ctx.fillStyle = goldGradient(ctx, 140, 120, 940, 290);
-        ctx.font = "bold 82px Tahoma, Arial, sans-serif";
+        ctx.fillStyle = goldGradient(ctx, 130, 160, 950, 320);
+        ctx.font = getFontFamily("900", 66);
         const hLines = wrapText(ctx, headline, 900);
         let y = 215;
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 94;
+          y += 78;
         });
 
         ctx.fillStyle = "#f8fafc";
-        ctx.font = "bold 36px Tahoma, Arial, sans-serif";
+        ctx.font = getFontFamily("700", 34);
+        ctx.fillText(subHeadline, W / 2, y + 6);
+
+        ctx.save();
+        ctx.translate(W / 2, y + 120);
+        ctx.rotate(-0.055);
+        ctx.fillStyle = goldGradient(ctx, -360, -56, 360, 56);
+        drawRoundRect(ctx, -360, -56, 720, 112, 30);
+        ctx.fill();
+        ctx.strokeStyle = "#fef9c3";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = "#160a2c";
+        ctx.font = getFontFamily("900", 42);
+        ctx.fillText(priceTag, 0, 14);
+        ctx.restore();
+
+        const boxY = y + 215;
+        const boxH = hasQr ? 620 : 880;
+        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ تفاصيل العرض والمزايا ✦", points, bodySize, "✔");
+
+        if (hasQr) {
+          drawQrCard(ctx, (W - 305) / 2, boxY + boxH + 20, 305, 332, contactText);
+          drawCtaButton(ctx, W, 1730, ctaText, "");
+        } else {
+          drawCtaButton(ctx, W, boxY + boxH + 45, ctaText, contactText);
+        }
+      } else if (layout === "qr_hero") {
+        ctx.fillStyle = "#fde047";
+        ctx.font = getFontFamily("800", 28);
+        ctx.fillText(subHeadline || "خدمات الإنترنت الشاملة • SERVERNET", W / 2, 130);
+
+        ctx.fillStyle = goldGradient(ctx, 130, 165, 950, 320);
+        ctx.font = getFontFamily("900", 62);
+        const hLines = wrapText(ctx, headline, 900);
+        let y = 210;
+        hLines.slice(0, 2).forEach((l) => {
+          ctx.fillText(l, W / 2, y);
+          y += 76;
+        });
+
+        const qrTop = y + 12;
+        if (hasQr) {
+          drawQrCard(ctx, (W - 430) / 2, qrTop, 430, 465, contactText);
+          renderFormattedPointsBox(ctx, 76, qrTop + 492, W - 152, 620, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
+          drawCtaButton(ctx, W, 1730, ctaText, "");
+        } else {
+          renderFormattedPointsBox(ctx, 76, qrTop + 20, W - 152, 1060, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
+          drawCtaButton(ctx, W, 1660, ctaText, contactText);
+        }
+      } else if (layout === "ai_bot") {
+        ctx.fillStyle = goldGradient(ctx, 130, 105, 950, 260);
+        ctx.font = getFontFamily("900", 72);
+        const hLines = wrapText(ctx, headline, 900);
+        let y = 175;
+        hLines.slice(0, 2).forEach((l) => {
+          ctx.fillText(l, W / 2, y);
+          y += 84;
+        });
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = getFontFamily("700", 33);
         const subLines = wrapText(ctx, subHeadline, 900);
         subLines.slice(0, 2).forEach((sl) => {
-          ctx.fillText(sl, W / 2, y + 8);
-          y += 48;
+          ctx.fillText(sl, W / 2, y + 6);
+          y += 44;
         });
 
-        drawPhoneHubIllustration(ctx, W / 2, 745);
+        const boxY = y + 24;
+        const boxH = hasQr ? 680 : 960;
+        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ قدرات الأتمتة والرد الفوري ✦", points, bodySize, "✦");
 
-        let barY = 1075;
-        rawLines.slice(0, 4).forEach((line) => {
-          ctx.save();
-          ctx.fillStyle = "rgba(25, 12, 52, 0.92)";
-          ctx.fillRect(0, barY, W, 94);
+        if (hasQr) {
+          drawQrCard(ctx, (W - 310) / 2, boxY + boxH + 22, 310, 338, contactText);
+          drawCtaButton(ctx, W, 1730, ctaText, "");
+        } else {
+          drawCtaButton(ctx, W, boxY + boxH + 45, ctaText, contactText);
+        }
+      } else {
+        // Default Ad Layout ("ad_promo") + QR in all templates
+        ctx.fillStyle = "#fde047";
+        ctx.font = getFontFamily("800", 28);
+        ctx.fillText("خدمات الإنترنت الشاملة • SERVERNET", W / 2, 118);
 
-          ctx.shadowColor = "rgba(253, 224, 71, 0.5)";
-          ctx.shadowBlur = 14;
-          ctx.strokeStyle = "#f7dc79";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(0, barY);
-          ctx.lineTo(W, barY);
-          ctx.moveTo(0, barY + 94);
-          ctx.lineTo(W, barY + 94);
-          ctx.stroke();
-          ctx.restore();
+        const badgeW = Math.min(Math.max(ctx.measureText(priceTag).width + 95, 250), 540);
+        ctx.fillStyle = goldGradient(ctx, (W - badgeW) / 2, 144, (W + badgeW) / 2, 204);
+        drawRoundRect(ctx, (W - badgeW) / 2, 144, badgeW, 60, 16);
+        ctx.fill();
+        ctx.fillStyle = "#160a2c";
+        ctx.font = getFontFamily("800", 30);
+        ctx.fillText(priceTag, W / 2, 184);
 
-          ctx.fillStyle = "#fde047";
-          ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-          ctx.textAlign = "right";
-          ctx.fillText("✦", W - 74, barY + 59);
-
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(line, W - 126, barY + 59);
-
-          barY += 116;
+        ctx.fillStyle = goldGradient(ctx, 110, 230, 970, 390);
+        ctx.font = getFontFamily("900", 64);
+        const hLines = wrapText(ctx, headline, 900);
+        let y = 282;
+        hLines.slice(0, 2).forEach((l) => {
+          ctx.fillText(l, W / 2, y);
+          y += 78;
         });
 
-        drawCtaButton(ctx, W, 1615, ctaText, contactText);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = getFontFamily("700", 33);
+        ctx.fillText(subHeadline, W / 2, y + 6);
+
+        const boxY = y + 42;
+        const boxH = hasQr ? 660 : 940;
+        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ أبرز المزايا والخدمات ✦", points, bodySize, null);
+
+        if (hasQr) {
+          drawQrCard(ctx, (W - 310) / 2, boxY + boxH + 22, 310, 338, contactText);
+          drawCtaButton(ctx, W, 1730, ctaText, "");
+        } else {
+          drawCtaButton(ctx, W, boxY + boxH + 45, ctaText, contactText);
+        }
       }
     }
 
@@ -1246,7 +1133,7 @@
           priceTagInput.value = tpl.priceTag;
           ctaInput.value = tpl.cta;
           descInput.value = tpl.desc;
-          if (qrImageSelect.value !== "custom") {
+          if (qrImageSelect.value !== "custom" && tpl.qrImg) {
             qrImageSelect.value = tpl.qrImg;
           }
           contactInput.value = tpl.contact;
@@ -1273,13 +1160,20 @@
       reader.readAsDataURL(file);
     });
 
-    [layoutSelect, themeSelect, headlineInput, subHeadlineInput, priceTagInput, ctaInput, descInput, qrImageSelect, contactInput].forEach((el) => {
+    [
+      layoutSelect, fontSelect, themeSelect, bodyFontSizeRange,
+      qrToggleSelect, headlineInput, subHeadlineInput, priceTagInput,
+      ctaInput, descInput, qrImageSelect, contactInput
+    ].forEach((el) => {
       el.addEventListener("input", renderStatus);
       el.addEventListener("change", renderStatus);
     });
 
-    downloadBtn.addEventListener("click", () => {
+    downloadBtn.addEventListener("click", async () => {
       const filename = "servernet-poster-1080x1920.png";
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
       renderStatus();
       canvas.toBlob((blob) => {
         if (!blob) return;
@@ -1296,6 +1190,9 @@
     });
 
     buildTemplates();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => renderStatus());
+    }
     renderStatus();
   </script>
 </body>
