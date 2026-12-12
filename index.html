@@ -38,14 +38,17 @@
       padding-bottom: 48px;
     }
 
-    header {
-      background: rgba(13, 6, 26, 0.95);
+    /* تثبيت الشعار والهيدر في أعلى الصفحة */
+    header.top-fixed-header {
+      background: rgba(13, 6, 26, 0.97);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
       padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      left: 0;
+      right: 0;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -62,8 +65,8 @@
     }
 
     .brand img {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       flex-shrink: 0;
       border-radius: 50%;
       border: 2px solid var(--gold-main);
@@ -145,7 +148,7 @@
     .preview-box {
       grid-column: 2;
       position: sticky;
-      top: 84px;
+      top: 90px;
     }
 
     @media (max-width: 900px) {
@@ -316,7 +319,7 @@
   </style>
 </head>
 <body>
-  <header>
+  <header class="top-fixed-header" id="topBrandHeader">
     <div class="brand">
       <img id="headerLogo" src="./icon-192.png" alt="شعار خدمات الإنترنت الشاملة" />
       <div>
@@ -576,23 +579,90 @@
     const downloadBtn = document.getElementById("downloadBtn");
 
     let customUploadedImg = null;
+    const qrReadyMap = {};
 
-    const logoImg = new Image();
-    logoImg.crossOrigin = "anonymous";
-    logoImg.src = "./icon-192.png";
-    logoImg.onload = () => renderStatus();
-
-    const qrImagesCache = {};
     ["./qr-whatsapp-catalog.png", "./qr-servernet-site.png", "./qr-mawaeedsa.png"].forEach((src) => {
       const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.src = src;
       img.onload = () => {
-        qrImagesCache[src] = img;
-        renderStatus();
+        if (img.naturalWidth > 0) {
+          qrReadyMap[src] = img;
+          renderStatus();
+        }
       };
-      qrImagesCache[src] = img;
+      img.onerror = () => {
+        delete qrReadyMap[src];
+      };
+      img.src = src;
     });
+
+    function buildDeterministicQrMatrix(seedText, cells = 21) {
+      const matrix = Array.from({ length: cells }, () => Array(cells).fill(false));
+
+      function drawFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let col = -1; col <= 7; col++) {
+            const rr = r0 + r;
+            const cc = c0 + col;
+            if (rr < 0 || rr >= cells || cc < 0 || cc >= cells) continue;
+            const isBorder = r === 0 || r === 6 || col === 0 || col === 6;
+            const isCenter = r >= 2 && r <= 4 && col >= 2 && col <= 4;
+            matrix[rr][cc] = isBorder || isCenter;
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, cells - 7);
+      drawFinder(cells - 7, 0);
+
+      let hash = 2166136261;
+      const input = (seedText || "https://servernet.ct.ws") + "|SERVERNET_QR";
+      for (let i = 0; i < input.length; i++) {
+        hash ^= input.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      for (let r = 0; r < cells; r++) {
+        for (let col = 0; col < cells; col++) {
+          const inTopLeft = r < 8 && col < 8;
+          const inTopRight = r < 8 && col >= cells - 8;
+          const inBottomLeft = r >= cells - 8 && col < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+          if (r === 6 || col === 6) {
+            matrix[r][col] = (r + col) % 2 === 0;
+            continue;
+          }
+          hash ^= ((r * 31 + col * 17) ^ (hash >>> 7));
+          hash = Math.imul(hash, 1664525) + 1013904223;
+          matrix[r][col] = ((hash >>> 3) & 1) === 1;
+        }
+      }
+
+      return matrix;
+    }
+
+    function drawFallbackQrPattern(c, x, y, size, seedText) {
+      const matrix = buildDeterministicQrMatrix(seedText, 21);
+      const n = matrix.length;
+      const cell = size / n;
+      c.save();
+      c.fillStyle = "#ffffff";
+      c.fillRect(x, y, size, size);
+      c.fillStyle = "#110724";
+      for (let r = 0; r < n; r++) {
+        for (let col = 0; col < n; col++) {
+          if (matrix[r][col]) {
+            c.fillRect(
+              Math.floor(x + col * cell),
+              Math.floor(y + r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+      c.restore();
+    }
 
     function getFontFamily(weight = "700", size = 32) {
       const fam = fontSelect.value || "Cairo";
@@ -766,17 +836,14 @@
       const qx = rect.x + (rect.w - rect.qrSize) / 2;
       const qy = rect.y + rect.pad;
       const src = qrImageSelect.value;
-      const img = src === "custom" ? customUploadedImg : qrImagesCache[src];
+      const uploadedQr = src === "custom" && customUploadedImg && customUploadedImg.naturalWidth > 0 ? customUploadedImg : null;
+      const presetQr = src !== "custom" && qrReadyMap[src] && qrReadyMap[src].naturalWidth > 0 ? qrReadyMap[src] : null;
+      const activeQrImg = uploadedQr || presetQr;
 
-      if (img && img.complete && img.naturalWidth > 0) {
-        c.drawImage(img, qx, qy, rect.qrSize, rect.qrSize);
+      if (activeQrImg) {
+        c.drawImage(activeQrImg, qx, qy, rect.qrSize, rect.qrSize);
       } else {
-        c.fillStyle = "#f1f5f9";
-        c.fillRect(qx, qy, rect.qrSize, rect.qrSize);
-        c.fillStyle = "#1e1b4b";
-        c.font = getFontFamily("700", 22);
-        c.textAlign = "center";
-        c.fillText("ارفع صورة الباركود", rect.x + rect.w / 2, qy + rect.qrSize / 2);
+        drawFallbackQrPattern(c, qx, qy, rect.qrSize, contactText);
       }
 
       c.fillStyle = "#1e1b4b";
@@ -1067,7 +1134,6 @@
         renderFormattedPointsBox(ctx, 76, listTop, W - 152, listH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
         drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
       } else {
-        // ad_promo, news_bulletin, ai_bot
         const showTopPill = layout === "ad_promo" || layout === "news_bulletin";
         let y = 116;
 
@@ -1156,10 +1222,12 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          customUploadedImg = img;
-          qrImageSelect.value = "custom";
-          renderStatus();
-          showToast("تمت إضافة صورة الباركود بنجاح");
+          if (img.naturalWidth > 0) {
+            customUploadedImg = img;
+            qrImageSelect.value = "custom";
+            renderStatus();
+            showToast("تمت إضافة صورة الباركود بنجاح");
+          }
         };
         img.src = ev.target.result;
       };
