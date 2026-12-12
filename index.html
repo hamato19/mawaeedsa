@@ -439,9 +439,9 @@
         <div class="form-group">
           <label for="qrImageSelect">ملف الباركود</label>
           <select id="qrImageSelect">
+            <option value="./qr-mawaeedsa.png" selected>باركود المواعيد (qr-mawaeedsa.png)</option>
             <option value="./qr-whatsapp-catalog.png">باركود الكتالوج (qr-whatsapp-catalog.png)</option>
             <option value="./qr-servernet-site.png">باركود الموقع (qr-servernet-site.png)</option>
-            <option value="./qr-mawaeedsa.png">باركود المواعيد (qr-mawaeedsa.png)</option>
             <option value="custom">صورة باركود مرفوعة من الجهاز</option>
           </select>
         </div>
@@ -473,6 +473,8 @@
   </main>
 
   <script>
+    const DEFAULT_QR_SRC = "./qr-mawaeedsa.png";
+
     const TEMPLATES = [
       {
         name: "قالب إعلاني مميز",
@@ -484,7 +486,7 @@
         priceTag: "إعلان خاص",
         cta: "احجز عرضك الإعلاني الآن",
         desc: "واجهة عصرية متجاوبة مع الجوال والكمبيوتر\nربط مباشر بالواتساب ومنصات الدفع والطلب\nتهيئة أساسية للظهور والسرعة وسهولة التصفح\nتسليم منظم ومتابعة فنية بعد الإطلاق",
-        qrImg: "./qr-whatsapp-catalog.png",
+        qrImg: DEFAULT_QR_SRC,
         contact: "0508928219  •  servernet.ct.ws"
       },
       {
@@ -497,7 +499,7 @@
         priceTag: "مستجدات اليوم",
         cta: "تواصل للاستفسار والتفاصيل",
         desc: "تحديث الخدمات الرقمية وإتاحة الحجز المباشر عبر المنصة\nإطلاق قوالب وحلول جديدة لتشغيل المتاجر والأتمتة\nتحسينات مستمرة على سرعة الاستجابة وجودة التنفيذ\nدعم متواصل عبر الواتساب لجميع العملاء والمشاريع",
-        qrImg: "./qr-servernet-site.png",
+        qrImg: DEFAULT_QR_SRC,
         contact: "0508928219  •  servernet.ct.ws"
       },
       {
@@ -510,7 +512,7 @@
         priceTag: "رد تلقائي 24/7",
         cta: "تواصل معنا للبدء فوراً",
         desc: "رد فوري وتلقائي على مدار الساعة\nتحويل الاستفسارات إلى مبيعات فورية\nاستقبال آلاف العملاء في وقت واحد\nتوفير تكلفة التوظيف والرواتب الشهرية",
-        qrImg: "./qr-whatsapp-catalog.png",
+        qrImg: DEFAULT_QR_SRC,
         contact: "0508928219  •  servernet.ct.ws"
       },
       {
@@ -523,7 +525,7 @@
         priceTag: "الأكثر طلباً",
         cta: "اطلب تفاصيل الباقات وعرضاً للبوت",
         desc: "الباقة الأساسية | إعداد حساب واتساب API • ردود تلقائية مجهزة • تحويل فوري للاستفسارات • تفعيل خلال 48 ساعة\nباقة النمو | رد آلي ذكي 24/7 • ربط مباشر بالمتجر والحجوزات • إشعارات تلقائية للطلبات • متابعة السلات المتروكة\nالباقة الاحترافية | تحديث سيناريوهات الرد شهرياً • تكامل متعدد القنوات • لوحة تحكم وتقارير • دعم فني مستمر",
-        qrImg: "./qr-whatsapp-catalog.png",
+        qrImg: DEFAULT_QR_SRC,
         contact: "0508928219  •  servernet.ct.ws"
       },
       {
@@ -536,7 +538,7 @@
         priceTag: "الباقة الاقتصادية | 39 ريال فقط",
         cta: "اطلب دعوتك الآن عبر الواتساب",
         desc: "قالب فيديو احترافي جاهز (مقاس 9:16)\nتعديل كامل للأسماء والتاريخ والموقع\nمدة 15 - 20 ثانية (بموسيقى أو بدون)\nتسليم سريع خلال نفس اليوم",
-        qrImg: "./qr-whatsapp-catalog.png",
+        qrImg: DEFAULT_QR_SRC,
         contact: "0508928219  •  servernet.ct.ws"
       },
       {
@@ -549,7 +551,7 @@
         priceTag: "إدارة شاملة",
         cta: "امسح الباركود أو تواصل مباشرة",
         desc: "تشغيل وتجهيز المواقع والمتاجر الإلكترونية بالكامل\nإضافة وإدخال المنتجات وتنظيم الأقسام وتنسيق الصور\nصيانة دورية وإصلاح الأعطال وتحسين سرعة الأداء",
-        qrImg: "./qr-whatsapp-catalog.png",
+        qrImg: DEFAULT_QR_SRC,
         contact: "0508928219  •  servernet.ct.ws"
       }
     ];
@@ -593,7 +595,7 @@
     };
     brandIconImg.src = "./icon-192.png";
 
-    ["./qr-whatsapp-catalog.png", "./qr-servernet-site.png", "./qr-mawaeedsa.png"].forEach((src) => {
+    [DEFAULT_QR_SRC, "./qr-whatsapp-catalog.png", "./qr-servernet-site.png"].forEach((src) => {
       const img = new Image();
       img.onload = () => {
         if (img.naturalWidth > 0) {
@@ -696,7 +698,7 @@
       drawFinder(cells - 7, 0);
 
       let hash = 2166136261;
-      const input = (seedText || "https://servernet.ct.ws") + "|SERVERNET_QR";
+      const input = (seedText || "https://mawaeedsa.ct.ws/") + "|SERVERNET_QR";
       for (let i = 0; i < input.length; i++) {
         hash ^= input.charCodeAt(i);
         hash = Math.imul(hash, 16777619);
@@ -915,7 +917,7 @@
 
       const qx = rect.x + (rect.w - rect.qrSize) / 2;
       const qy = rect.y + rect.pad;
-      const src = qrImageSelect.value;
+      const src = qrImageSelect.value || DEFAULT_QR_SRC;
       const uploadedQr = src === "custom" && customUploadedImg && customUploadedImg.naturalWidth > 0 ? customUploadedImg : null;
       const presetQr = src !== "custom" && qrReadyMap[src] && qrReadyMap[src].naturalWidth > 0 ? qrReadyMap[src] : null;
       const activeQrImg = uploadedQr || presetQr;
@@ -1187,7 +1189,6 @@
         renderFormattedPointsBox(ctx, 76, listTop, W - 152, listH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
         drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
       } else {
-        // ad_promo, news_bulletin, ai_bot — الشعار فوق إعلان خاص / مسمى القالب
         const topLabel = priceTag || getActiveTemplateLabel();
         const badgeStyle = layout === "news_bulletin" ? "purple_pill" : "gold_badge";
         drawLogoAboveTag(ctx, W, 112, topLabel, 170, badgeStyle);
