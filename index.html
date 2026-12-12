@@ -176,6 +176,20 @@
       margin-bottom: 14px;
       padding-bottom: 8px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-section-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin: 14px 0 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(250, 204, 21, 0.22);
     }
 
     .templates-grid {
@@ -336,7 +350,10 @@
 
   <main class="container">
     <section class="panel controls-panel">
-      <h1 class="panel-title">اختر نمط البوستر الإعلاني (هوية SERVERNET الملكية)</h1>
+      <div class="panel-title">
+        <span>اختر نمط البوستر الإعلاني (هوية SERVERNET الملكية)</span>
+        <button id="resetTemplateBtn" class="btn-outline" type="button">إعادة ضبط القالب</button>
+      </div>
       <div class="templates-grid" id="templatesGrid"></div>
 
       <div class="form-row-3">
@@ -372,12 +389,23 @@
         </div>
       </div>
 
-      <!-- التحكم في حاوية النص -->
-      <div class="form-row-2">
+      <div class="sub-section-title">تحكم احترافي كامل بالقالب وحاوية النص</div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label for="frameStyleSelect">إطار وزخرفة القالب</label>
+          <select id="frameStyleSelect">
+            <option value="glow_corners" selected>زوايا ذهبية متوهجة + شبكة</option>
+            <option value="double_border">إطار مزدوج ملكي</option>
+            <option value="minimal_border">إطار ذهبي ناعم</option>
+            <option value="none">بدون إطار خارجي</option>
+          </select>
+        </div>
+
         <div class="form-group">
           <label for="boxFitSelect">حجم حاوية النص</label>
           <select id="boxFitSelect">
-            <option value="smart_fit" selected>تكيّف تلقائي حسب طول النص (مرتّب)</option>
+            <option value="smart_fit" selected>تكيّف تلقائي حسب طول النص</option>
             <option value="compact_fit">مضغوط حول النص فقط</option>
             <option value="fill_space">تعبئة كامل المساحة المتاحة</option>
           </select>
@@ -388,15 +416,39 @@
           <select id="boxValignSelect">
             <option value="center" selected>توسيط في المساحة المتاحة</option>
             <option value="top">محاذاة للأعلى</option>
-            <option value="bottom">محاذاة للأسفل (قرب الباركود)</option>
+            <option value="bottom">محاذاة للأسفل</option>
           </select>
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label for="headlineSizeRange">حجم العنوان الرئيسي: <span id="headlineSizeVal">58</span>px</label>
+          <input type="range" id="headlineSizeRange" min="40" max="78" step="2" value="58" />
+        </div>
+
+        <div class="form-group">
+          <label for="bodyFontSizeRange">حجم خط النقاط: <span id="bodyFontSizeVal">36</span>px</label>
+          <input type="range" id="bodyFontSizeRange" min="28" max="48" step="1" value="36" />
+        </div>
+
+        <div class="form-group">
+          <label for="boxOpacityRange">شفافية حاوية النص: <span id="boxOpacityVal">92</span>%</label>
+          <input type="range" id="boxOpacityRange" min="35" max="100" step="1" value="92" />
         </div>
       </div>
 
       <div class="form-row-2">
         <div class="form-group">
-          <label for="bodyFontSizeRange">حجم خط النقاط والتفاصيل: <span id="bodyFontSizeVal">36</span>px</label>
-          <input type="range" id="bodyFontSizeRange" min="28" max="48" step="1" value="36" />
+          <label for="markerStyleSelect">نمط رموز النقاط</label>
+          <select id="markerStyleSelect">
+            <option value="auto" selected>تلقائي حسب القالب</option>
+            <option value="numbers">ترقيم رقمي (1، 2، 3...)</option>
+            <option value="stars">نجوم ذهبية (✦)</option>
+            <option value="checks">علامة صح (✔)</option>
+            <option value="diamonds">معين ذهبي (◆)</option>
+            <option value="bullets">نقطة بارزة (•)</option>
+          </select>
         </div>
 
         <div class="form-group">
@@ -485,7 +537,7 @@
         <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
       <div id="statusToast" class="status-toast"></div>
-      <p class="note">حاوية النص تتكيّف تلقائياً مع طول المحتوى بدون فراغات زائدة أو خروج عن الإطار.</p>
+      <p class="note">تحكم كامل في الخطوط والإطارات والشفافية وحاوية النص مع باركود يسار وبلوك تواصل يمين.</p>
     </section>
   </main>
 
@@ -498,6 +550,7 @@
         sub: "شارة إعلان + نقاط واضحة + باركود",
         layout: "ad_promo",
         theme: "royal",
+        headlineSize: 58,
         headline: "إطلاق متجرك أو موقعك باحترافية",
         subHeadline: "تصميم متكامل وسريع جاهز لاستقبال العملاء",
         priceTag: "إعلان خاص",
@@ -511,6 +564,7 @@
         sub: "نشرة إخبارية ملكية + باركود",
         layout: "news_bulletin",
         theme: "midnight",
+        headlineSize: 58,
         headline: "أبرز المستجدات والتحديثات الرقمية",
         subHeadline: "نشرة خدمات الإنترنت الشاملة • SERVERNET",
         priceTag: "مستجدات اليوم",
@@ -524,6 +578,7 @@
         sub: "شبكة تقنية + أشرطة ذهبية + باركود",
         layout: "ai_bot",
         theme: "royal",
+        headlineSize: 64,
         headline: "موظف مبيعات آلي",
         subHeadline: "يرد على عملائك 24 ساعة ويرفع مبيعاتك بدون راتب شهري",
         priceTag: "رد تلقائي 24/7",
@@ -537,6 +592,7 @@
         sub: "3 بطاقات باقات + شارة الأكثر طلباً",
         layout: "packages",
         theme: "royal",
+        headlineSize: 56,
         headline: "باقات الرد الآلي وأتمتة واتساب",
         subHeadline: "موظف مبيعات آلي يعمل على مدار 24 ساعة",
         priceTag: "الأكثر طلباً",
@@ -550,6 +606,7 @@
         sub: "شارة سعر مائلة + مزايا + باركود",
         layout: "offer_promo",
         theme: "plum",
+        headlineSize: 58,
         headline: "تصميم دعوات إلكترونية فاخرة",
         subHeadline: "زواج • ملكة • تخرج • استقبال مولود",
         priceTag: "الباقة الاقتصادية | 39 ريال فقط",
@@ -563,6 +620,7 @@
         sub: "بطاقة باركود كبيرة + نقاط الخدمات",
         layout: "qr_hero",
         theme: "midnight",
+        headlineSize: 56,
         headline: "تشغيل وإدارة المواقع والمتاجر",
         subHeadline: "حلول رقمية متكاملة • SERVERNET",
         priceTag: "إدارة شاملة",
@@ -579,10 +637,16 @@
     const layoutSelect = document.getElementById("layoutSelect");
     const fontSelect = document.getElementById("fontSelect");
     const themeSelect = document.getElementById("themeSelect");
+    const frameStyleSelect = document.getElementById("frameStyleSelect");
     const boxFitSelect = document.getElementById("boxFitSelect");
     const boxValignSelect = document.getElementById("boxValignSelect");
+    const headlineSizeRange = document.getElementById("headlineSizeRange");
+    const headlineSizeVal = document.getElementById("headlineSizeVal");
     const bodyFontSizeRange = document.getElementById("bodyFontSizeRange");
     const bodyFontSizeVal = document.getElementById("bodyFontSizeVal");
+    const boxOpacityRange = document.getElementById("boxOpacityRange");
+    const boxOpacityVal = document.getElementById("boxOpacityVal");
+    const markerStyleSelect = document.getElementById("markerStyleSelect");
     const qrToggleSelect = document.getElementById("qrToggleSelect");
     const qrSizeRange = document.getElementById("qrSizeRange");
     const qrSizeVal = document.getElementById("qrSizeVal");
@@ -596,6 +660,7 @@
     const customQrFile = document.getElementById("customQrFile");
     const contactInput = document.getElementById("contactInput");
     const templatesGrid = document.getElementById("templatesGrid");
+    const resetTemplateBtn = document.getElementById("resetTemplateBtn");
     const statusToast = document.getElementById("statusToast");
     const downloadBtn = document.getElementById("downloadBtn");
 
@@ -627,6 +692,27 @@
     function getActiveTemplateLabel() {
       const found = TEMPLATES.find((t) => t.name === activeTemplateName);
       return found ? found.name : "قالب خدمات الإنترنت الشاملة";
+    }
+
+    function applyTemplate(tpl) {
+      activeTemplateName = tpl.name;
+      document.querySelectorAll(".tpl-btn").forEach((el) => {
+        el.classList.toggle("active", el.dataset.tplName === tpl.name);
+      });
+      layoutSelect.value = tpl.layout;
+      themeSelect.value = tpl.theme;
+      headlineSizeRange.value = String(tpl.headlineSize || 58);
+      headline.value = tpl.headline;
+      headlineInput.value = tpl.headline;
+      subHeadlineInput.value = tpl.subHeadline;
+      priceTagInput.value = tpl.priceTag;
+      ctaInput.value = tpl.cta;
+      descInput.value = tpl.desc;
+      if (qrImageSelect.value !== "custom" && tpl.qrImg) {
+        qrImageSelect.value = tpl.qrImg;
+      }
+      contactInput.value = tpl.contact;
+      renderStatus();
     }
 
     function drawPosterBrandLogo(c, cx, cy, radius = 48) {
@@ -759,8 +845,54 @@
       return g;
     }
 
-    function drawGlowingCornerFrames(c, W, H) {
+    function resolveMarker(idx, defaultMarker) {
+      const mode = markerStyleSelect.value || "auto";
+      if (mode === "numbers") return String(idx + 1);
+      if (mode === "stars") return "✦";
+      if (mode === "checks") return "✔";
+      if (mode === "diamonds") return "◆";
+      if (mode === "bullets") return "•";
+      return defaultMarker || String(idx + 1);
+    }
+
+    function drawTemplateFrame(c, W, H) {
+      const style = frameStyleSelect.value || "glow_corners";
       c.save();
+
+      const glow = c.createRadialGradient(W * 0.5, H * 0.42, 30, W * 0.5, H * 0.42, 520);
+      glow.addColorStop(0, "rgba(139, 92, 246, 0.24)");
+      glow.addColorStop(0.6, "rgba(88, 28, 135, 0.1)");
+      glow.addColorStop(1, "rgba(9, 4, 20, 0)");
+      c.fillStyle = glow;
+      c.fillRect(0, 0, W, H);
+
+      if (style === "none") {
+        c.restore();
+        return;
+      }
+
+      if (style === "minimal_border") {
+        c.strokeStyle = "rgba(247, 220, 121, 0.55)";
+        c.lineWidth = 3;
+        drawRoundRect(c, 34, 34, W - 68, H - 68, 36);
+        c.stroke();
+        c.restore();
+        return;
+      }
+
+      if (style === "double_border") {
+        c.strokeStyle = "rgba(247, 220, 121, 0.72)";
+        c.lineWidth = 3.5;
+        drawRoundRect(c, 30, 30, W - 60, H - 60, 38);
+        c.stroke();
+
+        c.strokeStyle = "rgba(234, 179, 8, 0.34)";
+        c.lineWidth = 2;
+        drawRoundRect(c, 46, 46, W - 92, H - 92, 30);
+        c.stroke();
+        c.restore();
+        return;
+      }
 
       c.strokeStyle = "rgba(216, 158, 40, 0.14)";
       c.lineWidth = 2;
@@ -820,13 +952,6 @@
       drawCorner(true, false);
       drawCorner(false, true);
       drawCorner(true, true);
-
-      const glow = c.createRadialGradient(W * 0.5, H * 0.42, 30, W * 0.5, H * 0.42, 520);
-      glow.addColorStop(0, "rgba(139, 92, 246, 0.24)");
-      glow.addColorStop(0.6, "rgba(88, 28, 135, 0.1)");
-      glow.addColorStop(1, "rgba(9, 4, 20, 0)");
-      c.fillStyle = glow;
-      c.fillRect(0, 0, W, H);
 
       c.restore();
     }
@@ -904,12 +1029,12 @@
       };
     }
 
-    // تحكم ديناميكي في حاوية النص: قياس المحتوى الفعلي وتكييف الارتفاع والموضع الرأسي
-    function renderFormattedPointsBox(c, x, availTop, w, availH, title, points, bodySize, markerChar) {
+    function renderFormattedPointsBox(c, x, availTop, w, availH, title, points, bodySize, defaultMarker) {
       if (availH < 120 || !points.length) return;
 
       const fitMode = boxFitSelect.value || "smart_fit";
       const valignMode = boxValignSelect.value || "center";
+      const opacityRatio = Math.max(0.35, Math.min(1, (parseInt(boxOpacityRange.value, 10) || 92) / 100));
 
       const titleH = title ? 48 : 0;
       const topPad = title ? 54 : 38;
@@ -923,7 +1048,7 @@
         const lines = wrapText(c, pt, textMaxW);
         return {
           idx,
-          marker: markerChar || String(idx + 1),
+          marker: resolveMarker(idx, defaultMarker),
           lines
         };
       });
@@ -939,7 +1064,6 @@
       } else if (fitMode === "compact_fit") {
         boxH = Math.max(145, Math.min(availH, naturalContentH));
       } else {
-        // smart_fit: يتقلص للنص القصير ويتموضع بترتيب دون تضخم غير مبرر
         const minReasonableH = Math.max(150, Math.min(availH, naturalContentH + 14));
         const maxComfortableH = Math.min(availH, Math.max(minReasonableH, naturalContentH + 72));
         boxH = points.length <= 2 ? minReasonableH : maxComfortableH;
@@ -953,7 +1077,7 @@
         boxY = availTop + slackY;
       }
 
-      c.fillStyle = "rgba(25, 12, 54, 0.92)";
+      c.fillStyle = `rgba(25, 12, 54, ${opacityRatio.toFixed(2)})`;
       drawRoundRect(c, x, boxY, w, boxH, 32);
       c.fill();
 
@@ -1005,9 +1129,14 @@
       const W = 1080;
       const H = 1920;
       const layout = layoutSelect.value;
+      const headlineSize = parseInt(headlineSizeRange.value, 10) || 58;
       const bodySize = parseInt(bodyFontSizeRange.value, 10) || 36;
       const qrBoxSize = parseInt(qrSizeRange.value, 10) || 250;
+      const boxOpacity = parseInt(boxOpacityRange.value, 10) || 92;
+
+      headlineSizeVal.textContent = String(headlineSize);
       bodyFontSizeVal.textContent = String(bodySize);
+      boxOpacityVal.textContent = String(boxOpacity);
       qrSizeVal.textContent = String(qrBoxSize);
 
       ctx.clearRect(0, 0, W, H);
@@ -1029,7 +1158,7 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      drawGlowingCornerFrames(ctx, W, H);
+      drawTemplateFrame(ctx, W, H);
 
       const headline = headlineInput.value.trim() || "خدمات الإنترنت الشاملة";
       const subHeadline = subHeadlineInput.value.trim() || "";
@@ -1047,12 +1176,13 @@
         drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
 
         ctx.fillStyle = goldGradient(ctx, 140, 235, 940, 380);
-        ctx.font = getFontFamily("900", 56);
+        ctx.font = getFontFamily("900", headlineSize);
         const hLines = wrapText(ctx, headline, 900);
         let y = 282;
+        const hStep = Math.round(headlineSize * 1.16);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 66;
+          y += hStep;
         });
 
         if (subHeadline) {
@@ -1098,7 +1228,7 @@
             wLines.slice(0, 2).forEach((wl) => {
               if (iy > cardY + cardH - 14) return;
               ctx.fillStyle = "#fde047";
-              ctx.fillText("•", W - 116, iy);
+              ctx.fillText(resolveMarker(idx, "•"), W - 116, iy);
               ctx.fillStyle = "#f8fafc";
               ctx.fillText(wl, W - 142, iy);
               iy += Math.round(itemFont * 1.22);
@@ -1114,12 +1244,13 @@
         drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
 
         ctx.fillStyle = goldGradient(ctx, 130, 235, 950, 380);
-        ctx.font = getFontFamily("900", 58);
+        ctx.font = getFontFamily("900", headlineSize);
         const hLines = wrapText(ctx, headline, 900);
         let y = 286;
+        const hStep = Math.round(headlineSize * 1.16);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 68;
+          y += hStep;
         });
 
         ctx.fillStyle = "#f8fafc";
@@ -1135,12 +1266,13 @@
         drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
 
         ctx.fillStyle = goldGradient(ctx, 130, 235, 950, 380);
-        ctx.font = getFontFamily("900", 56);
+        ctx.font = getFontFamily("900", headlineSize);
         const hLines = wrapText(ctx, headline, 900);
         let y = 282;
+        const hStep = Math.round(headlineSize * 1.16);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 66;
+          y += hStep;
         });
 
         const availTop = y + 24;
@@ -1154,12 +1286,13 @@
         drawLogoAboveTag(ctx, W, 112, topLabel, 170, badgeStyle);
 
         ctx.fillStyle = goldGradient(ctx, 110, 235, 970, 390);
-        ctx.font = getFontFamily("900", layout === "ai_bot" ? 64 : 58);
+        ctx.font = getFontFamily("900", headlineSize);
         const hLines = wrapText(ctx, headline, 900);
         let y = 286;
+        const hStep = Math.round(headlineSize * 1.16);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 68;
+          y += hStep;
         });
 
         ctx.fillStyle = "#e2e8f0";
@@ -1187,28 +1320,28 @@
       TEMPLATES.forEach((tpl, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.dataset.tplName = tpl.name;
         btn.className = "tpl-btn" + (idx === 0 ? " active" : "");
         btn.innerHTML = `<strong>${tpl.name}</strong><span>${tpl.sub}</span>`;
-        btn.addEventListener("click", () => {
-          activeTemplateName = tpl.name;
-          document.querySelectorAll(".tpl-btn").forEach((el) => el.classList.remove("active"));
-          btn.classList.add("active");
-          layoutSelect.value = tpl.layout;
-          themeSelect.value = tpl.theme;
-          headlineInput.value = tpl.headline;
-          subHeadlineInput.value = tpl.subHeadline;
-          priceTagInput.value = tpl.priceTag;
-          ctaInput.value = tpl.cta;
-          descInput.value = tpl.desc;
-          if (qrImageSelect.value !== "custom" && tpl.qrImg) {
-            qrImageSelect.value = tpl.qrImg;
-          }
-          contactInput.value = tpl.contact;
-          renderStatus();
-        });
+        btn.addEventListener("click", () => applyTemplate(tpl));
         templatesGrid.appendChild(btn);
       });
     }
+
+    resetTemplateBtn.addEventListener("click", () => {
+      const currentTpl = TEMPLATES.find((t) => t.name === activeTemplateName) || TEMPLATES[0];
+      frameStyleSelect.value = "glow_corners";
+      boxFitSelect.value = "smart_fit";
+      boxValignSelect.value = "center";
+      bodyFontSizeRange.value = "36";
+      boxOpacityRange.value = "92";
+      markerStyleSelect.value = "auto";
+      qrToggleSelect.value = "show";
+      qrSizeRange.value = "250";
+      qrAlignSelect.value = "left";
+      applyTemplate(currentTpl);
+      showToast("تمت إعادة ضبط القالب");
+    });
 
     customQrFile.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1230,10 +1363,11 @@
     });
 
     [
-      layoutSelect, fontSelect, themeSelect, boxFitSelect, boxValignSelect,
-      bodyFontSizeRange, qrToggleSelect, qrSizeRange, qrAlignSelect,
-      headlineInput, subHeadlineInput, priceTagInput, ctaInput, descInput,
-      qrImageSelect, contactInput
+      layoutSelect, fontSelect, themeSelect, frameStyleSelect,
+      boxFitSelect, boxValignSelect, headlineSizeRange, bodyFontSizeRange,
+      boxOpacityRange, markerStyleSelect, qrToggleSelect, qrSizeRange,
+      qrAlignSelect, headlineInput, subHeadlineInput, priceTagInput,
+      ctaInput, descInput, qrImageSelect, contactInput
     ].forEach((el) => {
       el.addEventListener("input", renderStatus);
       el.addEventListener("change", renderStatus);
