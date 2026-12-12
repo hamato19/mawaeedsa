@@ -440,8 +440,6 @@
           <label for="qrImageSelect">ملف الباركود</label>
           <select id="qrImageSelect">
             <option value="./qr-mawaeedsa.png" selected>باركود المواعيد (qr-mawaeedsa.png)</option>
-            <option value="./qr-whatsapp-catalog.png">باركود الكتالوج (qr-whatsapp-catalog.png)</option>
-            <option value="./qr-servernet-site.png">باركود الموقع (qr-servernet-site.png)</option>
             <option value="custom">صورة باركود مرفوعة من الجهاز</option>
           </select>
         </div>
@@ -582,7 +580,17 @@
 
     let activeTemplateName = TEMPLATES[0].name;
     let customUploadedImg = null;
-    const qrReadyMap = {};
+
+    // استدعاء الباركود qr-mawaeedsa.png مباشرة على الصورة بدون حاوية
+    const mawaSeedQrImg = new Image();
+    let mawaSeedQrReady = false;
+    mawaSeedQrImg.onload = () => {
+      if (mawaSeedQrImg.naturalWidth > 0) {
+        mawaSeedQrReady = true;
+        renderStatus();
+      }
+    };
+    mawaSeedQrImg.src = DEFAULT_QR_SRC;
 
     // شعار ثابت مستدعى من icon-192.png فقط (بدون أي رفع شعار)
     const brandIconImg = new Image();
@@ -594,20 +602,6 @@
       }
     };
     brandIconImg.src = "./icon-192.png";
-
-    [DEFAULT_QR_SRC, "./qr-whatsapp-catalog.png", "./qr-servernet-site.png"].forEach((src) => {
-      const img = new Image();
-      img.onload = () => {
-        if (img.naturalWidth > 0) {
-          qrReadyMap[src] = img;
-          renderStatus();
-        }
-      };
-      img.onerror = () => {
-        delete qrReadyMap[src];
-      };
-      img.src = src;
-    });
 
     function getActiveTemplateLabel() {
       const found = TEMPLATES.find((t) => t.name === activeTemplateName);
@@ -674,75 +668,6 @@
 
       c.textAlign = "center";
       c.fillText(tagText, W / 2, tagY + 36);
-      c.restore();
-    }
-
-    function buildDeterministicQrMatrix(seedText, cells = 21) {
-      const matrix = Array.from({ length: cells }, () => Array(cells).fill(false));
-
-      function drawFinder(r0, c0) {
-        for (let r = -1; r <= 7; r++) {
-          for (let col = -1; col <= 7; col++) {
-            const rr = r0 + r;
-            const cc = c0 + col;
-            if (rr < 0 || rr >= cells || cc < 0 || cc >= cells) continue;
-            const isBorder = r === 0 || r === 6 || col === 0 || col === 6;
-            const isCenter = r >= 2 && r <= 4 && col >= 2 && col <= 4;
-            matrix[rr][cc] = isBorder || isCenter;
-          }
-        }
-      }
-
-      drawFinder(0, 0);
-      drawFinder(0, cells - 7);
-      drawFinder(cells - 7, 0);
-
-      let hash = 2166136261;
-      const input = (seedText || "https://mawaeedsa.ct.ws/") + "|SERVERNET_QR";
-      for (let i = 0; i < input.length; i++) {
-        hash ^= input.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-
-      for (let r = 0; r < cells; r++) {
-        for (let col = 0; col < cells; col++) {
-          const inTopLeft = r < 8 && col < 8;
-          const inTopRight = r < 8 && col >= cells - 8;
-          const inBottomLeft = r >= cells - 8 && col < 8;
-          if (inTopLeft || inTopRight || inBottomLeft) continue;
-          if (r === 6 || col === 6) {
-            matrix[r][col] = (r + col) % 2 === 0;
-            continue;
-          }
-          hash ^= ((r * 31 + col * 17) ^ (hash >>> 7));
-          hash = Math.imul(hash, 1664525) + 1013904223;
-          matrix[r][col] = ((hash >>> 3) & 1) === 1;
-        }
-      }
-
-      return matrix;
-    }
-
-    function drawFallbackQrPattern(c, x, y, size, seedText) {
-      const matrix = buildDeterministicQrMatrix(seedText, 21);
-      const n = matrix.length;
-      const cell = size / n;
-      c.save();
-      c.fillStyle = "#ffffff";
-      c.fillRect(x, y, size, size);
-      c.fillStyle = "#110724";
-      for (let r = 0; r < n; r++) {
-        for (let col = 0; col < n; col++) {
-          if (matrix[r][col]) {
-            c.fillRect(
-              Math.floor(x + col * cell),
-              Math.floor(y + r * cell),
-              Math.ceil(cell),
-              Math.ceil(cell)
-            );
-          }
-        }
-      }
       c.restore();
     }
 
@@ -885,56 +810,34 @@
       c.restore();
     }
 
-    function getQrCardRect(W, y, boxSize) {
-      const cardW = Math.max(220, Math.min(480, boxSize));
-      const captionH = 62;
-      const pad = 16;
-      const cardH = cardW + captionH;
+    function getQrRect(W, y, boxSize) {
+      const size = Math.max(220, Math.min(480, boxSize));
       const margin = 84;
       const align = qrAlignSelect.value || "center";
 
-      let x = (W - cardW) / 2;
+      let x = (W - size) / 2;
       if (align === "right") {
-        x = W - margin - cardW;
+        x = W - margin - size;
       } else if (align === "left") {
         x = margin;
       }
 
-      return { x, y, w: cardW, h: cardH, qrSize: cardW - pad * 2, pad, captionH };
+      return { x, y, w: size, h: size };
     }
 
-    function drawQrCard(c, W, y, boxSize, contactText) {
+    // استدعاء الباركود على الصورة مباشرة بدون حاوية
+    function drawQrDirect(c, W, y, boxSize) {
       if (qrToggleSelect.value === "hide") return null;
-      const rect = getQrCardRect(W, y, boxSize);
+      const rect = getQrRect(W, y, boxSize);
+      const src = qrImageSelect.value;
+      const uploadedQr = src === "custom" && customUploadedImg && customUploadedImg.naturalWidth > 0 ? customUploadedImg : null;
+      const activeQrImg = uploadedQr || (mawaSeedQrReady && mawaSeedQrImg.naturalWidth > 0 ? mawaSeedQrImg : null);
+
+      if (!activeQrImg) return null;
 
       c.save();
-      c.fillStyle = "#ffffff";
-      drawRoundRect(c, rect.x, rect.y, rect.w, rect.h, 28);
-      c.fill();
-      c.strokeStyle = "#f7dc79";
-      c.lineWidth = 6;
-      c.stroke();
-
-      const qx = rect.x + (rect.w - rect.qrSize) / 2;
-      const qy = rect.y + rect.pad;
-      const src = qrImageSelect.value || DEFAULT_QR_SRC;
-      const uploadedQr = src === "custom" && customUploadedImg && customUploadedImg.naturalWidth > 0 ? customUploadedImg : null;
-      const presetQr = src !== "custom" && qrReadyMap[src] && qrReadyMap[src].naturalWidth > 0 ? qrReadyMap[src] : null;
-      const activeQrImg = uploadedQr || presetQr;
-
-      if (activeQrImg) {
-        c.drawImage(activeQrImg, qx, qy, rect.qrSize, rect.qrSize);
-      } else {
-        drawFallbackQrPattern(c, qx, qy, rect.qrSize, contactText);
-      }
-
-      c.fillStyle = "#1e1b4b";
-      c.font = getFontFamily("800", 21);
-      c.textAlign = "center";
-      const label = (contactText || "0508928219 • servernet.ct.ws").trim();
-      const maxChars = Math.max(18, Math.floor(rect.w / 14));
-      const shortLabel = label.length > maxChars ? label.slice(0, maxChars - 2) + "..." : label;
-      c.fillText(shortLabel, rect.x + rect.w / 2, qy + rect.qrSize + 38);
+      c.imageSmoothingEnabled = false;
+      c.drawImage(activeQrImg, rect.x, rect.y, rect.w, rect.h);
       c.restore();
 
       return rect;
@@ -1093,7 +996,7 @@
         }
 
         const pkgs = descInput.value.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
-        const qrTotalH = hasQr ? (qrBoxSize + 62 + 22) : 0;
+        const qrTotalH = hasQr ? (qrBoxSize + 24) : 0;
         const availableForCards = ctaY - 22 - y - qrTotalH;
         const cardH = Math.max(190, Math.floor((availableForCards - 40) / 3));
         let cardY = y + 8;
@@ -1141,9 +1044,9 @@
 
         ctx.textAlign = "center";
         if (hasQr) {
-          drawQrCard(ctx, W, cardY + 4, qrBoxSize, contactText);
+          drawQrDirect(ctx, W, cardY + 4, qrBoxSize);
         }
-        drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
+        drawCtaButton(ctx, W, ctaY, ctaText, contactText);
       } else if (layout === "offer_promo") {
         drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
 
@@ -1161,15 +1064,15 @@
         ctx.fillText(subHeadline, W / 2, y + 4);
 
         const boxY = y + 34;
-        const qrRect = hasQr ? getQrCardRect(W, 0, qrBoxSize) : null;
-        const qrSpace = qrRect ? (qrRect.h + 22) : 0;
+        const qrRect = hasQr ? getQrRect(W, 0, qrBoxSize) : null;
+        const qrSpace = qrRect ? (qrRect.h + 24) : 0;
         const boxH = Math.max(240, ctaY - 22 - boxY - qrSpace);
         renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ تفاصيل العرض والمزايا ✦", points, bodySize, "✔");
 
         if (hasQr) {
-          drawQrCard(ctx, W, boxY + boxH + 14, qrBoxSize, contactText);
+          drawQrDirect(ctx, W, boxY + boxH + 14, qrBoxSize);
         }
-        drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
+        drawCtaButton(ctx, W, ctaY, ctaText, contactText);
       } else if (layout === "qr_hero") {
         drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
 
@@ -1183,11 +1086,11 @@
         });
 
         const qrTop = y + 8;
-        const qrRect = hasQr ? drawQrCard(ctx, W, qrTop, Math.max(qrBoxSize, 300), contactText) : null;
-        const listTop = qrRect ? (qrRect.y + qrRect.h + 20) : (qrTop + 12);
+        const qrRect = hasQr ? drawQrDirect(ctx, W, qrTop, Math.max(qrBoxSize, 300)) : null;
+        const listTop = qrRect ? (qrRect.y + qrRect.h + 22) : (qrTop + 12);
         const listH = Math.max(230, ctaY - 22 - listTop);
         renderFormattedPointsBox(ctx, 76, listTop, W - 152, listH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
-        drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
+        drawCtaButton(ctx, W, ctaY, ctaText, contactText);
       } else {
         const topLabel = priceTag || getActiveTemplateLabel();
         const badgeStyle = layout === "news_bulletin" ? "purple_pill" : "gold_badge";
@@ -1211,8 +1114,8 @@
         });
 
         const boxY = y + 22;
-        const qrRect = hasQr ? getQrCardRect(W, 0, qrBoxSize) : null;
-        const qrSpace = qrRect ? (qrRect.h + 22) : 0;
+        const qrRect = hasQr ? getQrRect(W, 0, qrBoxSize) : null;
+        const qrSpace = qrRect ? (qrRect.h + 24) : 0;
         const boxH = Math.max(250, ctaY - 22 - boxY - qrSpace);
         const boxTitle = layout === "news_bulletin"
           ? "✦ أبرز الأخبار والمستجدات ✦"
@@ -1222,9 +1125,9 @@
         renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, boxTitle, points, bodySize, marker);
 
         if (hasQr) {
-          drawQrCard(ctx, W, boxY + boxH + 14, qrBoxSize, contactText);
+          drawQrDirect(ctx, W, boxY + boxH + 14, qrBoxSize);
         }
-        drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
+        drawCtaButton(ctx, W, ctaY, ctaText, contactText);
       }
     }
 
