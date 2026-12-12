@@ -389,16 +389,14 @@
 
       <div class="form-row-2">
         <div class="form-group">
-          <label for="qrSizeRange">حجم الباركود: <span id="qrSizeVal">310</span>px</label>
-          <input type="range" id="qrSizeRange" min="220" max="480" step="10" value="310" />
+          <label for="qrSizeRange">حجم الباركود (يسار ثابت): <span id="qrSizeVal">250</span>px</label>
+          <input type="range" id="qrSizeRange" min="190" max="340" step="10" value="250" />
         </div>
 
         <div class="form-group">
-          <label for="qrAlignSelect">اتجاه / موضع الباركود</label>
+          <label for="qrAlignSelect">موضع الباركود</label>
           <select id="qrAlignSelect">
-            <option value="center">الوسط</option>
-            <option value="right">يمين</option>
-            <option value="left">يسار</option>
+            <option value="left" selected>يسار ثابت</option>
           </select>
         </div>
       </div>
@@ -422,8 +420,8 @@
         </div>
 
         <div class="form-group">
-          <label for="ctaInput">نص زر الدعوة السفلي (CTA)</label>
-          <input type="text" id="ctaInput" value="تواصل معنا للبدء فوراً" />
+          <label for="ctaInput">نص زر الدعوة (يمين الباركود)</label>
+          <input type="text" id="ctaInput" value="تواصل للاستفسار والتفاصيل" />
         </div>
       </div>
 
@@ -451,8 +449,8 @@
       </div>
 
       <div class="form-group">
-        <label for="contactInput">بيانات التواصل السفلية</label>
-        <input type="text" id="contactInput" value="0508928219  •  servernet.ct.ws" />
+        <label for="contactInput">بيانات التواصل (يمين الباركود)</label>
+        <input type="text" id="contactInput" value="servernet.ct.ws  •  0508928219" />
       </div>
     </section>
 
@@ -485,7 +483,7 @@
         cta: "احجز عرضك الإعلاني الآن",
         desc: "واجهة عصرية متجاوبة مع الجوال والكمبيوتر\nربط مباشر بالواتساب ومنصات الدفع والطلب\nتهيئة أساسية للظهور والسرعة وسهولة التصفح\nتسليم منظم ومتابعة فنية بعد الإطلاق",
         qrImg: DEFAULT_QR_SRC,
-        contact: "0508928219  •  servernet.ct.ws"
+        contact: "servernet.ct.ws  •  0508928219"
       },
       {
         name: "قالب أخبار ومستجدات",
@@ -498,7 +496,7 @@
         cta: "تواصل للاستفسار والتفاصيل",
         desc: "تحديث الخدمات الرقمية وإتاحة الحجز المباشر عبر المنصة\nإطلاق قوالب وحلول جديدة لتشغيل المتاجر والأتمتة\nتحسينات مستمرة على سرعة الاستجابة وجودة التنفيذ\nدعم متواصل عبر الواتساب لجميع العملاء والمشاريع",
         qrImg: DEFAULT_QR_SRC,
-        contact: "0508928219  •  servernet.ct.ws"
+        contact: "servernet.ct.ws  •  0508928219"
       },
       {
         name: "موظف مبيعات آلي",
@@ -511,7 +509,7 @@
         cta: "تواصل معنا للبدء فوراً",
         desc: "رد فوري وتلقائي على مدار الساعة\nتحويل الاستفسارات إلى مبيعات فورية\nاستقبال آلاف العملاء في وقت واحد\nتوفير تكلفة التوظيف والرواتب الشهرية",
         qrImg: DEFAULT_QR_SRC,
-        contact: "0508928219  •  servernet.ct.ws"
+        contact: "servernet.ct.ws  •  0508928219"
       },
       {
         name: "باقات الرد الآلي وأتمتة واتساب",
@@ -524,7 +522,7 @@
         cta: "اطلب تفاصيل الباقات وعرضاً للبوت",
         desc: "الباقة الأساسية | إعداد حساب واتساب API • ردود تلقائية مجهزة • تحويل فوري للاستفسارات • تفعيل خلال 48 ساعة\nباقة النمو | رد آلي ذكي 24/7 • ربط مباشر بالمتجر والحجوزات • إشعارات تلقائية للطلبات • متابعة السلات المتروكة\nالباقة الاحترافية | تحديث سيناريوهات الرد شهرياً • تكامل متعدد القنوات • لوحة تحكم وتقارير • دعم فني مستمر",
         qrImg: DEFAULT_QR_SRC,
-        contact: "0508928219  •  servernet.ct.ws"
+        contact: "servernet.ct.ws  •  0508928219"
       },
       {
         name: "عرض دعوات إلكترونية 39 ريال",
@@ -537,7 +535,7 @@
         cta: "اطلب دعوتك الآن عبر الواتساب",
         desc: "قالب فيديو احترافي جاهز (مقاس 9:16)\nتعديل كامل للأسماء والتاريخ والموقع\nمدة 15 - 20 ثانية (بموسيقى أو بدون)\nتسليم سريع خلال نفس اليوم",
         qrImg: DEFAULT_QR_SRC,
-        contact: "0508928219  •  servernet.ct.ws"
+        contact: "servernet.ct.ws  •  0508928219"
       },
       {
         name: "تشغيل المتاجر + باركود بارز",
@@ -550,7 +548,7 @@
         cta: "امسح الباركود أو تواصل مباشرة",
         desc: "تشغيل وتجهيز المواقع والمتاجر الإلكترونية بالكامل\nإضافة وإدخال المنتجات وتنظيم الأقسام وتنسيق الصور\nصيانة دورية وإصلاح الأعطال وتحسين سرعة الأداء",
         qrImg: DEFAULT_QR_SRC,
-        contact: "0508928219  •  servernet.ct.ws"
+        contact: "servernet.ct.ws  •  0508928219"
       }
     ];
 
@@ -810,63 +808,78 @@
       c.restore();
     }
 
-    function getQrRect(W, y, boxSize) {
-      const size = Math.max(220, Math.min(480, boxSize));
-      const margin = 84;
-      const align = qrAlignSelect.value || "center";
+    // الباركود يسار ثابت وبلوك التواصل يمين الباركود
+    function drawQrAndContactRow(c, W, rowY, boxSize, ctaText, contactText) {
+      const hasQr = qrToggleSelect.value !== "hide";
+      const marginX = 76;
+      const qrSize = hasQr ? Math.max(190, Math.min(340, boxSize)) : 0;
+      const gap = hasQr ? 28 : 0;
+      const qrX = marginX; // يسار ثابت (إحداثي X صغير في Canvas)
+      const qrY = rowY;
 
-      let x = (W - size) / 2;
-      if (align === "right") {
-        x = W - margin - size;
-      } else if (align === "left") {
-        x = margin;
+      let qrRect = null;
+      if (hasQr) {
+        const src = qrImageSelect.value;
+        const uploadedQr = src === "custom" && customUploadedImg && customUploadedImg.naturalWidth > 0 ? customUploadedImg : null;
+        const activeQrImg = uploadedQr || (mawaSeedQrReady && mawaSeedQrImg.naturalWidth > 0 ? mawaSeedQrImg : null);
+
+        if (activeQrImg) {
+          c.save();
+          c.imageSmoothingEnabled = false;
+          c.drawImage(activeQrImg, qrX, qrY, qrSize, qrSize);
+          c.restore();
+        }
+        qrRect = { x: qrX, y: qrY, w: qrSize, h: qrSize };
       }
 
-      return { x, y, w: size, h: size };
-    }
-
-    // استدعاء الباركود على الصورة مباشرة بدون حاوية
-    function drawQrDirect(c, W, y, boxSize) {
-      if (qrToggleSelect.value === "hide") return null;
-      const rect = getQrRect(W, y, boxSize);
-      const src = qrImageSelect.value;
-      const uploadedQr = src === "custom" && customUploadedImg && customUploadedImg.naturalWidth > 0 ? customUploadedImg : null;
-      const activeQrImg = uploadedQr || (mawaSeedQrReady && mawaSeedQrImg.naturalWidth > 0 ? mawaSeedQrImg : null);
-
-      if (!activeQrImg) return null;
+      // بلوك التواصل يمين الباركود
+      const rightAreaStart = hasQr ? (qrX + qrSize + gap) : marginX;
+      const rightAreaEnd = W - marginX;
+      const rightAreaW = Math.max(260, rightAreaEnd - rightAreaStart);
+      const rightCenterX = rightAreaStart + rightAreaW / 2;
+      const blockH = hasQr ? Math.max(qrSize, 150) : 140;
+      const blockCenterY = rowY + blockH / 2;
 
       c.save();
-      c.imageSmoothingEnabled = false;
-      c.drawImage(activeQrImg, rect.x, rect.y, rect.w, rect.h);
-      c.restore();
-
-      return rect;
-    }
-
-    function drawCtaButton(c, W, y, text, contactText) {
-      c.save();
-      c.font = getFontFamily("800", 34);
-      const btnW = Math.min(Math.max(c.measureText(text).width + 130, 580), 860);
-      const btnH = 78;
-      const btnX = (W - btnW) / 2;
+      c.font = getFontFamily("800", 30);
+      const ctaLines = wrapText(c, ctaText || "تواصل للاستفسار والتفاصيل", rightAreaW - 44).slice(0, 2);
+      const btnH = ctaLines.length > 1 ? 94 : 74;
+      const btnW = rightAreaW;
+      const btnY = blockCenterY - (contactText ? (btnH / 2 + 24) : (btnH / 2));
+      const btnX = rightAreaStart;
 
       c.shadowColor = "rgba(234, 179, 8, 0.42)";
-      c.shadowBlur = 18;
-      c.fillStyle = goldGradient(c, btnX, y, btnX + btnW, y + btnH);
-      drawRoundRect(c, btnX, y, btnW, btnH, 39);
+      c.shadowBlur = 16;
+      c.fillStyle = goldGradient(c, btnX, btnY, btnX + btnW, btnY + btnH);
+      drawRoundRect(c, btnX, btnY, btnW, btnH, 34);
       c.fill();
 
       c.shadowBlur = 0;
       c.fillStyle = "#160a2c";
       c.textAlign = "center";
-      c.fillText(text, W / 2, y + 50);
+      if (ctaLines.length > 1) {
+        c.fillText(ctaLines[0], rightCenterX, btnY + 40);
+        c.fillText(ctaLines[1], rightCenterX, btnY + 76);
+      } else {
+        c.fillText(ctaLines[0] || "", rightCenterX, btnY + 48);
+      }
 
       if (contactText) {
+        const contactLines = wrapText(c, contactText, rightAreaW).slice(0, 2);
         c.fillStyle = "#fde047";
-        c.font = getFontFamily("700", 28);
-        c.fillText(contactText, W / 2, y + 122);
+        c.font = getFontFamily("700", 26);
+        let cy = btnY + btnH + 38;
+        contactLines.forEach((cl) => {
+          c.fillText(cl, rightCenterX, cy);
+          cy += 34;
+        });
       }
       c.restore();
+
+      return {
+        qrRect,
+        rowBottom: rowY + blockH
+      };
     }
 
     function renderFormattedPointsBox(c, x, y, w, h, title, points, bodySize, markerChar) {
@@ -940,7 +953,7 @@
       const H = 1920;
       const layout = layoutSelect.value;
       const bodySize = parseInt(bodyFontSizeRange.value, 10) || 36;
-      const qrBoxSize = parseInt(qrSizeRange.value, 10) || 310;
+      const qrBoxSize = parseInt(qrSizeRange.value, 10) || 250;
       bodyFontSizeVal.textContent = String(bodySize);
       qrSizeVal.textContent = String(qrBoxSize);
 
@@ -968,11 +981,12 @@
       const headline = headlineInput.value.trim() || "خدمات الإنترنت الشاملة";
       const subHeadline = subHeadlineInput.value.trim() || "";
       const priceTag = priceTagInput.value.trim() || getActiveTemplateLabel();
-      const ctaText = ctaInput.value.trim() || "تواصل معنا للبدء فوراً";
-      const contactText = contactInput.value.trim() || "0508928219  •  servernet.ct.ws";
+      const ctaText = ctaInput.value.trim() || "تواصل للاستفسار والتفاصيل";
+      const contactText = contactInput.value.trim() || "servernet.ct.ws  •  0508928219";
       const points = getCleanPoints(descInput.value);
       const hasQr = qrToggleSelect.value === "show";
-      const ctaY = 1745;
+      const bottomRowH = hasQr ? Math.max(qrBoxSize, 170) : 140;
+      const rowY = H - 92 - bottomRowH;
 
       ctx.textAlign = "center";
 
@@ -996,9 +1010,8 @@
         }
 
         const pkgs = descInput.value.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
-        const qrTotalH = hasQr ? (qrBoxSize + 24) : 0;
-        const availableForCards = ctaY - 22 - y - qrTotalH;
-        const cardH = Math.max(190, Math.floor((availableForCards - 40) / 3));
+        const availableForCards = rowY - 28 - y;
+        const cardH = Math.max(185, Math.floor((availableForCards - 36) / 3));
         let cardY = y + 8;
 
         pkgs.forEach((pkgStr, idx) => {
@@ -1043,10 +1056,7 @@
         });
 
         ctx.textAlign = "center";
-        if (hasQr) {
-          drawQrDirect(ctx, W, cardY + 4, qrBoxSize);
-        }
-        drawCtaButton(ctx, W, ctaY, ctaText, contactText);
+        drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
       } else if (layout === "offer_promo") {
         drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
 
@@ -1064,15 +1074,10 @@
         ctx.fillText(subHeadline, W / 2, y + 4);
 
         const boxY = y + 34;
-        const qrRect = hasQr ? getQrRect(W, 0, qrBoxSize) : null;
-        const qrSpace = qrRect ? (qrRect.h + 24) : 0;
-        const boxH = Math.max(240, ctaY - 22 - boxY - qrSpace);
+        const boxH = Math.max(240, rowY - 28 - boxY);
         renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ تفاصيل العرض والمزايا ✦", points, bodySize, "✔");
 
-        if (hasQr) {
-          drawQrDirect(ctx, W, boxY + boxH + 14, qrBoxSize);
-        }
-        drawCtaButton(ctx, W, ctaY, ctaText, contactText);
+        drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
       } else if (layout === "qr_hero") {
         drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
 
@@ -1085,12 +1090,11 @@
           y += 66;
         });
 
-        const qrTop = y + 8;
-        const qrRect = hasQr ? drawQrDirect(ctx, W, qrTop, Math.max(qrBoxSize, 300)) : null;
-        const listTop = qrRect ? (qrRect.y + qrRect.h + 22) : (qrTop + 12);
-        const listH = Math.max(230, ctaY - 22 - listTop);
-        renderFormattedPointsBox(ctx, 76, listTop, W - 152, listH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
-        drawCtaButton(ctx, W, ctaY, ctaText, contactText);
+        const boxY = y + 24;
+        const boxH = Math.max(250, rowY - 28 - boxY);
+        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
+
+        drawQrAndContactRow(ctx, W, rowY, Math.max(qrBoxSize, 270), ctaText, contactText);
       } else {
         const topLabel = priceTag || getActiveTemplateLabel();
         const badgeStyle = layout === "news_bulletin" ? "purple_pill" : "gold_badge";
@@ -1114,9 +1118,7 @@
         });
 
         const boxY = y + 22;
-        const qrRect = hasQr ? getQrRect(W, 0, qrBoxSize) : null;
-        const qrSpace = qrRect ? (qrRect.h + 24) : 0;
-        const boxH = Math.max(250, ctaY - 22 - boxY - qrSpace);
+        const boxH = Math.max(250, rowY - 28 - boxY);
         const boxTitle = layout === "news_bulletin"
           ? "✦ أبرز الأخبار والمستجدات ✦"
           : (layout === "ai_bot" ? "✦ قدرات الأتمتة والرد الفوري ✦" : "✦ أبرز المزايا والخدمات ✦");
@@ -1124,10 +1126,7 @@
 
         renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, boxTitle, points, bodySize, marker);
 
-        if (hasQr) {
-          drawQrDirect(ctx, W, boxY + boxH + 14, qrBoxSize);
-        }
-        drawCtaButton(ctx, W, ctaY, ctaText, contactText);
+        drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
       }
     }
 
