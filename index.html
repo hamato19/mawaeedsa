@@ -393,6 +393,51 @@
 
       <div class="form-row-3">
         <div class="form-group">
+          <label for="tagToggleSelect">مسمى / شارة القالب العلوية</label>
+          <select id="tagToggleSelect">
+            <option value="show" selected>إظهار مسمى القالب</option>
+            <option value="hide">إخفاء مسمى القالب</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="markerToggleSelect">الأرقام والرموز (نصي / متعدد)</label>
+          <select id="markerToggleSelect">
+            <option value="show" selected>إظهار الأرقام / الرموز</option>
+            <option value="hide">إخفاء الأرقام (إعلان نصي)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="markerStyleSelect">نمط الأرقام والرموز</label>
+          <select id="markerStyleSelect">
+            <option value="numbers" selected>ترقيم رقمي (1، 2، 3...)</option>
+            <option value="auto">تلقائي حسب القالب</option>
+            <option value="stars">نجوم ذهبية (✦)</option>
+            <option value="checks">علامة صح (✔)</option>
+            <option value="diamonds">معين ذهبي (◆)</option>
+            <option value="bullets">نقطة بارزة (•)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="boxTitleInput">عنوان حاوية النص (يُطبّق على جميع القوالب)</label>
+          <input type="text" id="boxTitleInput" value="أبرز المزايا والخدمات" />
+        </div>
+
+        <div class="form-group">
+          <label for="boxTitleToggleSelect">إظهار / إخفاء عنوان الحاوية</label>
+          <select id="boxTitleToggleSelect">
+            <option value="show" selected>إظهار عنوان الحاوية</option>
+            <option value="hide">إخفاء عنوان الحاوية</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
           <label for="frameStyleSelect">إطار وزخرفة القالب</label>
           <select id="frameStyleSelect">
             <option value="glow_corners" selected>زوايا ذهبية متوهجة + شبكة</option>
@@ -440,15 +485,8 @@
 
       <div class="form-row-2">
         <div class="form-group">
-          <label for="markerStyleSelect">نمط رموز النقاط</label>
-          <select id="markerStyleSelect">
-            <option value="auto" selected>تلقائي حسب القالب</option>
-            <option value="numbers">ترقيم رقمي (1، 2، 3...)</option>
-            <option value="stars">نجوم ذهبية (✦)</option>
-            <option value="checks">علامة صح (✔)</option>
-            <option value="diamonds">معين ذهبي (◆)</option>
-            <option value="bullets">نقطة بارزة (•)</option>
-          </select>
+          <label for="qrSizeRange">حجم الباركود (يسار ثابت): <span id="qrSizeVal">250</span>px</label>
+          <input type="range" id="qrSizeRange" min="190" max="340" step="10" value="250" />
         </div>
 
         <div class="form-group">
@@ -456,20 +494,6 @@
           <select id="qrToggleSelect">
             <option value="show">إظهار الباركود في جميع القوالب</option>
             <option value="hide">إخفاء الباركود</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-row-2">
-        <div class="form-group">
-          <label for="qrSizeRange">حجم الباركود (يسار ثابت): <span id="qrSizeVal">250</span>px</label>
-          <input type="range" id="qrSizeRange" min="190" max="340" step="10" value="250" />
-        </div>
-
-        <div class="form-group">
-          <label for="qrAlignSelect">موضع الباركود</label>
-          <select id="qrAlignSelect">
-            <option value="left" selected>يسار ثابت</option>
           </select>
         </div>
       </div>
@@ -488,7 +512,7 @@
 
       <div class="form-row-2">
         <div class="form-group">
-          <label for="priceTagInput">شارة السعر أو الوسم (إعلان / عاجل / سعر)</label>
+          <label for="priceTagInput">نص مسمى القالب أو الوسم (إعلان / عاجل / سعر)</label>
           <input type="text" id="priceTagInput" value="إعلان خاص" />
         </div>
 
@@ -499,7 +523,7 @@
       </div>
 
       <div class="form-group">
-        <label for="descInput">المزايا أو الأخبار أو الباقات (كل سطر أو جملة تُرتّب وتُلف تلقائياً داخل الإطار)</label>
+        <label for="descInput">المزايا أو الأخبار أو النص الإعلاني (كل سطر أو جملة تُرتّب وتُلف تلقائياً داخل الإطار)</label>
         <textarea id="descInput">واجهة عصرية متجاوبة مع الجوال والكمبيوتر
 ربط مباشر بالواتساب ومنصات الدفع والطلب
 تهيئة أساسية للظهور والسرعة وسهولة التصفح
@@ -537,12 +561,13 @@
         <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
       <div id="statusToast" class="status-toast"></div>
-      <p class="note">تحكم كامل في الخطوط والإطارات والشفافية وحاوية النص مع باركود يسار وبلوك تواصل يمين.</p>
+      <p class="note">تحكم كامل في مسمى القالب والأرقام وعنوان الحاوية على جميع القوالب مع باركود يسار وبلوك تواصل يمين.</p>
     </section>
   </main>
 
   <script>
     const DEFAULT_QR_SRC = "./qr-mawaeedsa.png";
+    const DEFAULT_BOX_TITLE = "أبرز المزايا والخدمات";
 
     const TEMPLATES = [
       {
@@ -551,6 +576,7 @@
         layout: "ad_promo",
         theme: "royal",
         headlineSize: 58,
+        boxTitle: "أبرز المزايا والخدمات",
         headline: "إطلاق متجرك أو موقعك باحترافية",
         subHeadline: "تصميم متكامل وسريع جاهز لاستقبال العملاء",
         priceTag: "إعلان خاص",
@@ -565,6 +591,7 @@
         layout: "news_bulletin",
         theme: "midnight",
         headlineSize: 58,
+        boxTitle: "أبرز الأخبار والمستجدات",
         headline: "أبرز المستجدات والتحديثات الرقمية",
         subHeadline: "نشرة خدمات الإنترنت الشاملة • SERVERNET",
         priceTag: "مستجدات اليوم",
@@ -579,6 +606,7 @@
         layout: "ai_bot",
         theme: "royal",
         headlineSize: 64,
+        boxTitle: "قدرات الأتمتة والرد الفوري",
         headline: "موظف مبيعات آلي",
         subHeadline: "يرد على عملائك 24 ساعة ويرفع مبيعاتك بدون راتب شهري",
         priceTag: "رد تلقائي 24/7",
@@ -593,6 +621,7 @@
         layout: "packages",
         theme: "royal",
         headlineSize: 56,
+        boxTitle: "تفاصيل الباقات",
         headline: "باقات الرد الآلي وأتمتة واتساب",
         subHeadline: "موظف مبيعات آلي يعمل على مدار 24 ساعة",
         priceTag: "الأكثر طلباً",
@@ -607,6 +636,7 @@
         layout: "offer_promo",
         theme: "plum",
         headlineSize: 58,
+        boxTitle: "تفاصيل العرض والمزايا",
         headline: "تصميم دعوات إلكترونية فاخرة",
         subHeadline: "زواج • ملكة • تخرج • استقبال مولود",
         priceTag: "الباقة الاقتصادية | 39 ريال فقط",
@@ -621,6 +651,7 @@
         layout: "qr_hero",
         theme: "midnight",
         headlineSize: 56,
+        boxTitle: "أبرز الخدمات والحلول",
         headline: "تشغيل وإدارة المواقع والمتاجر",
         subHeadline: "حلول رقمية متكاملة • SERVERNET",
         priceTag: "إدارة شاملة",
@@ -637,6 +668,11 @@
     const layoutSelect = document.getElementById("layoutSelect");
     const fontSelect = document.getElementById("fontSelect");
     const themeSelect = document.getElementById("themeSelect");
+    const tagToggleSelect = document.getElementById("tagToggleSelect");
+    const markerToggleSelect = document.getElementById("markerToggleSelect");
+    const markerStyleSelect = document.getElementById("markerStyleSelect");
+    const boxTitleInput = document.getElementById("boxTitleInput");
+    const boxTitleToggleSelect = document.getElementById("boxTitleToggleSelect");
     const frameStyleSelect = document.getElementById("frameStyleSelect");
     const boxFitSelect = document.getElementById("boxFitSelect");
     const boxValignSelect = document.getElementById("boxValignSelect");
@@ -646,11 +682,9 @@
     const bodyFontSizeVal = document.getElementById("bodyFontSizeVal");
     const boxOpacityRange = document.getElementById("boxOpacityRange");
     const boxOpacityVal = document.getElementById("boxOpacityVal");
-    const markerStyleSelect = document.getElementById("markerStyleSelect");
-    const qrToggleSelect = document.getElementById("qrToggleSelect");
     const qrSizeRange = document.getElementById("qrSizeRange");
     const qrSizeVal = document.getElementById("qrSizeVal");
-    const qrAlignSelect = document.getElementById("qrAlignSelect");
+    const qrToggleSelect = document.getElementById("qrToggleSelect");
     const headlineInput = document.getElementById("headlineInput");
     const subHeadlineInput = document.getElementById("subHeadlineInput");
     const priceTagInput = document.getElementById("priceTagInput");
@@ -702,7 +736,7 @@
       layoutSelect.value = tpl.layout;
       themeSelect.value = tpl.theme;
       headlineSizeRange.value = String(tpl.headlineSize || 58);
-      headline.value = tpl.headline;
+      boxTitleInput.value = tpl.boxTitle || DEFAULT_BOX_TITLE;
       headlineInput.value = tpl.headline;
       subHeadlineInput.value = tpl.subHeadline;
       priceTagInput.value = tpl.priceTag;
@@ -749,8 +783,14 @@
       c.restore();
     }
 
-    function drawLogoAboveTag(c, W, logoCenterY, tagText, tagY, tagStyle = "gold_badge") {
+    // إظهار أو إخفاء مسمى القالب وإرجاع إحداثي بداية العنوان التالي
+    function drawLogoAndOptionalTag(c, W, logoCenterY, tagText, tagY, tagStyle = "gold_badge") {
       drawPosterBrandLogo(c, W / 2, logoCenterY, 46);
+      const showTag = tagToggleSelect.value !== "hide" && Boolean((tagText || "").trim());
+
+      if (!showTag) {
+        return logoCenterY + 86;
+      }
 
       c.save();
       c.font = getFontFamily("800", 28);
@@ -776,6 +816,8 @@
       c.textAlign = "center";
       c.fillText(tagText, W / 2, tagY + 36);
       c.restore();
+
+      return tagY + pillH + 56;
     }
 
     function getFontFamily(weight = "700", size = 32) {
@@ -824,14 +866,9 @@
         .split(/\r?\n+/)
         .map((s) => s.trim())
         .filter(Boolean);
-      if (lines.length >= 2) return lines.slice(0, 5);
+      if (lines.length >= 2) return lines.slice(0, 6);
 
       const single = lines[0] || "";
-      const splitByPunct = single
-        .split(/[،.؛]+/)
-        .map((s) => s.trim())
-        .filter((s) => s.length > 3);
-      if (splitByPunct.length >= 2) return splitByPunct.slice(0, 5);
       return single ? [single] : [];
     }
 
@@ -846,13 +883,21 @@
     }
 
     function resolveMarker(idx, defaultMarker) {
-      const mode = markerStyleSelect.value || "auto";
+      if (markerToggleSelect.value === "hide") return "";
+      const mode = markerStyleSelect.value || "numbers";
       if (mode === "numbers") return String(idx + 1);
       if (mode === "stars") return "✦";
       if (mode === "checks") return "✔";
       if (mode === "diamonds") return "◆";
       if (mode === "bullets") return "•";
       return defaultMarker || String(idx + 1);
+    }
+
+    function getResolvedBoxTitle(fallbackTitle) {
+      if (boxTitleToggleSelect.value === "hide") return "";
+      const customTitle = (boxTitleInput.value || "").trim();
+      const baseTitle = customTitle || fallbackTitle || DEFAULT_BOX_TITLE;
+      return `✦ ${baseTitle} ✦`;
     }
 
     function drawTemplateFrame(c, W, H) {
@@ -965,7 +1010,6 @@
       const qrX = marginX;
       const qrY = rowY;
 
-      let qrRect = null;
       if (hasQr) {
         const src = qrImageSelect.value;
         const uploadedQr = src === "custom" && customUploadedImg && customUploadedImg.naturalWidth > 0 ? customUploadedImg : null;
@@ -977,7 +1021,6 @@
           c.drawImage(activeQrImg, qrX, qrY, qrSize, qrSize);
           c.restore();
         }
-        qrRect = { x: qrX, y: qrY, w: qrSize, h: qrSize };
       }
 
       const rightAreaStart = hasQr ? (qrX + qrSize + gap) : marginX;
@@ -1022,11 +1065,6 @@
         });
       }
       c.restore();
-
-      return {
-        qrRect,
-        rowBottom: rowY + blockH
-      };
     }
 
     function renderFormattedPointsBox(c, x, availTop, w, availH, title, points, bodySize, defaultMarker) {
@@ -1035,12 +1073,13 @@
       const fitMode = boxFitSelect.value || "smart_fit";
       const valignMode = boxValignSelect.value || "center";
       const opacityRatio = Math.max(0.35, Math.min(1, (parseInt(boxOpacityRange.value, 10) || 92) / 100));
+      const showMarkers = markerToggleSelect.value !== "hide";
 
       const titleH = title ? 48 : 0;
       const topPad = title ? 54 : 38;
       const bottomPad = 30;
       const lineHeight = Math.round(bodySize * 1.32);
-      const textMaxW = w - 135;
+      const textMaxW = showMarkers ? (w - 135) : (w - 86);
 
       c.save();
       c.font = getFontFamily("700", bodySize);
@@ -1104,20 +1143,25 @@
         ? Math.max(10, Math.min(24, Math.floor((usableH - totalLines * lineHeight) / totalGaps)))
         : 0;
 
+      const textRightX = showMarkers ? (x + w - 82) : (x + w - 42);
+
       c.save();
       for (const item of prepared) {
         if (curY + item.lines.length * lineHeight > boxY + boxH - 12) break;
 
-        c.fillStyle = "#fde047";
-        c.font = getFontFamily("800", bodySize);
-        c.textAlign = "right";
-        c.fillText(item.marker, x + w - 34, curY);
+        if (showMarkers && item.marker) {
+          c.fillStyle = "#fde047";
+          c.font = getFontFamily("800", bodySize);
+          c.textAlign = "right";
+          c.fillText(item.marker, x + w - 34, curY);
+        }
 
         c.fillStyle = "#f8fafc";
         c.font = getFontFamily("700", bodySize);
+        c.textAlign = "right";
         let ly = curY;
         for (const wLine of item.lines) {
-          c.fillText(wLine, x + w - 82, ly);
+          c.fillText(wLine, textRightX, ly);
           ly += lineHeight;
         }
         curY = ly + gapSize;
@@ -1173,12 +1217,11 @@
       ctx.textAlign = "center";
 
       if (layout === "packages") {
-        drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
+        let y = drawLogoAndOptionalTag(ctx, W, 112, priceTag, 170, "gold_badge");
 
-        ctx.fillStyle = goldGradient(ctx, 140, 235, 940, 380);
+        ctx.fillStyle = goldGradient(ctx, 140, y - 40, 940, y + 110);
         ctx.font = getFontFamily("900", headlineSize);
         const hLines = wrapText(ctx, headline, 900);
-        let y = 282;
         const hStep = Math.round(headlineSize * 1.16);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
@@ -1227,10 +1270,13 @@
             const wLines = wrapText(ctx, it, W - 175);
             wLines.slice(0, 2).forEach((wl) => {
               if (iy > cardY + cardH - 14) return;
-              ctx.fillStyle = "#fde047";
-              ctx.fillText(resolveMarker(idx, "•"), W - 116, iy);
+              const mk = resolveMarker(idx, "•");
+              if (mk) {
+                ctx.fillStyle = "#fde047";
+                ctx.fillText(mk, W - 116, iy);
+              }
               ctx.fillStyle = "#f8fafc";
-              ctx.fillText(wl, W - 142, iy);
+              ctx.fillText(wl, mk ? (W - 142) : (W - 116), iy);
               iy += Math.round(itemFont * 1.22);
             });
           });
@@ -1241,74 +1287,85 @@
         ctx.textAlign = "center";
         drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
       } else if (layout === "offer_promo") {
-        drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
+        let y = drawLogoAndOptionalTag(ctx, W, 112, priceTag, 170, "gold_badge");
 
-        ctx.fillStyle = goldGradient(ctx, 130, 235, 950, 380);
+        ctx.fillStyle = goldGradient(ctx, 130, y - 40, 950, y + 110);
         ctx.font = getFontFamily("900", headlineSize);
         const hLines = wrapText(ctx, headline, 900);
-        let y = 286;
         const hStep = Math.round(headlineSize * 1.16);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
           y += hStep;
         });
 
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = getFontFamily("700", 31);
-        ctx.fillText(subHeadline, W / 2, y + 4);
+        if (subHeadline) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = getFontFamily("700", 31);
+          ctx.fillText(subHeadline, W / 2, y + 4);
+          y += 34;
+        }
 
-        const availTop = y + 34;
+        const availTop = y + 14;
         const availH = Math.max(150, rowY - 28 - availTop);
-        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, "✦ تفاصيل العرض والمزايا ✦", points, bodySize, "✔");
+        const boxTitle = getResolvedBoxTitle("تفاصيل العرض والمزايا");
+        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, boxTitle, points, bodySize, "✔");
 
         drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
       } else if (layout === "qr_hero") {
-        drawLogoAboveTag(ctx, W, 112, priceTag || getActiveTemplateLabel(), 170, "gold_badge");
+        let y = drawLogoAndOptionalTag(ctx, W, 112, priceTag, 170, "gold_badge");
 
-        ctx.fillStyle = goldGradient(ctx, 130, 235, 950, 380);
+        ctx.fillStyle = goldGradient(ctx, 130, y - 40, 950, y + 110);
         ctx.font = getFontFamily("900", headlineSize);
         const hLines = wrapText(ctx, headline, 900);
-        let y = 282;
         const hStep = Math.round(headlineSize * 1.16);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
           y += hStep;
         });
 
-        const availTop = y + 24;
+        if (subHeadline) {
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = getFontFamily("700", 30);
+          ctx.fillText(subHeadline, W / 2, y + 2);
+          y += 38;
+        }
+
+        const availTop = y + 12;
         const availH = Math.max(150, rowY - 28 - availTop);
-        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
+        const boxTitle = getResolvedBoxTitle("أبرز الخدمات والحلول");
+        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, boxTitle, points, bodySize, "✦");
 
         drawQrAndContactRow(ctx, W, rowY, Math.max(qrBoxSize, 270), ctaText, contactText);
       } else {
-        const topLabel = priceTag || getActiveTemplateLabel();
         const badgeStyle = layout === "news_bulletin" ? "purple_pill" : "gold_badge";
-        drawLogoAboveTag(ctx, W, 112, topLabel, 170, badgeStyle);
+        let y = drawLogoAndOptionalTag(ctx, W, 112, priceTag, 170, badgeStyle);
 
-        ctx.fillStyle = goldGradient(ctx, 110, 235, 970, 390);
+        ctx.fillStyle = goldGradient(ctx, 110, y - 40, 970, y + 110);
         ctx.font = getFontFamily("900", headlineSize);
         const hLines = wrapText(ctx, headline, 900);
-        let y = 286;
         const hStep = Math.round(headlineSize * 1.16);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
           y += hStep;
         });
 
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = getFontFamily("700", 31);
-        const subLines = wrapText(ctx, subHeadline, 900);
-        subLines.slice(0, 2).forEach((sl) => {
-          ctx.fillText(sl, W / 2, y + 4);
-          y += 40;
-        });
+        if (subHeadline) {
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = getFontFamily("700", 31);
+          const subLines = wrapText(ctx, subHeadline, 900);
+          subLines.slice(0, 2).forEach((sl) => {
+            ctx.fillText(sl, W / 2, y + 4);
+            y += 40;
+          });
+        }
 
-        const availTop = y + 22;
+        const availTop = y + 14;
         const availH = Math.max(150, rowY - 28 - availTop);
-        const boxTitle = layout === "news_bulletin"
-          ? "✦ أبرز الأخبار والمستجدات ✦"
-          : (layout === "ai_bot" ? "✦ قدرات الأتمتة والرد الفوري ✦" : "✦ أبرز المزايا والخدمات ✦");
-        const marker = layout === "news_bulletin" ? "◆" : (layout === "ai_bot" ? "✦" : null);
+        const fallbackTitle = layout === "news_bulletin"
+          ? "أبرز الأخبار والمستجدات"
+          : (layout === "ai_bot" ? "قدرات الأتمتة والرد الفوري" : "أبرز المزايا والخدمات");
+        const boxTitle = getResolvedBoxTitle(fallbackTitle);
+        const marker = layout === "news_bulletin" ? "◆" : (layout === "ai_bot" ? "✦" : "1");
 
         renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, boxTitle, points, bodySize, marker);
 
@@ -1330,15 +1387,17 @@
 
     resetTemplateBtn.addEventListener("click", () => {
       const currentTpl = TEMPLATES.find((t) => t.name === activeTemplateName) || TEMPLATES[0];
+      tagToggleSelect.value = "show";
+      markerToggleSelect.value = "show";
+      markerStyleSelect.value = "numbers";
+      boxTitleToggleSelect.value = "show";
       frameStyleSelect.value = "glow_corners";
       boxFitSelect.value = "smart_fit";
       boxValignSelect.value = "center";
       bodyFontSizeRange.value = "36";
       boxOpacityRange.value = "92";
-      markerStyleSelect.value = "auto";
       qrToggleSelect.value = "show";
       qrSizeRange.value = "250";
-      qrAlignSelect.value = "left";
       applyTemplate(currentTpl);
       showToast("تمت إعادة ضبط القالب");
     });
@@ -1363,11 +1422,12 @@
     });
 
     [
-      layoutSelect, fontSelect, themeSelect, frameStyleSelect,
+      layoutSelect, fontSelect, themeSelect, tagToggleSelect, markerToggleSelect,
+      markerStyleSelect, boxTitleInput, boxTitleToggleSelect, frameStyleSelect,
       boxFitSelect, boxValignSelect, headlineSizeRange, bodyFontSizeRange,
-      boxOpacityRange, markerStyleSelect, qrToggleSelect, qrSizeRange,
-      qrAlignSelect, headlineInput, subHeadlineInput, priceTagInput,
-      ctaInput, descInput, qrImageSelect, contactInput
+      boxOpacityRange, qrSizeRange, qrToggleSelect, headlineInput,
+      subHeadlineInput, priceTagInput, ctaInput, descInput, qrImageSelect,
+      contactInput
     ].forEach((el) => {
       el.addEventListener("input", renderStatus);
       el.addEventListener("change", renderStatus);
