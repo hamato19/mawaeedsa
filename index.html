@@ -372,6 +372,27 @@
         </div>
       </div>
 
+      <!-- التحكم في حاوية النص -->
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="boxFitSelect">حجم حاوية النص</label>
+          <select id="boxFitSelect">
+            <option value="smart_fit" selected>تكيّف تلقائي حسب طول النص (مرتّب)</option>
+            <option value="compact_fit">مضغوط حول النص فقط</option>
+            <option value="fill_space">تعبئة كامل المساحة المتاحة</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="boxValignSelect">موضع حاوية النص رأسياً</label>
+          <select id="boxValignSelect">
+            <option value="center" selected>توسيط في المساحة المتاحة</option>
+            <option value="top">محاذاة للأعلى</option>
+            <option value="bottom">محاذاة للأسفل (قرب الباركود)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="form-row-2">
         <div class="form-group">
           <label for="bodyFontSizeRange">حجم خط النقاط والتفاصيل: <span id="bodyFontSizeVal">36</span>px</label>
@@ -464,7 +485,7 @@
         <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
       <div id="statusToast" class="status-toast"></div>
-      <p class="note">نصوص مرتبة وملتفّة تلقائياً بدون خروج عن الإطار مع دعم خطوط عربية متعددة وتحكم كامل بالباركود.</p>
+      <p class="note">حاوية النص تتكيّف تلقائياً مع طول المحتوى بدون فراغات زائدة أو خروج عن الإطار.</p>
     </section>
   </main>
 
@@ -558,6 +579,8 @@
     const layoutSelect = document.getElementById("layoutSelect");
     const fontSelect = document.getElementById("fontSelect");
     const themeSelect = document.getElementById("themeSelect");
+    const boxFitSelect = document.getElementById("boxFitSelect");
+    const boxValignSelect = document.getElementById("boxValignSelect");
     const bodyFontSizeRange = document.getElementById("bodyFontSizeRange");
     const bodyFontSizeVal = document.getElementById("bodyFontSizeVal");
     const qrToggleSelect = document.getElementById("qrToggleSelect");
@@ -715,14 +738,14 @@
         .split(/\r?\n+/)
         .map((s) => s.trim())
         .filter(Boolean);
-      if (lines.length >= 2) return lines.slice(0, 4);
+      if (lines.length >= 2) return lines.slice(0, 5);
 
       const single = lines[0] || "";
       const splitByPunct = single
         .split(/[،.؛]+/)
         .map((s) => s.trim())
         .filter((s) => s.length > 3);
-      if (splitByPunct.length >= 2) return splitByPunct.slice(0, 4);
+      if (splitByPunct.length >= 2) return splitByPunct.slice(0, 5);
       return single ? [single] : [];
     }
 
@@ -814,7 +837,7 @@
       const marginX = 76;
       const qrSize = hasQr ? Math.max(190, Math.min(340, boxSize)) : 0;
       const gap = hasQr ? 28 : 0;
-      const qrX = marginX; // يسار ثابت (إحداثي X صغير في Canvas)
+      const qrX = marginX;
       const qrY = rowY;
 
       let qrRect = null;
@@ -832,7 +855,6 @@
         qrRect = { x: qrX, y: qrY, w: qrSize, h: qrSize };
       }
 
-      // بلوك التواصل يمين الباركود
       const rightAreaStart = hasQr ? (qrX + qrSize + gap) : marginX;
       const rightAreaEnd = W - marginX;
       const rightAreaW = Math.max(260, rightAreaEnd - rightAreaStart);
@@ -882,32 +904,16 @@
       };
     }
 
-    function renderFormattedPointsBox(c, x, y, w, h, title, points, bodySize, markerChar) {
-      if (h < 140) return;
-      c.save();
-      c.fillStyle = "rgba(25, 12, 54, 0.92)";
-      drawRoundRect(c, x, y, w, h, 32);
-      c.fill();
+    // تحكم ديناميكي في حاوية النص: قياس المحتوى الفعلي وتكييف الارتفاع والموضع الرأسي
+    function renderFormattedPointsBox(c, x, availTop, w, availH, title, points, bodySize, markerChar) {
+      if (availH < 120 || !points.length) return;
 
-      c.shadowColor = "rgba(253, 224, 71, 0.35)";
-      c.shadowBlur = 16;
-      c.strokeStyle = "#f7dc79";
-      c.lineWidth = 3;
-      c.stroke();
-      c.restore();
+      const fitMode = boxFitSelect.value || "smart_fit";
+      const valignMode = boxValignSelect.value || "center";
 
-      let curY = y + 52;
-      if (title) {
-        c.save();
-        c.fillStyle = "#fde047";
-        c.font = getFontFamily("800", Math.min(bodySize + 2, 36));
-        c.textAlign = "center";
-        c.fillText(title, x + w / 2, curY);
-        c.restore();
-        curY += 48;
-      }
-
-      const usableH = y + h - curY - 16;
+      const titleH = title ? 48 : 0;
+      const topPad = title ? 54 : 38;
+      const bottomPad = 30;
       const lineHeight = Math.round(bodySize * 1.32);
       const textMaxW = w - 135;
 
@@ -924,12 +930,59 @@
 
       const totalLines = prepared.reduce((acc, p) => acc + p.lines.length, 0);
       const totalGaps = Math.max(prepared.length - 1, 0);
+      const baseGap = prepared.length > 1 ? 16 : 0;
+      const naturalContentH = topPad + titleH + (totalLines * lineHeight) + (totalGaps * baseGap) + bottomPad;
+
+      let boxH;
+      if (fitMode === "fill_space") {
+        boxH = Math.max(150, availH);
+      } else if (fitMode === "compact_fit") {
+        boxH = Math.max(145, Math.min(availH, naturalContentH));
+      } else {
+        // smart_fit: يتقلص للنص القصير ويتموضع بترتيب دون تضخم غير مبرر
+        const minReasonableH = Math.max(150, Math.min(availH, naturalContentH + 14));
+        const maxComfortableH = Math.min(availH, Math.max(minReasonableH, naturalContentH + 72));
+        boxH = points.length <= 2 ? minReasonableH : maxComfortableH;
+      }
+
+      const slackY = Math.max(0, availH - boxH);
+      let boxY = availTop;
+      if (valignMode === "center") {
+        boxY = availTop + Math.floor(slackY * 0.42);
+      } else if (valignMode === "bottom") {
+        boxY = availTop + slackY;
+      }
+
+      c.fillStyle = "rgba(25, 12, 54, 0.92)";
+      drawRoundRect(c, x, boxY, w, boxH, 32);
+      c.fill();
+
+      c.shadowColor = "rgba(253, 224, 71, 0.35)";
+      c.shadowBlur = 16;
+      c.strokeStyle = "#f7dc79";
+      c.lineWidth = 3;
+      c.stroke();
+      c.restore();
+
+      let curY = boxY + 52;
+      if (title) {
+        c.save();
+        c.fillStyle = "#fde047";
+        c.font = getFontFamily("800", Math.min(bodySize + 2, 36));
+        c.textAlign = "center";
+        c.fillText(title, x + w / 2, curY);
+        c.restore();
+        curY += 48;
+      }
+
+      const usableH = boxY + boxH - curY - 14;
       const gapSize = prepared.length > 1
         ? Math.max(10, Math.min(24, Math.floor((usableH - totalLines * lineHeight) / totalGaps)))
         : 0;
 
+      c.save();
       for (const item of prepared) {
-        if (curY + item.lines.length * lineHeight > y + h - 14) break;
+        if (curY + item.lines.length * lineHeight > boxY + boxH - 12) break;
 
         c.fillStyle = "#fde047";
         c.font = getFontFamily("800", bodySize);
@@ -1073,9 +1126,9 @@
         ctx.font = getFontFamily("700", 31);
         ctx.fillText(subHeadline, W / 2, y + 4);
 
-        const boxY = y + 34;
-        const boxH = Math.max(240, rowY - 28 - boxY);
-        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ تفاصيل العرض والمزايا ✦", points, bodySize, "✔");
+        const availTop = y + 34;
+        const availH = Math.max(150, rowY - 28 - availTop);
+        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, "✦ تفاصيل العرض والمزايا ✦", points, bodySize, "✔");
 
         drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
       } else if (layout === "qr_hero") {
@@ -1090,9 +1143,9 @@
           y += 66;
         });
 
-        const boxY = y + 24;
-        const boxH = Math.max(250, rowY - 28 - boxY);
-        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
+        const availTop = y + 24;
+        const availH = Math.max(150, rowY - 28 - availTop);
+        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
 
         drawQrAndContactRow(ctx, W, rowY, Math.max(qrBoxSize, 270), ctaText, contactText);
       } else {
@@ -1117,14 +1170,14 @@
           y += 40;
         });
 
-        const boxY = y + 22;
-        const boxH = Math.max(250, rowY - 28 - boxY);
+        const availTop = y + 22;
+        const availH = Math.max(150, rowY - 28 - availTop);
         const boxTitle = layout === "news_bulletin"
           ? "✦ أبرز الأخبار والمستجدات ✦"
           : (layout === "ai_bot" ? "✦ قدرات الأتمتة والرد الفوري ✦" : "✦ أبرز المزايا والخدمات ✦");
         const marker = layout === "news_bulletin" ? "◆" : (layout === "ai_bot" ? "✦" : null);
 
-        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, boxTitle, points, bodySize, marker);
+        renderFormattedPointsBox(ctx, 76, availTop, W - 152, availH, boxTitle, points, bodySize, marker);
 
         drawQrAndContactRow(ctx, W, rowY, qrBoxSize, ctaText, contactText);
       }
@@ -1177,9 +1230,9 @@
     });
 
     [
-      layoutSelect, fontSelect, themeSelect, bodyFontSizeRange,
-      qrToggleSelect, qrSizeRange, qrAlignSelect, headlineInput,
-      subHeadlineInput, priceTagInput, ctaInput, descInput,
+      layoutSelect, fontSelect, themeSelect, boxFitSelect, boxValignSelect,
+      bodyFontSizeRange, qrToggleSelect, qrSizeRange, qrAlignSelect,
+      headlineInput, subHeadlineInput, priceTagInput, ctaInput, descInput,
       qrImageSelect, contactInput
     ].forEach((el) => {
       el.addEventListener("input", renderStatus);
