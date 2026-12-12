@@ -127,6 +127,7 @@
       border: 1px solid var(--border-gold);
     }
 
+    /* العناصر يمين والمعاينة يسار في RTL */
     .container {
       max-width: 1180px;
       margin: 22px auto;
@@ -137,9 +138,23 @@
       align-items: start;
     }
 
+    .controls-panel {
+      grid-column: 1;
+    }
+
+    .preview-box {
+      grid-column: 2;
+      position: sticky;
+      top: 84px;
+    }
+
     @media (max-width: 900px) {
       .container {
         grid-template-columns: 1fr;
+      }
+      .controls-panel, .preview-box {
+        grid-column: auto;
+        position: static;
       }
     }
 
@@ -317,7 +332,7 @@
   </header>
 
   <main class="container">
-    <section class="panel">
+    <section class="panel controls-panel">
       <h1 class="panel-title">اختر نمط البوستر الإعلاني (هوية SERVERNET الملكية)</h1>
       <div class="templates-grid" id="templatesGrid"></div>
 
@@ -365,6 +380,22 @@
           <select id="qrToggleSelect">
             <option value="show">إظهار الباركود في جميع القوالب</option>
             <option value="hide">إخفاء الباركود</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="qrSizeRange">حجم الباركود: <span id="qrSizeVal">310</span>px</label>
+          <input type="range" id="qrSizeRange" min="220" max="480" step="10" value="310" />
+        </div>
+
+        <div class="form-group">
+          <label for="qrAlignSelect">اتجاه / موضع الباركود</label>
+          <select id="qrAlignSelect">
+            <option value="center">الوسط</option>
+            <option value="right">يمين</option>
+            <option value="left">يسار</option>
           </select>
         </div>
       </div>
@@ -434,7 +465,7 @@
         <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
       <div id="statusToast" class="status-toast"></div>
-      <p class="note">نصوص مرتبة وملتفّة تلقائياً بدون خروج عن الإطار مع دعم خطوط عربية متعددة وباركود في جميع القوالب.</p>
+      <p class="note">نصوص مرتبة وملتفّة تلقائياً بدون خروج عن الإطار مع دعم خطوط عربية متعددة وتحكم كامل بالباركود.</p>
     </section>
   </main>
 
@@ -529,6 +560,9 @@
     const bodyFontSizeRange = document.getElementById("bodyFontSizeRange");
     const bodyFontSizeVal = document.getElementById("bodyFontSizeVal");
     const qrToggleSelect = document.getElementById("qrToggleSelect");
+    const qrSizeRange = document.getElementById("qrSizeRange");
+    const qrSizeVal = document.getElementById("qrSizeVal");
+    const qrAlignSelect = document.getElementById("qrAlignSelect");
     const headlineInput = document.getElementById("headlineInput");
     const subHeadlineInput = document.getElementById("subHeadlineInput");
     const priceTagInput = document.getElementById("priceTagInput");
@@ -699,41 +733,62 @@
       c.restore();
     }
 
-    function drawQrCard(c, x, y, w, h, contactText) {
-      if (qrToggleSelect.value === "hide") return;
+    function getQrCardRect(W, y, boxSize) {
+      const cardW = Math.max(220, Math.min(480, boxSize));
+      const captionH = 62;
+      const pad = 16;
+      const cardH = cardW + captionH;
+      const margin = 84;
+      const align = qrAlignSelect.value || "center";
+
+      let x = (W - cardW) / 2;
+      if (align === "right") {
+        x = W - margin - cardW;
+      } else if (align === "left") {
+        x = margin;
+      }
+
+      return { x, y, w: cardW, h: cardH, qrSize: cardW - pad * 2, pad, captionH };
+    }
+
+    function drawQrCard(c, W, y, boxSize, contactText) {
+      if (qrToggleSelect.value === "hide") return null;
+      const rect = getQrCardRect(W, y, boxSize);
+
       c.save();
       c.fillStyle = "#ffffff";
-      drawRoundRect(c, x, y, w, h, 28);
+      drawRoundRect(c, rect.x, rect.y, rect.w, rect.h, 28);
       c.fill();
       c.strokeStyle = "#f7dc79";
       c.lineWidth = 6;
       c.stroke();
 
-      const captionH = 68;
-      const pad = 18;
-      const qrSize = Math.min(w - pad * 2, h - pad * 2 - captionH);
-      const qx = x + (w - qrSize) / 2;
-      const qy = y + pad;
+      const qx = rect.x + (rect.w - rect.qrSize) / 2;
+      const qy = rect.y + rect.pad;
       const src = qrImageSelect.value;
       const img = src === "custom" ? customUploadedImg : qrImagesCache[src];
 
       if (img && img.complete && img.naturalWidth > 0) {
-        c.drawImage(img, qx, qy, qrSize, qrSize);
+        c.drawImage(img, qx, qy, rect.qrSize, rect.qrSize);
       } else {
         c.fillStyle = "#f1f5f9";
-        c.fillRect(qx, qy, qrSize, qrSize);
+        c.fillRect(qx, qy, rect.qrSize, rect.qrSize);
         c.fillStyle = "#1e1b4b";
         c.font = getFontFamily("700", 22);
         c.textAlign = "center";
-        c.fillText("ارفع صورة الباركود", x + w / 2, qy + qrSize / 2);
+        c.fillText("ارفع صورة الباركود", rect.x + rect.w / 2, qy + rect.qrSize / 2);
       }
 
       c.fillStyle = "#1e1b4b";
-      c.font = getFontFamily("800", 22);
+      c.font = getFontFamily("800", 21);
       c.textAlign = "center";
       const label = (contactText || "0508928219 • servernet.ct.ws").trim();
-      c.fillText(label.length > 34 ? label.slice(0, 32) + "..." : label, x + w / 2, qy + qrSize + 40);
+      const maxChars = Math.max(18, Math.floor(rect.w / 14));
+      const shortLabel = label.length > maxChars ? label.slice(0, maxChars - 2) + "..." : label;
+      c.fillText(shortLabel, rect.x + rect.w / 2, qy + rect.qrSize + 38);
       c.restore();
+
+      return rect;
     }
 
     function drawCtaButton(c, W, y, text, contactText) {
@@ -763,6 +818,7 @@
     }
 
     function renderFormattedPointsBox(c, x, y, w, h, title, points, bodySize, markerChar) {
+      if (h < 140) return;
       c.save();
       c.fillStyle = "rgba(25, 12, 54, 0.92)";
       drawRoundRect(c, x, y, w, h, 32);
@@ -775,19 +831,19 @@
       c.stroke();
       c.restore();
 
-      let curY = y + 58;
+      let curY = y + 54;
       if (title) {
         c.save();
         c.fillStyle = "#fde047";
-        c.font = getFontFamily("800", Math.min(bodySize + 2, 38));
+        c.font = getFontFamily("800", Math.min(bodySize + 2, 36));
         c.textAlign = "center";
         c.fillText(title, x + w / 2, curY);
         c.restore();
-        curY += 56;
+        curY += 50;
       }
 
-      const usableH = y + h - curY - 24;
-      const lineHeight = Math.round(bodySize * 1.38);
+      const usableH = y + h - curY - 18;
+      const lineHeight = Math.round(bodySize * 1.34);
       const textMaxW = w - 135;
 
       c.save();
@@ -804,11 +860,11 @@
       const totalLines = prepared.reduce((acc, p) => acc + p.lines.length, 0);
       const totalGaps = Math.max(prepared.length - 1, 0);
       const gapSize = prepared.length > 1
-        ? Math.max(14, Math.min(30, Math.floor((usableH - totalLines * lineHeight) / totalGaps)))
+        ? Math.max(10, Math.min(26, Math.floor((usableH - totalLines * lineHeight) / totalGaps)))
         : 0;
 
       for (const item of prepared) {
-        if (curY + item.lines.length * lineHeight > y + h - 18) break;
+        if (curY + item.lines.length * lineHeight > y + h - 14) break;
 
         c.fillStyle = "#fde047";
         c.font = getFontFamily("800", bodySize);
@@ -832,7 +888,9 @@
       const H = 1920;
       const layout = layoutSelect.value;
       const bodySize = parseInt(bodyFontSizeRange.value, 10) || 36;
+      const qrBoxSize = parseInt(qrSizeRange.value, 10) || 310;
       bodyFontSizeVal.textContent = String(bodySize);
+      qrSizeVal.textContent = String(qrBoxSize);
 
       ctx.clearRect(0, 0, W, H);
 
@@ -862,69 +920,32 @@
       const contactText = contactInput.value.trim() || "0508928219  •  servernet.ct.ws";
       const points = getCleanPoints(descInput.value);
       const hasQr = qrToggleSelect.value === "show";
+      const ctaY = 1740;
 
       ctx.textAlign = "center";
 
-      if (layout === "news_bulletin") {
-        // News Bulletin Layout + QR in all templates
-        const tagW = Math.min(Math.max(ctx.measureText(priceTag).width + 95, 270), 560);
-        ctx.fillStyle = "rgba(124, 58, 237, 0.45)";
-        drawRoundRect(ctx, (W - tagW) / 2, 105, tagW, 56, 28);
-        ctx.fill();
-        ctx.strokeStyle = "#fde047";
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-        ctx.fillStyle = "#fde047";
-        ctx.font = getFontFamily("800", 28);
-        ctx.fillText(priceTag, W / 2, 142);
-
-        ctx.fillStyle = goldGradient(ctx, 110, 180, 970, 350);
-        ctx.font = getFontFamily("900", 62);
-        const hLines = wrapText(ctx, headline, 900);
-        let y = 238;
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += 76;
-        });
-
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = getFontFamily("700", 32);
-        const subLines = wrapText(ctx, subHeadline, 900);
-        subLines.slice(0, 2).forEach((sl) => {
-          ctx.fillText(sl, W / 2, y + 6);
-          y += 44;
-        });
-
-        const boxY = y + 26;
-        const boxH = hasQr ? 650 : 940;
-        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ أبرز الأخبار والمستجدات ✦", points, bodySize, "◆");
-
-        if (hasQr) {
-          drawQrCard(ctx, (W - 310) / 2, boxY + boxH + 22, 310, 338, contactText);
-          drawCtaButton(ctx, W, 1730, ctaText, "");
-        } else {
-          drawCtaButton(ctx, W, boxY + boxH + 45, ctaText, contactText);
-        }
-      } else if (layout === "packages") {
+      if (layout === "packages") {
         ctx.fillStyle = goldGradient(ctx, 140, 95, 940, 250);
-        ctx.font = getFontFamily("900", 62);
+        ctx.font = getFontFamily("900", 60);
         const hLines = wrapText(ctx, headline, 900);
-        let y = 156;
+        let y = 152;
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 74;
+          y += 72;
         });
 
         if (subHeadline) {
           ctx.fillStyle = "#fde047";
           ctx.font = getFontFamily("700", 30);
           ctx.fillText(subHeadline, W / 2, y + 6);
-          y += 48;
+          y += 46;
         }
 
         const pkgs = descInput.value.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
-        const cardH = hasQr ? 320 : 380;
-        let cardY = y + 10;
+        const qrTotalH = hasQr ? (qrBoxSize + 62 + 24) : 0;
+        const availableForCards = ctaY - 24 - y - qrTotalH;
+        const cardH = Math.max(210, Math.floor((availableForCards - 44) / 3));
+        let cardY = y + 8;
 
         pkgs.forEach((pkgStr, idx) => {
           const [pkgTitleRaw, pkgItemsRaw] = pkgStr.split("|");
@@ -946,174 +967,159 @@
 
           if (idx === 1 && priceTag) {
             const bw = 240;
-            ctx.fillStyle = goldGradient(ctx, (W - bw) / 2, cardY - 22, (W + bw) / 2, cardY + 22);
-            drawRoundRect(ctx, (W - bw) / 2, cardY - 22, bw, 44, 22);
+            ctx.fillStyle = goldGradient(ctx, (W - bw) / 2, cardY - 20, (W + bw) / 2, cardY + 20);
+            drawRoundRect(ctx, (W - bw) / 2, cardY - 20, bw, 40, 20);
             ctx.fill();
             ctx.fillStyle = "#160a2c";
-            ctx.font = getFontFamily("800", 24);
+            ctx.font = getFontFamily("800", 23);
             ctx.textAlign = "center";
             ctx.fillText(priceTag, W / 2, cardY + 8);
           }
 
           ctx.textAlign = "right";
           ctx.fillStyle = "#fde047";
-          ctx.font = getFontFamily("800", Math.min(bodySize, 36));
-          ctx.fillText(pkgTitle, W - 114, cardY + 56);
+          ctx.font = getFontFamily("800", Math.min(bodySize, 34));
+          ctx.fillText(pkgTitle, W - 114, cardY + 50);
 
-          ctx.font = getFontFamily("700", Math.max(25, bodySize - 7));
-          let iy = cardY + 104;
+          const itemFont = Math.max(24, bodySize - 8);
+          ctx.font = getFontFamily("700", itemFont);
+          let iy = cardY + 92;
           items.forEach((it) => {
             const wLines = wrapText(ctx, it, W - 175);
             wLines.slice(0, 2).forEach((wl) => {
-              if (iy > cardY + cardH - 18) return;
+              if (iy > cardY + cardH - 14) return;
               ctx.fillStyle = "#fde047";
               ctx.fillText("•", W - 116, iy);
               ctx.fillStyle = "#f8fafc";
               ctx.fillText(wl, W - 142, iy);
-              iy += Math.round(Math.max(25, bodySize - 7) * 1.28);
+              iy += Math.round(itemFont * 1.24);
             });
           });
 
-          cardY += cardH + 22;
+          cardY += cardH + 20;
         });
 
         ctx.textAlign = "center";
         if (hasQr) {
-          drawQrCard(ctx, (W - 270) / 2, 1345, 270, 292, contactText);
-          drawCtaButton(ctx, W, 1730, ctaText, "");
-        } else {
-          drawCtaButton(ctx, W, 1650, ctaText, contactText);
+          drawQrCard(ctx, W, cardY + 4, qrBoxSize, contactText);
         }
+        drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
       } else if (layout === "offer_promo") {
         ctx.fillStyle = "#fde047";
         ctx.font = getFontFamily("800", 28);
-        ctx.fillText("خدمات الإنترنت الشاملة • SERVERNET", W / 2, 125);
+        ctx.fillText("خدمات الإنترنت الشاملة • SERVERNET", W / 2, 118);
 
-        ctx.fillStyle = goldGradient(ctx, 130, 160, 950, 320);
-        ctx.font = getFontFamily("900", 66);
+        ctx.fillStyle = goldGradient(ctx, 130, 150, 950, 310);
+        ctx.font = getFontFamily("900", 62);
         const hLines = wrapText(ctx, headline, 900);
-        let y = 215;
+        let y = 202;
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
-          y += 78;
+          y += 74;
         });
 
         ctx.fillStyle = "#f8fafc";
-        ctx.font = getFontFamily("700", 34);
-        ctx.fillText(subHeadline, W / 2, y + 6);
+        ctx.font = getFontFamily("700", 32);
+        ctx.fillText(subHeadline, W / 2, y + 4);
 
         ctx.save();
-        ctx.translate(W / 2, y + 120);
-        ctx.rotate(-0.055);
-        ctx.fillStyle = goldGradient(ctx, -360, -56, 360, 56);
-        drawRoundRect(ctx, -360, -56, 720, 112, 30);
+        ctx.translate(W / 2, y + 108);
+        ctx.rotate(-0.05);
+        ctx.fillStyle = goldGradient(ctx, -360, -52, 360, 52);
+        drawRoundRect(ctx, -360, -52, 720, 104, 28);
         ctx.fill();
         ctx.strokeStyle = "#fef9c3";
         ctx.lineWidth = 4;
         ctx.stroke();
         ctx.fillStyle = "#160a2c";
-        ctx.font = getFontFamily("900", 42);
+        ctx.font = getFontFamily("900", 40);
         ctx.fillText(priceTag, 0, 14);
         ctx.restore();
 
-        const boxY = y + 215;
-        const boxH = hasQr ? 620 : 880;
+        const boxY = y + 190;
+        const qrRect = hasQr ? getQrCardRect(W, 0, qrBoxSize) : null;
+        const qrSpace = qrRect ? (qrRect.h + 24) : 0;
+        const boxH = Math.max(240, ctaY - 24 - boxY - qrSpace);
         renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ تفاصيل العرض والمزايا ✦", points, bodySize, "✔");
 
         if (hasQr) {
-          drawQrCard(ctx, (W - 305) / 2, boxY + boxH + 20, 305, 332, contactText);
-          drawCtaButton(ctx, W, 1730, ctaText, "");
-        } else {
-          drawCtaButton(ctx, W, boxY + boxH + 45, ctaText, contactText);
+          drawQrCard(ctx, W, boxY + boxH + 16, qrBoxSize, contactText);
         }
+        drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
       } else if (layout === "qr_hero") {
         ctx.fillStyle = "#fde047";
         ctx.font = getFontFamily("800", 28);
-        ctx.fillText(subHeadline || "خدمات الإنترنت الشاملة • SERVERNET", W / 2, 130);
+        ctx.fillText(subHeadline || "خدمات الإنترنت الشاملة • SERVERNET", W / 2, 122);
 
-        ctx.fillStyle = goldGradient(ctx, 130, 165, 950, 320);
-        ctx.font = getFontFamily("900", 62);
+        ctx.fillStyle = goldGradient(ctx, 130, 155, 950, 310);
+        ctx.font = getFontFamily("900", 60);
         const hLines = wrapText(ctx, headline, 900);
-        let y = 210;
+        let y = 196;
+        hLines.slice(0, 2).forEach((l) => {
+          ctx.fillText(l, W / 2, y);
+          y += 72;
+        });
+
+        const qrTop = y + 8;
+        const qrRect = hasQr ? drawQrCard(ctx, W, qrTop, Math.max(qrBoxSize, 320), contactText) : null;
+        const listTop = qrRect ? (qrRect.y + qrRect.h + 22) : (qrTop + 14);
+        const listH = Math.max(240, ctaY - 24 - listTop);
+        renderFormattedPointsBox(ctx, 76, listTop, W - 152, listH, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
+        drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
+      } else {
+        // ad_promo, news_bulletin, ai_bot
+        const showTopPill = layout === "ad_promo" || layout === "news_bulletin";
+        let y = 116;
+
+        if (showTopPill) {
+          const pillW = Math.min(Math.max(ctx.measureText(priceTag).width + 95, 250), 540);
+          ctx.fillStyle = layout === "news_bulletin" ? "rgba(124, 58, 237, 0.45)" : goldGradient(ctx, (W - pillW) / 2, 92, (W + pillW) / 2, 150);
+          drawRoundRect(ctx, (W - pillW) / 2, 92, pillW, 56, 18);
+          ctx.fill();
+          if (layout === "news_bulletin") {
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+          ctx.fillStyle = layout === "news_bulletin" ? "#fde047" : "#160a2c";
+          ctx.font = getFontFamily("800", 29);
+          ctx.fillText(priceTag, W / 2, 130);
+          y = 216;
+        } else {
+          y = 168;
+        }
+
+        ctx.fillStyle = goldGradient(ctx, 110, y - 40, 970, y + 140);
+        ctx.font = getFontFamily("900", layout === "ai_bot" ? 68 : 62);
+        const hLines = wrapText(ctx, headline, 900);
         hLines.slice(0, 2).forEach((l) => {
           ctx.fillText(l, W / 2, y);
           y += 76;
         });
 
-        const qrTop = y + 12;
-        if (hasQr) {
-          drawQrCard(ctx, (W - 430) / 2, qrTop, 430, 465, contactText);
-          renderFormattedPointsBox(ctx, 76, qrTop + 492, W - 152, 620, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
-          drawCtaButton(ctx, W, 1730, ctaText, "");
-        } else {
-          renderFormattedPointsBox(ctx, 76, qrTop + 20, W - 152, 1060, "✦ أبرز الخدمات والحلول ✦", points, bodySize, "✦");
-          drawCtaButton(ctx, W, 1660, ctaText, contactText);
-        }
-      } else if (layout === "ai_bot") {
-        ctx.fillStyle = goldGradient(ctx, 130, 105, 950, 260);
-        ctx.font = getFontFamily("900", 72);
-        const hLines = wrapText(ctx, headline, 900);
-        let y = 175;
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += 84;
-        });
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = getFontFamily("700", 33);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = getFontFamily("700", 32);
         const subLines = wrapText(ctx, subHeadline, 900);
         subLines.slice(0, 2).forEach((sl) => {
-          ctx.fillText(sl, W / 2, y + 6);
-          y += 44;
+          ctx.fillText(sl, W / 2, y + 2);
+          y += 42;
         });
 
-        const boxY = y + 24;
-        const boxH = hasQr ? 680 : 960;
-        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ قدرات الأتمتة والرد الفوري ✦", points, bodySize, "✦");
+        const boxY = y + 16;
+        const qrRect = hasQr ? getQrCardRect(W, 0, qrBoxSize) : null;
+        const qrSpace = qrRect ? (qrRect.h + 24) : 0;
+        const boxH = Math.max(260, ctaY - 24 - boxY - qrSpace);
+        const boxTitle = layout === "news_bulletin"
+          ? "✦ أبرز الأخبار والمستجدات ✦"
+          : (layout === "ai_bot" ? "✦ قدرات الأتمتة والرد الفوري ✦" : "✦ أبرز المزايا والخدمات ✦");
+        const marker = layout === "news_bulletin" ? "◆" : (layout === "ai_bot" ? "✦" : null);
+
+        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, boxTitle, points, bodySize, marker);
 
         if (hasQr) {
-          drawQrCard(ctx, (W - 310) / 2, boxY + boxH + 22, 310, 338, contactText);
-          drawCtaButton(ctx, W, 1730, ctaText, "");
-        } else {
-          drawCtaButton(ctx, W, boxY + boxH + 45, ctaText, contactText);
+          drawQrCard(ctx, W, boxY + boxH + 16, qrBoxSize, contactText);
         }
-      } else {
-        // Default Ad Layout ("ad_promo") + QR in all templates
-        ctx.fillStyle = "#fde047";
-        ctx.font = getFontFamily("800", 28);
-        ctx.fillText("خدمات الإنترنت الشاملة • SERVERNET", W / 2, 118);
-
-        const badgeW = Math.min(Math.max(ctx.measureText(priceTag).width + 95, 250), 540);
-        ctx.fillStyle = goldGradient(ctx, (W - badgeW) / 2, 144, (W + badgeW) / 2, 204);
-        drawRoundRect(ctx, (W - badgeW) / 2, 144, badgeW, 60, 16);
-        ctx.fill();
-        ctx.fillStyle = "#160a2c";
-        ctx.font = getFontFamily("800", 30);
-        ctx.fillText(priceTag, W / 2, 184);
-
-        ctx.fillStyle = goldGradient(ctx, 110, 230, 970, 390);
-        ctx.font = getFontFamily("900", 64);
-        const hLines = wrapText(ctx, headline, 900);
-        let y = 282;
-        hLines.slice(0, 2).forEach((l) => {
-          ctx.fillText(l, W / 2, y);
-          y += 78;
-        });
-
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = getFontFamily("700", 33);
-        ctx.fillText(subHeadline, W / 2, y + 6);
-
-        const boxY = y + 42;
-        const boxH = hasQr ? 660 : 940;
-        renderFormattedPointsBox(ctx, 76, boxY, W - 152, boxH, "✦ أبرز المزايا والخدمات ✦", points, bodySize, null);
-
-        if (hasQr) {
-          drawQrCard(ctx, (W - 310) / 2, boxY + boxH + 22, 310, 338, contactText);
-          drawCtaButton(ctx, W, 1730, ctaText, "");
-        } else {
-          drawCtaButton(ctx, W, boxY + boxH + 45, ctaText, contactText);
-        }
+        drawCtaButton(ctx, W, ctaY, ctaText, hasQr ? "" : contactText);
       }
     }
 
@@ -1162,8 +1168,9 @@
 
     [
       layoutSelect, fontSelect, themeSelect, bodyFontSizeRange,
-      qrToggleSelect, headlineInput, subHeadlineInput, priceTagInput,
-      ctaInput, descInput, qrImageSelect, contactInput
+      qrToggleSelect, qrSizeRange, qrAlignSelect, headlineInput,
+      subHeadlineInput, priceTagInput, ctaInput, descInput,
+      qrImageSelect, contactInput
     ].forEach((el) => {
       el.addEventListener("input", renderStatus);
       el.addEventListener("change", renderStatus);
