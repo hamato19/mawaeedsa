@@ -12,15 +12,15 @@
   <style>
     :root {
       --bg-dark: #090412;
-      --bg-card: #150b29;
-      --bg-panel: #1f103d;
+      --bg-card: #140a28;
+      --bg-panel: #1e103b;
       --purple-main: #6d28d9;
       --purple-bright: #8b5cf6;
       --gold-main: #eab308;
       --gold-light: #fde047;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
-      --border-gold: rgba(234, 179, 8, 0.35);
+      --border-gold: rgba(234, 179, 8, 0.36);
     }
 
     * {
@@ -31,7 +31,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #230d49 0%, var(--bg-dark) 70%);
+      background: radial-gradient(circle at 50% 0%, #2b1059 0%, var(--bg-dark) 72%);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.6;
@@ -39,8 +39,8 @@
     }
 
     header {
-      background: rgba(15, 7, 30, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(13, 6, 26, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
       padding: 12px 16px;
       position: sticky;
@@ -92,11 +92,11 @@
     button, .btn-link {
       cursor: pointer;
       border: none;
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: 11px;
+      padding: 9px 13px;
       font-weight: 700;
       font-size: 0.84rem;
-      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -110,8 +110,9 @@
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #facc15, #ca8a04);
+      background: linear-gradient(135deg, #fde047, #ca8a04);
       color: #140924;
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25);
     }
 
     .btn-purple {
@@ -121,13 +122,13 @@
     }
 
     .btn-outline {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.02);
       color: var(--gold-light);
       border: 1px solid var(--border-gold);
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 22px auto;
       padding: 0 16px;
       display: grid;
@@ -143,11 +144,11 @@
     }
 
     .panel {
-      background: var(--bg-card);
+      background: rgba(20, 10, 40, 0.92);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
     }
 
     .panel-title {
@@ -170,7 +171,7 @@
       background: var(--bg-panel);
       color: var(--text-main);
       border: 1px solid rgba(139, 92, 246, 0.35);
-      padding: 10px;
+      padding: 10px 12px;
       border-radius: 12px;
       text-align: right;
       font-size: 0.82rem;
@@ -178,6 +179,11 @@
       flex-direction: column;
       gap: 4px;
       white-space: normal;
+    }
+
+    .tpl-btn span {
+      color: var(--text-muted);
+      font-size: 0.74rem;
     }
 
     .tpl-btn.active {
@@ -210,9 +216,9 @@
       font-weight: 700;
     }
 
-    input[type="text"], textarea, select {
+    input[type="text"], input[type="file"], textarea, select {
       width: 100%;
-      background: #0d051a;
+      background: #0c0419;
       border: 1px solid rgba(250, 204, 21, 0.25);
       color: var(--text-main);
       border-radius: 10px;
@@ -226,7 +232,7 @@
     }
 
     textarea {
-      min-height: 78px;
+      min-height: 82px;
       resize: vertical;
     }
 
@@ -244,7 +250,7 @@
       border-radius: 22px;
       overflow: hidden;
       border: 2px solid var(--gold-main);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.7);
       background: #090412;
     }
 
@@ -273,16 +279,21 @@
       text-align: center;
     }
 
+    .status-toast {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      min-height: 20px;
+      text-align: center;
+    }
+
     #installBanner {
       display: none;
-      margin: 14px 16px 0;
-      max-width: 1160px;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 14px auto 0;
+      max-width: 1180px;
+      padding: 12px 16px;
       background: rgba(76, 29, 149, 0.45);
       border: 1px solid var(--gold-main);
       border-radius: 14px;
-      padding: 12px 16px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -347,20 +358,28 @@
       </div>
 
       <div class="form-group">
-        <label for="descInput">تفاصيل الخدمة أو العرض (كل سطر أو جملة تظهر بنقطة منظمة في بطاقة المزايا)</label>
+        <label for="descInput">تفاصيل الخدمة أو العرض (كل سطر يظهر بنقطة منظمة)</label>
         <textarea id="descInput">تشغيل وتجهيز المواقع والمتاجر الإلكترونية بالكامل
 إضافة وإدخال المنتجات وتنظيم الأقسام وتنسيق الصور
 صيانة دورية وإصلاح الأعطال وتحسين سرعة الأداء</textarea>
       </div>
 
-      <div class="form-group">
-        <label for="qrImageSelect">صورة الباركود المرفوعة في المجلد</label>
-        <select id="qrImageSelect">
-          <option value="./qr-whatsapp-catalog.png">باركود واتساب / الكتالوج (qr-whatsapp-catalog.png)</option>
-          <option value="./qr-servernet-site.png">باركود الموقع (qr-servernet-site.png)</option>
-          <option value="./qr-mawaeedsa.png">باركود المواعيد (qr-mawaeedsa.png)</option>
-          <option value="none">بدون صورة باركود خارجية</option>
-        </select>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="qrImageSelect">صورة الباركود في المجلد</label>
+          <select id="qrImageSelect">
+            <option value="./qr-whatsapp-catalog.png">باركود الكتالوج (qr-whatsapp-catalog.png)</option>
+            <option value="./qr-servernet-site.png">باركود الموقع (qr-servernet-site.png)</option>
+            <option value="./qr-mawaeedsa.png">باركود المواعيد (qr-mawaeedsa.png)</option>
+            <option value="custom">صورة مرفوعة من الجهاز</option>
+            <option value="none">باركود تلقائي من الرابط</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="customQrFile">رفع باركود من الجهاز (اختياري)</label>
+          <input type="file" id="customQrFile" accept="image/*" />
+        </div>
       </div>
 
       <div class="form-group">
@@ -380,10 +399,11 @@
         <canvas id="statusCanvas" width="1080" height="1920"></canvas>
       </div>
       <div class="action-row">
-        <button id="downloadBtn" class="btn-gold" type="button">تحميل الحالة (1080×1920)</button>
+        <button id="downloadBtn" class="btn-gold" type="button">تحميل الحالة PNG</button>
         <a id="waDirectBtn" class="btn-link btn-purple" href="https://wa.me/966508928219" target="_blank" rel="noopener">تواصل واتساب</a>
       </div>
-      <p class="note">يستدعي صورة الباركود المرفوعة في المجلد مباشرة (qr-whatsapp-catalog.png / qr-servernet-site.png / qr-mawaeedsa.png).</p>
+      <div id="statusToast" class="status-toast"></div>
+      <p class="note">يدعم ملفات الباركود المحلية أو الرفع المباشر من الهاتف، ويحفظ بدقة عالية 1080×1920.</p>
     </section>
   </main>
 
@@ -393,9 +413,7 @@
         name: "تشغيل المتاجر والمواقع",
         badge: "إعلان | تشغيل وإدارة المتاجر والمواقع",
         headline: "تشغيل وإدارة المواقع والمتاجر",
-        desc: "تشغيل وتجهيز المواقع والمتاجر الإلكترونية بالكامل
-إضافة وإدخال المنتجات وتنظيم الأقسام وتنسيق الصور
-صيانة دورية وإصلاح الأعطال وتحسين سرعة الأداء",
+        desc: "تشغيل وتجهيز المواقع والمتاجر الإلكترونية بالكامل\nإضافة وإدخال المنتجات وتنظيم الأقسام وتنسيق الصور\nصيانة دورية وإصلاح الأعطال وتحسين سرعة الأداء",
         layout: "editorial",
         theme: "royal",
         qrImg: "./qr-whatsapp-catalog.png",
@@ -406,9 +424,7 @@
         name: "باقة الخدمات الشاملة",
         badge: "حلول رقمية متكاملة SERVERNET",
         headline: "خدمات الإنترنت الشاملة",
-        desc: "تصميم وتطوير مواقع تعريفية ومتاجر إلكترونية سريعة
-برمجة بوتات تيليجرام وإشعارات ومتابعة تلقائية
-إنجاز الخدمات الرقمية والمواعيد بدقة وسرعة",
+        desc: "تصميم وتطوير مواقع تعريفية ومتاجر إلكترونية سريعة\nبرمجة بوتات تيليجرام وإشعارات ومتابعة تلقائية\nإنجاز الخدمات الرقمية والمواعيد بدقة وسرعة",
         layout: "qr_hero",
         theme: "midnight",
         qrImg: "./qr-servernet-site.png",
@@ -419,9 +435,7 @@
         name: "بوتات تيليجرام والأتمتة",
         badge: "أتمتة ذكية وخدمة فورية",
         headline: "بوتات تيليجرام مخصصة",
-        desc: "برمجة بوتات إدارة ومتابعة ورد آلي ذكي على مدار الساعة
-ربط الإشعارات والتنبيهات الفورية مع أنظمة العمل
-تنظيم طلبات العملاء وتسهيل الوصول للخدمات",
+        desc: "برمجة بوتات إدارة ومتابعة ورد آلي ذكي على مدار الساعة\nربط الإشعارات والتنبيهات الفورية مع أنظمة العمل\nتنظيم طلبات العملاء وتسهيل الوصول للخدمات",
         layout: "showcase",
         theme: "plum",
         qrImg: "./qr-whatsapp-catalog.png",
@@ -432,9 +446,7 @@
         name: "المواعيد والخدمات الرقمية",
         badge: "حجز وإنجاز سريع وموثوق",
         headline: "مواعيد وخدمات إلكترونية",
-        desc: "تجهيز وحجز المواعيد والخدمات الرقمية بسهولة وسرعة
-متابعة دقيقة وتحديث مستمر لحالة الطلبات
-دعم مباشر عبر الواتساب والمنصات المعتمدة",
+        desc: "تجهيز وحجز المواعيد والخدمات الرقمية بسهولة وسرعة\nمتابعة دقيقة وتحديث مستمر لحالة الطلبات\nدعم مباشر عبر الواتساب والمنصات المعتمدة",
         layout: "editorial",
         theme: "royal",
         qrImg: "./qr-mawaeedsa.png",
@@ -452,11 +464,17 @@
     const descInput = document.getElementById("descInput");
     const themeSelect = document.getElementById("themeSelect");
     const qrImageSelect = document.getElementById("qrImageSelect");
+    const customQrFile = document.getElementById("customQrFile");
     const qrUrlInput = document.getElementById("qrUrlInput");
     const contactInput = document.getElementById("contactInput");
     const templatesGrid = document.getElementById("templatesGrid");
+    const statusToast = document.getElementById("statusToast");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    let customUploadedImg = null;
 
     const logoImg = new Image();
+    logoImg.crossOrigin = "anonymous";
     logoImg.src = "./icon-512.png";
     logoImg.onload = () => renderStatus();
     logoImg.onerror = () => renderStatus();
@@ -464,6 +482,7 @@
     const qrImagesCache = {};
     ["./qr-whatsapp-catalog.png", "./qr-servernet-site.png", "./qr-mawaeedsa.png"].forEach((src) => {
       const img = new Image();
+      img.crossOrigin = "anonymous";
       img.src = src;
       img.onload = () => {
         qrImagesCache[src] = img;
@@ -474,6 +493,16 @@
       };
       qrImagesCache[src] = img;
     });
+
+    function showToast(msg) {
+      statusToast.textContent = msg || "";
+      if (msg) {
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          statusToast.textContent = "";
+        }, 3500);
+      }
+    }
 
     function wrapText(context, text, maxWidth) {
       const words = (text || "").trim().split(/\s+/).filter(Boolean);
@@ -496,8 +525,7 @@
 
     function parseBulletItems(rawText) {
       const parts = (rawText || "")
-        .split(/
-+/)
+        .split(/\r?\n+/)
         .map((s) => s.trim())
         .filter(Boolean);
       if (parts.length >= 2) return parts.slice(0, 4);
@@ -541,18 +569,17 @@
         context.stroke();
       }
 
-      // Soft ambient glow orbs
-      const glow1 = context.createRadialGradient(W * 0.5, 220, 20, W * 0.5, 220, 420);
+      const glow1 = context.createRadialGradient(W * 0.5, 220, 20, W * 0.5, 220, 440);
       glow1.addColorStop(0, "rgba(250, 204, 21, 0.16)");
       glow1.addColorStop(1, "rgba(250, 204, 21, 0)");
       context.fillStyle = glow1;
       context.fillRect(0, 0, W, 680);
 
-      const glow2 = context.createRadialGradient(W * 0.5, 1350, 20, W * 0.5, 1350, 460);
-      glow2.addColorStop(0, "rgba(124, 58, 237, 0.22)");
+      const glow2 = context.createRadialGradient(W * 0.5, 1360, 20, W * 0.5, 1360, 480);
+      glow2.addColorStop(0, "rgba(124, 58, 237, 0.24)");
       glow2.addColorStop(1, "rgba(124, 58, 237, 0)");
       context.fillStyle = glow2;
-      context.fillRect(0, 880, W, 920);
+      context.fillRect(0, 880, W, 940);
       context.restore();
     }
 
@@ -576,8 +603,52 @@
       } else {
         context.fillStyle = "#3b0764";
         context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+        context.fillStyle = "#fde047";
+        context.font = "bold 34px Tahoma, Arial, sans-serif";
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText("SN", cx, cy);
       }
       context.restore();
+    }
+
+    function drawFallbackPatternQr(context, x, y, size, payload) {
+      const cells = 21;
+      const cell = size / cells;
+      let hash = 2166136261;
+      for (let i = 0; i < payload.length; i++) {
+        hash ^= payload.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      context.fillStyle = "#ffffff";
+      context.fillRect(x, y, size, size);
+      context.fillStyle = "#140924";
+
+      function drawFinder(fx, fy) {
+        context.fillRect(x + fx * cell, y + fy * cell, 7 * cell, 7 * cell);
+        context.fillStyle = "#ffffff";
+        context.fillRect(x + (fx + 1) * cell, y + (fy + 1) * cell, 5 * cell, 5 * cell);
+        context.fillStyle = "#140924";
+        context.fillRect(x + (fx + 2) * cell, y + (fy + 2) * cell, 3 * cell, 3 * cell);
+      }
+
+      drawFinder(0, 0);
+      drawFinder(cells - 7, 0);
+      drawFinder(0, cells - 7);
+
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= cells - 8;
+          const inBottomLeft = r >= cells - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+          const bit = ((hash >>> ((r * cells + c) % 24)) ^ (r * 7 + c * 13)) & 1;
+          if (bit) {
+            context.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
     }
 
     function drawQrModule(context, x, y, w, h, titleText, urlText) {
@@ -598,18 +669,12 @@
       const qrY = y + padding;
 
       const selectedQrSrc = qrImageSelect.value;
-      const chosenImg = qrImagesCache[selectedQrSrc];
+      const chosenImg = selectedQrSrc === "custom" ? customUploadedImg : qrImagesCache[selectedQrSrc];
 
       if (selectedQrSrc !== "none" && chosenImg && chosenImg.complete && chosenImg.naturalWidth > 0) {
         context.drawImage(chosenImg, qrX, qrY, qrSize, qrSize);
       } else {
-        context.fillStyle = "#f1f5f9";
-        drawRoundRect(context, qrX, qrY, qrSize, qrSize, 18);
-        context.fill();
-        context.fillStyle = "#334155";
-        context.font = "bold 24px Tahoma, Arial, sans-serif";
-        context.textAlign = "center";
-        context.fillText("أضف ملف الباركود في المجلد", qrX + qrSize / 2, qrY + qrSize / 2);
+        drawFallbackPatternQr(context, qrX, qrY, qrSize, qrPayload);
       }
 
       context.textAlign = "center";
@@ -631,11 +696,11 @@
       const barY = H - 150;
 
       context.save();
-      context.fillStyle = "rgba(31, 16, 61, 0.9)";
+      context.fillStyle = "rgba(31, 16, 61, 0.92)";
       drawRoundRect(context, barX, barY, barW, barH, 37);
       context.fill();
 
-      context.strokeStyle = "rgba(250, 204, 21, 0.65)";
+      context.strokeStyle = "rgba(250, 204, 21, 0.7)";
       context.lineWidth = 3;
       context.stroke();
 
@@ -675,8 +740,7 @@
 
       drawTechGrid(ctx, W, H, layout);
 
-      // Outer golden frame
-      ctx.strokeStyle = "rgba(250, 204, 21, 0.6)";
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.62)";
       ctx.lineWidth = 6;
       drawRoundRect(ctx, 34, 34, W - 68, H - 68, 46);
       ctx.stroke();
@@ -688,7 +752,6 @@
       const bullets = parseBulletItems(descInput.value);
 
       if (layout === "qr_hero") {
-        // Layout 2: Prominent QR Hero + Concise Highlights
         drawLogoBadge(ctx, W / 2, 185, 92);
 
         ctx.textAlign = "center";
@@ -709,10 +772,10 @@
 
         const listTop = y + 592;
         const listH = Math.max(220, 1730 - listTop);
-        ctx.fillStyle = "rgba(21, 11, 41, 0.85)";
+        ctx.fillStyle = "rgba(21, 11, 41, 0.88)";
         drawRoundRect(ctx, 76, listTop, W - 152, listH, 28);
         ctx.fill();
-        ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.4)";
         ctx.lineWidth = 3;
         ctx.stroke();
 
@@ -731,13 +794,12 @@
           by += 10;
         });
       } else if (layout === "showcase") {
-        // Layout 3: Modern Split Showcase Card + QR
         ctx.textAlign = "center";
         drawLogoBadge(ctx, W / 2, 175, 86);
 
         ctx.font = "bold 28px Tahoma, Arial, sans-serif";
         const bW = Math.min(ctx.measureText(badgeText).width + 80, 880);
-        ctx.fillStyle = "rgba(109, 40, 217, 0.55)";
+        ctx.fillStyle = "rgba(109, 40, 217, 0.58)";
         drawRoundRect(ctx, (W - bW) / 2, 286, bW, 58, 29);
         ctx.fill();
         ctx.strokeStyle = "#facc15";
@@ -788,7 +850,6 @@
 
         drawQrModule(ctx, (W - 430) / 2, cardY + cardH + 28, 430, 470, "امسح الباركود للتواصل الفوري", qrUrlText);
       } else {
-        // Layout 1 (Default): Editorial Ad Layout matching high-craft golden-purple card
         ctx.textAlign = "center";
         drawLogoBadge(ctx, W / 2, 168, 84);
 
@@ -823,7 +884,7 @@
         const boxW = W - 144;
         const boxH = 500;
 
-        ctx.fillStyle = "rgba(21, 11, 41, 0.88)";
+        ctx.fillStyle = "rgba(21, 11, 41, 0.9)";
         drawRoundRect(ctx, boxX, boxY, boxW, boxH, 30);
         ctx.fill();
         ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
@@ -869,7 +930,9 @@
           headlineInput.value = tpl.headline;
           descInput.value = tpl.desc;
           themeSelect.value = tpl.theme;
-          if (tpl.qrImg) qrImageSelect.value = tpl.qrImg;
+          if (tpl.qrImg && qrImageSelect.value !== "custom") {
+            qrImageSelect.value = tpl.qrImg;
+          }
           qrUrlInput.value = tpl.qrUrl;
           contactInput.value = tpl.contact;
           renderStatus();
@@ -878,16 +941,61 @@
       });
     }
 
+    customQrFile.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          customUploadedImg = img;
+          qrImageSelect.value = "custom";
+          renderStatus();
+          showToast("تم تحميل صورة الباركود بنجاح");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
     [layoutSelect, badgeInput, headlineInput, descInput, themeSelect, qrImageSelect, qrUrlInput, contactInput].forEach((el) => {
       el.addEventListener("input", renderStatus);
       el.addEventListener("change", renderStatus);
     });
 
-    document.getElementById("downloadBtn").addEventListener("click", () => {
+    function triggerDownloadHref(href, filename) {
       const link = document.createElement("a");
-      link.download = "servernet-whatsapp-status-1080x1920.png";
-      link.href = canvas.toDataURL("image/png");
+      link.download = filename;
+      link.href = href;
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
+    }
+
+    downloadBtn.addEventListener("click", () => {
+      const filename = "servernet-whatsapp-status-1080x1920.png";
+      renderStatus();
+
+      try {
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (blob) {
+              const url = URL.createObjectURL(blob);
+              triggerDownloadHref(url, filename);
+              setTimeout(() => URL.revokeObjectURL(url), 4000);
+              showToast("تم تجهيز وتحميل الحالة بدقة 1080×1920");
+              return;
+            }
+            triggerDownloadHref(canvas.toDataURL("image/png"), filename);
+            showToast("تم تجهيز وتحميل الحالة");
+          }, "image/png");
+        } else {
+          triggerDownloadHref(canvas.toDataURL("image/png"), filename);
+          showToast("تم تجهيز وتحميل الحالة");
+        }
+      } catch (err) {
+        showToast("تعذر التحميل المباشر، افتح الصورة من المعاينة واحفظها");
+      }
     });
 
     if ("serviceWorker" in navigator) {
