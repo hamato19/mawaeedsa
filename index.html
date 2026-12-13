@@ -129,6 +129,57 @@
       border: 1px solid var(--border-gold);
     }
 
+    /* عارض الصفحات بملء الشاشة داخل التطبيق */
+    .inapp-viewer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #090414;
+      display: none;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+    }
+
+    .inapp-viewer-modal.active {
+      display: flex;
+    }
+
+    .inapp-viewer-bar {
+      background: #140829;
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .inapp-viewer-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .inapp-viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .inapp-viewer-frame {
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #090414;
+    }
+
     .container {
       max-width: 1180px;
       margin: 22px auto;
@@ -340,12 +391,23 @@
       </div>
     </div>
     <nav class="header-actions" aria-label="القائمة الرئيسية">
-      <a class="btn-link btn-outline" href="https://servernet.ct.ws" target="_blank" rel="noopener">الموقع</a>
-      <a class="btn-link btn-outline" href="https://wa.me/c/966508928219" target="_blank" rel="noopener">الكتالوج</a>
-      <a class="btn-link btn-outline" href="https://mawaeedsa.ct.ws/" target="_blank" rel="noopener">المواعيد</a>
-      <a class="btn-link btn-outline" href="https://ksa2027.vercel.app/" target="_blank" rel="noopener">ادعية يومية</a>
+      <button class="btn-outline" type="button" data-inapp-url="https://servernet.ct.ws" data-inapp-title="الموقع">الموقع</button>
+      <button class="btn-outline" type="button" data-inapp-url="https://wa.me/c/966508928219" data-inapp-title="الكتالوج">الكتالوج</button>
+      <button class="btn-outline" type="button" data-inapp-url="https://mawaeedsa.ct.ws/" data-inapp-title="المواعيد">المواعيد</button>
+      <button class="btn-outline" type="button" data-inapp-url="https://ksa2027.vercel.app/" data-inapp-title="ادعية يومية">ادعية يومية</button>
     </nav>
   </header>
+
+  <div id="inappViewerModal" class="inapp-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="inappViewerTitle">
+    <div class="inapp-viewer-bar">
+      <span id="inappViewerTitle" class="inapp-viewer-title">عرض الصفحة</span>
+      <div class="inapp-viewer-actions">
+        <a id="inappExternalLink" class="btn-link btn-purple" href="#" target="_blank" rel="noopener">فتح خارجياً</a>
+        <button id="closeInappViewerBtn" class="btn-gold" type="button">إغلاق ✕</button>
+      </div>
+    </div>
+    <iframe id="inappViewerFrame" class="inapp-viewer-frame" title="عارض الصفحة داخل التطبيق" allowfullscreen></iframe>
+  </div>
 
   <main class="container">
     <section class="panel controls-panel">
@@ -696,6 +758,41 @@
     const resetTemplateBtn = document.getElementById("resetTemplateBtn");
     const statusToast = document.getElementById("statusToast");
     const downloadBtn = document.getElementById("downloadBtn");
+
+    const inappViewerModal = document.getElementById("inappViewerModal");
+    const inappViewerTitle = document.getElementById("inappViewerTitle");
+    const inappViewerFrame = document.getElementById("inappViewerFrame");
+    const inappExternalLink = document.getElementById("inappExternalLink");
+    const closeInappViewerBtn = document.getElementById("closeInappViewerBtn");
+
+    function openInAppFullScreen(url, title) {
+      if (!url) return;
+      inappViewerTitle.textContent = title || "خدمات الإنترنت الشاملة";
+      inappExternalLink.href = url;
+      inappViewerFrame.src = url;
+      inappViewerModal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeInAppFullScreen() {
+      inappViewerModal.classList.remove("active");
+      inappViewerFrame.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-inapp-url]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openInAppFullScreen(el.dataset.inappUrl, el.dataset.inappTitle || el.textContent.trim());
+      });
+    });
+
+    closeInappViewerBtn.addEventListener("click", closeInAppFullScreen);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && inappViewerModal.classList.contains("active")) {
+        closeInAppFullScreen();
+      }
+    });
 
     let activeTemplateName = TEMPLATES[0].name;
     let customUploadedImg = null;
