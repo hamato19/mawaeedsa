@@ -336,11 +336,25 @@ footer a{color:var(--gold);font-weight:700}
       }
     }
 
+    // أسماء مختصرة مرتبة حسب الأهمية، وأولها يظهر في عنوان الإشعار
+    const NOTIF_TEXT = {
+      "راتب الضمان الاجتماعي المطور": "إيداع الضمان الاجتماعي",
+      "حساب المواطن": "إيداع حساب المواطن",
+      "رواتب موظفي الحكومة": "إيداع رواتب الموظفين",
+      "راتب التقاعد": "إيداع راتب التقاعد",
+      "راتب تقاعد التأمينات": "إيداع تقاعد التأمينات",
+      "الدعم السكني": "إيداع الدعم السكني",
+      "راتب التأهيل الشامل": "إيداع التأهيل الشامل",
+      "نتائج أهلية الضمان المطور": "نتائج أهلية الضمان",
+      "بداية شهر رمضان 1448": "بداية شهر رمضان"
+    };
+
+    // إشعار واحد لليوم وواحد للغد بدل إشعار لكل موعد
     function checkNotifications(rows, today) {
       if (!("Notification" in window) || Notification.permission !== "granted" || !isNotifEnabled()) return;
 
       const key = dateKey(today);
-      const storageKey = "sent_alerts_" + key;
+      const storageKey = "sent_alerts_v2_" + key;
       let sent = {};
 
       try {
@@ -349,25 +363,23 @@ footer a{color:var(--gold);font-weight:700}
         sent = {};
       }
 
+      const order = Object.keys(NOTIF_TEXT);
       let updated = false;
-      rows.forEach((row) => {
-        if (row.n === 0 && !sent["today_" + row.t]) {
-          pushAlert(
-            "خدمات الإنترنت الشاملة — اليوم: " + row.t,
-            G(row.d, { weekday: "long", day: "numeric", month: "long" }) + " — " + H(row.d, { day: "numeric", month: "long", year: "numeric" }),
-            "pay-today-" + key + "-" + row.t
-          );
-          sent["today_" + row.t] = 1;
-          updated = true;
-        } else if (row.n === 1 && !sent["tom_" + row.t]) {
-          pushAlert(
-            "خدمات الإنترنت الشاملة — غدًا: " + row.t,
-            "يوافق " + G(row.d, { weekday: "long", day: "numeric", month: "long" }),
-            "pay-tom-" + key + "-" + row.t
-          );
-          sent["tom_" + row.t] = 1;
-          updated = true;
-        }
+
+      [[0, "today", "اليوم"], [1, "tom", "غدًا"]].forEach(([n, id, word]) => {
+        const due = rows.filter((r) => r.n === n).sort((a, b) => order.indexOf(a.t) - order.indexOf(b.t));
+        if (!due.length || sent[id]) return;
+
+        const texts = due.map((r) => NOTIF_TEXT[r.t] || r.t);
+        const date = G(due[0].d, { weekday: "long", day: "numeric", month: "long" });
+        const rest = texts.slice(1);
+        pushAlert(
+          word + " " + texts[0],
+          (rest.length ? "وأيضًا: " + rest.join("، ") + " — " : "") + date,
+          "pay-" + id + "-" + key
+        );
+        sent[id] = 1;
+        updated = true;
       });
 
       if (updated) {
