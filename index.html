@@ -73,6 +73,8 @@ header .tag{color:#d9c8f5}
 .toast.show{opacity:1}
 footer{margin-top:24px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.9}
 footer a{color:var(--gold);font-weight:700}
+.cta{display:block;margin-top:24px;padding:18px 20px;border-radius:20px;text-align:center;text-decoration:none;background:linear-gradient(135deg,#5b2a9e,#2a1250);border:1.5px solid #f2b84b;color:#fff;font-weight:900;font-size:18px}
+.cta span{display:block;margin-top:4px;font-size:13px;font-weight:500;color:#f8cf78}
 </style>
 </head>
 <body>
@@ -138,7 +140,13 @@ footer a{color:var(--gold);font-weight:700}
     <section class="list" id="gov"></section>
     </div>
 
+    <a class="cta" target="_blank" rel="noopener" href="https://wa.me/966508928219?text=%D8%A3%D8%A8%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%D9%8B%D8%A7%20%D9%85%D8%AB%D9%84%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF">
+      صمّم لي موقعًا مثله
+      <span>تواصل معنا على واتساب</span>
+    </a>
+
     <footer>
+      عند تفعيل الإشعارات نحفظ عنوان الإشعار في متصفحك فقط لإرسال التنبيهات.<br>
       تُحدَّث الأيام المتبقية تلقائيًا كل يوم.<br>
       المواعيد تقريبية وتتبع إعلان الجهات الرسمية، وقد تُقدَّم أو تؤجَّل بحسب العطل. وإجازات العيدين تتبع رؤية الهلال.<br>
       <a href="https://wa.me/966508928219">واتساب 0508928219</a> · <a href="https://khadamatshamila.com/">khadamatshamila.com</a>
@@ -234,6 +242,36 @@ footer a{color:var(--gold);font-weight:700}
       try {
         localStorage.setItem(NOTIF_PREF_KEY, enabled ? "1" : "0");
       } catch (e) {}
+    }
+
+    // اشتراك إشعارات الدفع: تصل صباح يوم الإيداع ولو كان الموقع مغلقًا
+    async function syncPush(on) {
+      try {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+        const reg = await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        const post = (path, endpoint) => fetch(path, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ endpoint })
+        });
+        if (on) {
+          if (!sub) {
+            const { key } = await (await fetch("push/key")).json();
+            const raw = atob(key.replace(/-/g, "+").replace(/_/g, "/"));
+            sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: Uint8Array.from(raw, (c) => c.charCodeAt(0))
+            });
+          }
+          await post("push/subscribe", sub.endpoint);
+        } else if (sub) {
+          await post("push/unsubscribe", sub.endpoint);
+          await sub.unsubscribe();
+        }
+      } catch (e) {
+        console.warn("push", e);
+      }
     }
 
     function getBrandIcon() {
@@ -589,6 +627,7 @@ footer a{color:var(--gold);font-weight:700}
       }
 
       function syncButton() {
+        syncPush(Notification.permission === "granted" && isNotifEnabled());
         if (Notification.permission === "denied") {
           btn.textContent = "الإشعارات محظورة";
           btn.classList.remove("active");
