@@ -862,6 +862,29 @@ footer a{color:var(--gold);font-weight:700}
         return container;
       }
 
+      // html2canvas لا يرسم الشعار الدائري، فنرسمه مباشرة على الصورة
+      function drawStoryLogo(el, canvas) {
+        const img = el.querySelector("img");
+        if (!img) return canvas;
+        return img.decode().then(() => {
+          const r = img.getBoundingClientRect();
+          const box = el.getBoundingClientRect();
+          const x = r.left - box.left + r.width / 2;
+          const y = r.top - box.top + r.height / 2;
+          const d = r.width - 8;
+          const side = Math.min(img.naturalWidth, img.naturalHeight);
+          const ctx = canvas.getContext("2d");
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.beginPath();
+          ctx.arc(x, y, d / 2, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, x - d / 2, y - d / 2, d, d);
+          ctx.restore();
+          return canvas;
+        }).catch(() => canvas);
+      }
+
       btns.forEach((btn) => {
         if (!btn) return;
         const originalLabel = btn.textContent;
@@ -883,6 +906,7 @@ footer a{color:var(--gold);font-weight:700}
 
           fontsReady
             .then(() => html2canvas(el, { backgroundColor: "#130729", scale: 1, useCORS: true }))
+            .then((canvas) => drawStoryLogo(el, canvas))
             .then((canvas) => new Promise((resolve, reject) => {
               canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("blob"))), "image/png");
             }))
